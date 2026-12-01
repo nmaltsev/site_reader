@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en-GB"
+      dir="ltr"
+      class="">
+<head>
+    <title>Monitoring - health pr... | DSY Documentation</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <meta name="token" content="4KdJQh9MIgU5iLFUeNg8Vp6cYbOn8jYvIv11MpEI">
+    <meta name="base-url" content="https://bookstack.shared.acrist-services.com">
+    <meta name="theme-color" content="#1b6193"/>
+
+    <!-- Social Cards Meta -->
+    <meta property="og:title" content="Monitoring - health pr... | DSY Documentation">
+    <meta property="og:url" content="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus">
+        <meta property="og:description" content="How liveness/readiness and dependency monitoring work for the api-framework services.
+The design pri...">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="https://bookstack.shared.acrist-services.com/dist/styles.css?version=v24.10.3">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="256x256" href="https://bookstack.shared.acrist-services.com/icon.png">
+    <link rel="icon" type="image/png" sizes="180x180" href="https://bookstack.shared.acrist-services.com/icon-180.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://bookstack.shared.acrist-services.com/icon-180.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="https://bookstack.shared.acrist-services.com/icon-128.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="https://bookstack.shared.acrist-services.com/icon-64.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://bookstack.shared.acrist-services.com/icon-32.png">
+
+    <!-- PWA -->
+    <link rel="manifest" href="https://bookstack.shared.acrist-services.com/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- OpenSearch -->
+    <link rel="search" type="application/opensearchdescription+xml" title="DSY Documentation" href="https://bookstack.shared.acrist-services.com/opensearch.xml">
+
+    <!-- Custom Styles & Head Content -->
+    <style>
+    :root {
+        --color-primary: #1b6193;
+        --color-primary-light: rgba(27,97,147,0.15);
+        --color-link: #206ea7;
+        --color-bookshelf: #a94747;
+        --color-book: #077b70;
+        --color-chapter: #af4d0d;
+        --color-page: #206ea7;
+        --color-page-draft: #7e50b1;
+    }
+</style>
+    <!-- Start: custom user content -->
+<style nonce="zF3jJMkEM8q7FvKTgLiKoXKc">
+/* Style for <details> elements */
+details {
+    margin-bottom: 1em;
+    padding: 0.5em;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+details summary {
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+details[open] {
+    background-color: #fcfcfc; /* Softer blue-gray shade */
+    border-color: #cfd8e3; /* Subtle border to match the lighter background */
+}
+
+details p,
+details ul {
+    margin: 0.5em 0 0 1.5em;
+}
+
+details ul {
+    list-style: disc;
+}
+
+/* Style for tables */
+table {
+    width: auto; /* Table width adjusts to its content */
+    border-collapse: collapse;
+    margin: 1em 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+    background-color: #fff;
+}
+
+table thead {
+    background-color: #f3f4f6;
+}
+
+table thead th {
+    padding: 0.75em;
+    text-align: left;
+    font-weight: bold;
+    border-bottom: 2px solid #ddd;
+    color: #333;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #fcfcfc; /* Extremely close to white */
+}
+
+table td, table th {
+    padding: 0.75em;
+    border: 1px solid #ddd;
+    text-align: left;
+    color: #555;
+}
+
+table caption {
+    margin-bottom: 0.5em;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+    text-align: left;
+}
+
+</style>
+<!-- End: custom user content -->
+
+    
+    <!-- Translations for JS -->
+    </head>
+<body
+          class=" tri-layout ">
+
+        <a class="px-m py-s skip-to-content-link print-hidden" href="#main-content">Skip to main content</a>    <div component="notification"
+     option:notification:type="success"
+     option:notification:auto-hide="true"
+     option:notification:show="false"
+     style="display: none;"
+     class="notification pos"
+     role="alert">
+    <svg class="svg-icon" data-icon="check-circle" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></svg> <span></span><div class="dismiss"><svg class="svg-icon" data-icon="close" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></div>
+</div>
+
+<div component="notification"
+     option:notification:type="warning"
+     option:notification:auto-hide="false"
+     option:notification:show="false"
+     style="display: none;"
+     class="notification warning"
+     role="alert">
+    <svg class="svg-icon" data-icon="info" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M11 17h2v-6h-2zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8M11 9h2V7h-2z"/></svg> <span></span><div class="dismiss"><svg class="svg-icon" data-icon="close" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></div>
+</div>
+
+<div component="notification"
+     option:notification:type="error"
+     option:notification:auto-hide="false"
+     option:notification:show="false"
+     style="display: none;"
+     class="notification neg"
+     role="alert">
+    <svg class="svg-icon" data-icon="danger" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.73 3H8.27L3 8.27v7.46L8.27 21h7.46L21 15.73V8.27zM12 17.3c-.72 0-1.3-.58-1.3-1.3s.58-1.3 1.3-1.3 1.3.58 1.3 1.3-.58 1.3-1.3 1.3m1-4.3h-2V7h2z"/><path fill="none" d="M0 0h24v24H0z"/></svg> <span></span><div class="dismiss"><svg class="svg-icon" data-icon="close" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></div>
+</div>    <header id="header" component="header-mobile-toggle" class="primary-background px-xl grid print-hidden">
+    <div class="flex-container-row justify-space-between gap-s items-center">
+        <a href="https://bookstack.shared.acrist-services.com" data-shortcut="home_view" class="logo">
+            <img class="logo-image" src="https://bookstack.shared.acrist-services.com/uploads/images/system/2024-12/logo-dsy-3-mini.png" alt="Logo">
+                <span class="logo-text">DSY Documentation</span>
+    </a>        <div class="hide-over-l py-s">
+            <button type="button"
+                    refs="header-mobile-toggle@toggle"
+                    title="Expand Header Menu"
+                    aria-expanded="false"
+                    class="mobile-menu-toggle"><svg class="svg-icon" data-icon="more" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"/></svg></button>
+        </div>
+    </div>
+
+    <div class="flex-container-column items-center justify-center hide-under-l">
+            <form component="global-search" action="https://bookstack.shared.acrist-services.com/search" method="GET" class="search-box" role="search" tabindex="0">
+    <button id="header-search-box-button"
+            refs="global-search@button"
+            type="submit"
+            aria-label="Search"
+            tabindex="-1"><svg class="svg-icon" data-icon="search" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/><path fill="none" d="M0 0h24v24H0z"/></svg></button>
+    <input id="header-search-box-input"
+           refs="global-search@input"
+           type="text"
+           name="term"
+           data-shortcut="global_search"
+           autocomplete="off"
+           aria-label="Search" placeholder="Search"
+           value="">
+    <div refs="global-search@suggestions" class="global-search-suggestions card">
+        <div refs="global-search@loading" class="text-center px-m global-search-loading"><div class="loading-container">
+    <div></div>
+    <div></div>
+    <div></div>
+    </div></div>
+        <div refs="global-search@suggestion-results" class="px-m"></div>
+        <button class="text-button card-footer-link" type="submit">View All</button>
+    </div>
+</form>        </div>
+
+    <nav refs="header-mobile-toggle@menu" class="header-links">
+        <div class="links text-center">
+            <a class="hide-over-l" href="https://bookstack.shared.acrist-services.com/search"><svg class="svg-icon" data-icon="search" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/><path fill="none" d="M0 0h24v24H0z"/></svg>Search</a>
+            <a href="https://bookstack.shared.acrist-services.com/shelves"
+           data-shortcut="shelves_view"><svg class="svg-icon" data-icon="bookshelf" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path fill="none" d="M1.088 2.566h17.42v17.42H1.088z"/><path d="M4 20.058h15.892V22H4z"/><path fill="none" d="M2.902 1.477h17.42v17.42H2.903z"/><path d="M6.658 3.643V18h-2.38V3.643zm4.668 0V18H8.947V3.643zm3.396.213 5.613 13.214-2.19.93-5.613-13.214z"/></svg>Shelves</a>
+        <a href="https://bookstack.shared.acrist-services.com/books" data-shortcut="books_view"><svg class="svg-icon" data-icon="books" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M19.252 1.708H8.663a1.77 1.77 0 0 0-1.765 1.764v14.12c0 .97.794 1.764 1.765 1.764h10.59a1.77 1.77 0 0 0 1.764-1.765V3.472a1.77 1.77 0 0 0-1.765-1.764M8.663 3.472h4.412v7.06L10.87 9.208l-2.206 1.324z"/><path fill="none" d="M30.61 3.203h24v24h-24z"/><path d="M2.966 6.61v14c0 1.1.9 2 2 2h14v-2h-14v-14z"/></svg>Books</a>
+        
+        </div>
+                    <div class="dropdown-container" component="dropdown" option:dropdown:bubble-escapes="true">
+    <span class="user-name py-s hide-under-l" refs="dropdown@toggle"
+          aria-haspopup="true" aria-expanded="false" aria-label="Profile Menu" tabindex="0">
+        <img class="avatar" src="https://bookstack.shared.acrist-services.com/uploads/images/user/2025-01/thumbs-30-30/rsg7n8bc3d-avatar.png" alt="Nikolai Maltsev">
+        <span class="name">Nikolai</span> <svg class="svg-icon" data-icon="caret-down" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/><path fill="none" d="M0 0h24v24H0z"/></svg>    </span>
+    <ul refs="dropdown@menu" class="dropdown-menu" role="menu">
+        <li>
+            <a href="https://bookstack.shared.acrist-services.com/favourites" data-shortcut="favourites_view" class="icon-item">
+                <svg class="svg-icon" data-icon="star" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/><path fill="none" d="M0 0h24v24H0z"/></svg>                <div>My Favourites</div>
+            </a>
+        </li>
+        <li>
+            <a href="https://bookstack.shared.acrist-services.com/user/nikolai-maltsev" data-shortcut="profile_view" class="icon-item">
+                <svg class="svg-icon" data-icon="user" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"/><path fill="none" d="M0 0h24v24H0z"/></svg>                <div>View Profile</div>
+            </a>
+        </li>
+        <li>
+            <a href="https://bookstack.shared.acrist-services.com/my-account" class="icon-item">
+                <svg class="svg-icon" data-icon="user-preferences" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M10.67 13.02c-.22-.01-.44-.02-.67-.02-2.42 0-4.68.67-6.61 1.82-.88.52-1.39 1.5-1.39 2.53V20h9.26a6.96 6.96 0 0 1-.59-6.98M20.75 16c0-.22-.03-.42-.06-.63l1.14-1.01-1-1.73-1.45.49q-.48-.405-1.08-.63L18 11h-2l-.3 1.49q-.6.225-1.08.63l-1.45-.49-1 1.73 1.14 1.01c-.03.21-.06.41-.06.63s.03.42.06.63l-1.14 1.01 1 1.73 1.45-.49q.48.405 1.08.63L16 21h2l.3-1.49q.6-.225 1.08-.63l1.45.49 1-1.73-1.14-1.01c.03-.21.06-.41.06-.63M17 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2"/></svg>                <div>My Account</div>
+            </a>
+        </li>
+        <li><hr></li>
+        <li>
+            <form action="https://bookstack.shared.acrist-services.com/preferences/toggle-dark-mode" method="post">
+    <input type="hidden" name="_token" value="4KdJQh9MIgU5iLFUeNg8Vp6cYbOn8jYvIv11MpEI" autocomplete="off">
+    <input type="hidden" name="_method" value="patch">
+    <input type="hidden" name="_return" value="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus">
+            <button class="icon-item"><span><svg class="svg-icon" data-icon="dark-mode" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 2c-1.82 0-3.53.5-5 1.35C7.99 5.08 10 8.3 10 12s-2.01 6.92-5 8.65C6.47 21.5 8.18 22 10 22c5.52 0 10-4.48 10-10S15.52 2 10 2"/></svg></span><span>Dark Mode</span></button>
+    </form>        </li>
+        <li><hr></li>
+        <li>
+                        <form action="https://bookstack.shared.acrist-services.com/oidc/logout" method="post">
+                <input type="hidden" name="_token" value="4KdJQh9MIgU5iLFUeNg8Vp6cYbOn8jYvIv11MpEI" autocomplete="off">
+                <button class="icon-item" data-shortcut="logout">
+                    <svg class="svg-icon" data-icon="logout" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="m14.29 8.207 1.41-1.41 5 5-5 5-1.41-1.41 2.58-2.59H7.2v-2h9.67zM5 3h14a2 2 0 0 1 2 2v4h-2V5H5v14h14v-4h2v4a2 2 0 0 1-2 2H5c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2"/></svg>                    <div>Logout</div>
+                </button>
+            </form>
+        </li>
+    </ul>
+</div>            </nav>
+</header>
+
+    <div id="content" components="tri-layout" class="block">
+        
+    <div class="tri-layout-mobile-tabs print-hidden">
+        <div class="grid half no-break no-gap">
+            <button type="button"
+                    refs="tri-layout@tab"
+                    data-tab="info"
+                    aria-label="Tab: Show Secondary Information"
+                    class="tri-layout-mobile-tab px-m py-m text-link">
+                Info
+            </button>
+            <button type="button"
+                    refs="tri-layout@tab"
+                    data-tab="content"
+                    aria-label="Tab: Show Primary Content"
+                    aria-selected="true"
+                    class="tri-layout-mobile-tab px-m py-m text-link active">
+                Content
+            </button>
+        </div>
+    </div>
+
+    <div refs="tri-layout@container" class="tri-layout-container"  >
+
+        <div class="tri-layout-sides print-hidden">
+            <div class="tri-layout-sides-content">
+                <div class="tri-layout-right print-hidden">
+                    <aside class="tri-layout-right-contents">
+                            <div id="page-details" class="entity-details mb-xl">
+        <h5>Details</h5>
+        <div class="blended-links">
+            <div class="entity-meta">
+    
+            <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/revisions" class="entity-meta-item">
+            <svg class="svg-icon" data-icon="history" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.95 8.95 0 0 0 13 21a9 9 0 0 0 0-18m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"/></svg>Revision #2
+        </a>
+    
+    
+            <div class="entity-meta-item">
+            <svg class="svg-icon" data-icon="star" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/><path fill="none" d="M0 0h24v24H0z"/></svg>            <div>
+                Created <span title="Tue, Aug 4, 2026 9:57 AM">3 months ago</span> by <a href='https://bookstack.shared.acrist-services.com/user/louis-kleverman'>Louis Kleverman</a>
+            </div>
+        </div>
+    
+            <div class="entity-meta-item">
+            <svg class="svg-icon" data-icon="edit" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/><path fill="none" d="M0 0h24v24H0z"/></svg>            <div>
+                Updated <span title="Tue, Aug 4, 2026 10:29 AM">3 months ago</span> by <a href='https://bookstack.shared.acrist-services.com/user/louis-kleverman'>Louis Kleverman</a>
+            </div>
+        </div>
+    
+            <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/references" class="entity-meta-item">
+            <svg class="svg-icon" data-icon="reference" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M24 44.15q-.6 0-1.175-.2a2.5 2.5 0 0 1-.975-.6l-17.2-17.2q-.4-.4-.6-.975c-.2-.575-.2-.775-.2-1.175s.067-.792.2-1.175q.2-.574.6-.975l17.2-17.2q.4-.4.975-.6c.575-.2.775-.2 1.175-.2s.792.067 1.175.2q.575.2.975.6l17.2 17.2q.4.4.6.975c.2.575.2.775.2 1.175s-.067.792-.2 1.175a2.5 2.5 0 0 1-.6.975l-17.2 17.2q-.4.4-.975.6c-.575.2-.775.2-1.175.2m4.05-18.65-5.15 5.15q-.45.45-.425 1.05t.475 1.05c.45.45.658.45 1.075.45s.775-.15 1.075-.45l7.7-7.7q.45-.45.45-1.05c0-.6-.15-.75-.45-1.05l-7.75-7.75q-.45-.45-1.05-.45c-.6 0-.75.15-1.05.45s-.45.658-.45 1.075.15.775.45 1.075l5.1 5.15h-12.4q-.65 0-1.075.425c-.425.425-.425.642-.425 1.075s.142.792.425 1.075.642.425 1.075.425z"/></svg>            <div>
+                Referenced by 4 items
+            </div>
+        </a>
+    
+    </div>
+            
+            
+            
+                    </div>
+    </div>
+
+    <div class="actions mb-xl">
+        <h5>Actions</h5>
+
+        <div class="icon-list text-link">
+
+            
+                            <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/edit" data-shortcut="edit" class="icon-list-item">
+                    <span><svg class="svg-icon" data-icon="edit" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/><path fill="none" d="M0 0h24v24H0z"/></svg></span>
+                    <span>Edit</span>
+                </a>
+                                        <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/copy" data-shortcut="copy" class="icon-list-item">
+                    <span><svg class="svg-icon" data-icon="copy" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z"/></svg></span>
+                    <span>Copy</span>
+                </a>
+                                        	                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/move" data-shortcut="move" class="icon-list-item">
+	                    <span><svg class="svg-icon" data-icon="folder" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"/><path fill="none" d="M0 0h24v24H0z"/></svg></span>
+	                    <span>Move</span>
+	                </a>
+                                        <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/revisions" data-shortcut="revisions" class="icon-list-item">
+                <span><svg class="svg-icon" data-icon="history" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.95 8.95 0 0 0 13 21a9 9 0 0 0 0-18m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"/></svg></span>
+                <span>Revisions</span>
+            </a>
+                                        <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/delete" data-shortcut="delete" class="icon-list-item">
+                    <span><svg class="svg-icon" data-icon="delete" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/><path fill="none" d="M0 0h24v24H0z"/></svg></span>
+                    <span>Delete</span>
+                </a>
+            
+            <hr class="primary-background"/>
+
+                                        <form action="https://bookstack.shared.acrist-services.com/favourites/add" method="POST">
+    <input type="hidden" name="_token" value="4KdJQh9MIgU5iLFUeNg8Vp6cYbOn8jYvIv11MpEI" autocomplete="off">
+    <input type="hidden" name="type" value="page">
+    <input type="hidden" name="id" value="858">
+    <button type="submit" data-shortcut="favourite" class="icon-list-item text-link">
+        <span><svg class="svg-icon" data-icon="star-outline" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m22 9.24-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28z"/></svg></span>
+        <span>Favourite</span>
+    </button>
+</form>                                        <div component="dropdown"
+     class="dropdown-container"
+     id="export-menu">
+
+    <div refs="dropdown@toggle"
+         class="icon-list-item"
+         aria-haspopup="true"
+         aria-expanded="false"
+         aria-label="Export"
+         data-shortcut="export"
+         tabindex="0">
+        <span><svg class="svg-icon" data-icon="export" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"/></svg></span>
+        <span>Export</span>
+    </div>
+
+    <ul refs="dropdown@menu" class="wide dropdown-menu" role="menu">
+        <li><a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/export/html" target="_blank" class="label-item"><span>Contained Web File</span><span>.html</span></a></li>
+        <li><a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/export/pdf" target="_blank" class="label-item"><span>PDF File</span><span>.pdf</span></a></li>
+        <li><a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/export/plaintext" target="_blank" class="label-item"><span>Plain Text File</span><span>.txt</span></a></li>
+        <li><a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/export/markdown" target="_blank" class="label-item"><span>Markdown File</span><span>.md</span></a></li>
+    </ul>
+
+</div>
+                    </div>
+
+    </div>
+                    </aside>
+                </div>
+
+                <div class="tri-layout-left print-hidden" id="sidebar">
+                    <aside class="tri-layout-left-contents">
+                        
+    
+    
+            <nav id="page-navigation" class="mb-xl" aria-label="Page Navigation">
+            <h5>Page Navigation</h5>
+            <div class="body">
+                <div class="sidebar-page-nav menu">
+                                            <li class="page-nav-item h1">
+                            <a href="#bkmrk-diagram" class="text-limit-lines-1 block">Diagram</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h1">
+                            <a href="#bkmrk-components" class="text-limit-lines-1 block">Components</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h1">
+                            <a href="#bkmrk-1.-the-config-%E2%80%94-one-" class="text-limit-lines-1 block">1. The config — one ConfigMap per probe</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h1">
+                            <a href="#bkmrk-2.-two-consumers-of-" class="text-limit-lines-1 block">2. Two consumers of the same probe files</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h2">
+                            <a href="#bkmrk-gatus-%28the-prober%29" class="text-limit-lines-1 block">Gatus (the prober)</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h2">
+                            <a href="#bkmrk-api-framework-%28%2Flive" class="text-limit-lines-1 block">api-framework (/liveness)</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h1">
+                            <a href="#bkmrk-3.-probe-results-as-" class="text-limit-lines-1 block">3. Probe results as logs (promtail → Loki)</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h2">
+                            <a href="#bkmrk-why-the-duplicate-%2A_" class="text-limit-lines-1 block">Why the duplicate *_endpoint labels</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h2">
+                            <a href="#bkmrk-reading-the-current-" class="text-limit-lines-1 block">Reading the current status</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h1">
+                            <a href="#bkmrk-4.-grafana" class="text-limit-lines-1 block">4. Grafana</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h1">
+                            <a href="#bkmrk-5.-vmagent%2C-the-metr" class="text-limit-lines-1 block">5. vmagent, the metrics path</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h1">
+                            <a href="#bkmrk-6.-alerting" class="text-limit-lines-1 block">6. Alerting</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h1">
+                            <a href="#bkmrk-7.-operations" class="text-limit-lines-1 block">7. Operations</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                            <li class="page-nav-item h1">
+                            <a href="#bkmrk-source-map" class="text-limit-lines-1 block">Source map</a>
+                            <div class="link-background sidebar-page-nav-bullet"></div>
+                        </li>
+                                    </div>
+            </div>
+        </nav>
+    
+    <nav id="book-tree"
+     class="book-tree mb-xl"
+     aria-label="Book Navigation">
+
+    <h5>Book Navigation</h5>
+
+    <ul class="sidebar-page-list mt-xs menu entity-list">
+                    <li class="list-item-book book">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides" class="book   entity-list-item" data-entity-type="book" data-entity-id="17">
+    <span role="presentation" class="icon text-book"><svg class="svg-icon" data-icon="book" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2M6 4h5v8l-2.5-1.5L6 12z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Guides</h4>
+            
+    </div>
+</a>            </li>
+        
+                    <li class="list-item-chapter chapter ">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/chapter/developer" class="chapter   entity-list-item" data-entity-type="chapter" data-entity-id="10">
+    <span role="presentation" class="icon text-chapter"><svg class="svg-icon" data-icon="chapter" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1 9H9V9h10zm-4 4H9v-2h6zm4-8H9V5h10z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">👨‍💻 Developer</h4>
+            
+    </div>
+</a>
+                                    <div class="entity-list-item no-hover">
+                        <span role="presentation" class="icon text-chapter"></span>
+                        <div class="content">
+                            <div component="chapter-contents" class="chapter-child-menu">
+    <button type="button"
+            refs="chapter-contents@toggle"
+            aria-expanded="false"
+            class="text-muted chapter-contents-toggle ">
+        <svg class="svg-icon" data-icon="caret-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 17.5l5-5-5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg> <svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg> <span>14 Pages</span>
+    </button>
+    <ul refs="chapter-contents@list"
+        class="chapter-contents-list sub-menu inset-list "         role="menu">
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/how-to-develop-wip" class="page   entity-list-item" data-entity-type="page" data-entity-id="23">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🛠️ How To Develop? (WIP)</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/python-guidelines" class="page   entity-list-item" data-entity-type="page" data-entity-id="24">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🐍 Python Guidelines</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/how-to-test-wip" class="page   entity-list-item" data-entity-type="page" data-entity-id="69">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🧪 How to test ? (WIP)</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/dev-hub-repository-wip" class="page   entity-list-item" data-entity-type="page" data-entity-id="30">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🗃️ Dev Hub Repository (WIP)</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/projects-makefile-wip" class="page   entity-list-item" data-entity-type="page" data-entity-id="31">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">⚒️ Projects Makefile (WIP)</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/microservice-development-wip" class="page   entity-list-item" data-entity-type="page" data-entity-id="110">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Microservice development (WIP)</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/projects-deployment" class="page   entity-list-item" data-entity-type="page" data-entity-id="22">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🚀 Projects Deployment</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/acri-environments-wip" class="page   entity-list-item" data-entity-type="page" data-entity-id="54">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🌍 ACRI Environments (WIP)</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/how-to-do-logging" class="page   entity-list-item" data-entity-type="page" data-entity-id="78">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">How to do Logging</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/exception-management" class="page   entity-list-item" data-entity-type="page" data-entity-id="79">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Exception Management</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/how-to-work-with-databases" class="page   entity-list-item" data-entity-type="page" data-entity-id="81">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">How to work with databases?</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/acri-libraries" class="page   entity-list-item" data-entity-type="page" data-entity-id="111">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">📚 Acri Libraries</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring" class="page   entity-list-item" data-entity-type="page" data-entity-id="780">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🖥️ Monitoring</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/project-build-workflow" class="page   entity-list-item" data-entity-type="page" data-entity-id="1013">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Project Build workflow</h4>
+            
+    </div>
+</a>            </li>
+            </ul>
+</div>                        </div>
+                    </div>
+
+                
+            </li>
+                    <li class="list-item-chapter chapter ">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/chapter/systems" class="chapter   entity-list-item" data-entity-type="chapter" data-entity-id="4">
+    <span role="presentation" class="icon text-chapter"><svg class="svg-icon" data-icon="chapter" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1 9H9V9h10zm-4 4H9v-2h6zm4-8H9V5h10z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">⚙️🖥️ Systems</h4>
+            
+    </div>
+</a>
+                                    <div class="entity-list-item no-hover">
+                        <span role="presentation" class="icon text-chapter"></span>
+                        <div class="content">
+                            <div component="chapter-contents" class="chapter-child-menu">
+    <button type="button"
+            refs="chapter-contents@toggle"
+            aria-expanded="false"
+            class="text-muted chapter-contents-toggle ">
+        <svg class="svg-icon" data-icon="caret-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 17.5l5-5-5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg> <svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg> <span>3 Pages</span>
+    </button>
+    <ul refs="chapter-contents@list"
+        class="chapter-contents-list sub-menu inset-list "         role="menu">
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/stack-tools" class="page   entity-list-item" data-entity-type="page" data-entity-id="28">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🧰 Stack &amp; Tools</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/ensuring-environment-independence" class="page   entity-list-item" data-entity-type="page" data-entity-id="48">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🧱 Ensuring Environment Independence</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/ci-pipelines" class="page   entity-list-item" data-entity-type="page" data-entity-id="49">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🔁 CI pipelines</h4>
+            
+    </div>
+</a>            </li>
+            </ul>
+</div>                        </div>
+                    </div>
+
+                
+            </li>
+                    <li class="list-item-chapter chapter ">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/chapter/web" class="chapter   entity-list-item" data-entity-type="chapter" data-entity-id="5">
+    <span role="presentation" class="icon text-chapter"><svg class="svg-icon" data-icon="chapter" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1 9H9V9h10zm-4 4H9v-2h6zm4-8H9V5h10z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🌐 Web</h4>
+            
+    </div>
+</a>
+                                    <div class="entity-list-item no-hover">
+                        <span role="presentation" class="icon text-chapter"></span>
+                        <div class="content">
+                            <div component="chapter-contents" class="chapter-child-menu">
+    <button type="button"
+            refs="chapter-contents@toggle"
+            aria-expanded="false"
+            class="text-muted chapter-contents-toggle ">
+        <svg class="svg-icon" data-icon="caret-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 17.5l5-5-5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg> <svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg> <span>2 Pages</span>
+    </button>
+    <ul refs="chapter-contents@list"
+        class="chapter-contents-list sub-menu inset-list "         role="menu">
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/nodejs-guidelines" class="page   entity-list-item" data-entity-type="page" data-entity-id="25">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">NodeJS Guidelines</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/eco-system" class="page   entity-list-item" data-entity-type="page" data-entity-id="21">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Eco system</h4>
+            
+    </div>
+</a>            </li>
+            </ul>
+</div>                        </div>
+                    </div>
+
+                
+            </li>
+                    <li class="list-item-chapter chapter ">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/chapter/how-to-document" class="chapter   entity-list-item" data-entity-type="chapter" data-entity-id="6">
+    <span role="presentation" class="icon text-chapter"><svg class="svg-icon" data-icon="chapter" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1 9H9V9h10zm-4 4H9v-2h6zm4-8H9V5h10z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">📝 How to document?</h4>
+            
+    </div>
+</a>
+                                    <div class="entity-list-item no-hover">
+                        <span role="presentation" class="icon text-chapter"></span>
+                        <div class="content">
+                            <div component="chapter-contents" class="chapter-child-menu">
+    <button type="button"
+            refs="chapter-contents@toggle"
+            aria-expanded="false"
+            class="text-muted chapter-contents-toggle ">
+        <svg class="svg-icon" data-icon="caret-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 17.5l5-5-5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg> <svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg> <span>4 Pages</span>
+    </button>
+    <ul refs="chapter-contents@list"
+        class="chapter-contents-list sub-menu inset-list "         role="menu">
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/how-to-write-readmemd-wip" class="page   entity-list-item" data-entity-type="page" data-entity-id="32">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">✍️ How to write &quot;Readme.md&quot;? (WIP)</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/service-template-page" class="page   entity-list-item" data-entity-type="page" data-entity-id="45">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Service Template Page</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/project-template-page" class="page   entity-list-item" data-entity-type="page" data-entity-id="9">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Project Template Page</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/markdown-examples" class="page   entity-list-item" data-entity-type="page" data-entity-id="170">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Markdown Examples</h4>
+            
+    </div>
+</a>            </li>
+            </ul>
+</div>                        </div>
+                    </div>
+
+                
+            </li>
+                    <li class="list-item-chapter chapter ">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/chapter/drafts" class="chapter   entity-list-item" data-entity-type="chapter" data-entity-id="24">
+    <span role="presentation" class="icon text-chapter"><svg class="svg-icon" data-icon="chapter" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1 9H9V9h10zm-4 4H9v-2h6zm4-8H9V5h10z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Drafts</h4>
+            
+    </div>
+</a>
+                                    <div class="entity-list-item no-hover">
+                        <span role="presentation" class="icon text-chapter"></span>
+                        <div class="content">
+                            <div component="chapter-contents" class="chapter-child-menu">
+    <button type="button"
+            refs="chapter-contents@toggle"
+            aria-expanded="false"
+            class="text-muted chapter-contents-toggle ">
+        <svg class="svg-icon" data-icon="caret-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 17.5l5-5-5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg> <svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg> <span>1 Page</span>
+    </button>
+    <ul refs="chapter-contents@list"
+        class="chapter-contents-list sub-menu inset-list "         role="menu">
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/development-environment-aka-dev-env-wip" class="page   entity-list-item" data-entity-type="page" data-entity-id="116">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Development environment a.k.a dev-env (WIP)</h4>
+            
+    </div>
+</a>            </li>
+            </ul>
+</div>                        </div>
+                    </div>
+
+                
+            </li>
+                    <li class="list-item-chapter chapter ">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/chapter/work-envs-wsl-vms" class="chapter   entity-list-item" data-entity-type="chapter" data-entity-id="41">
+    <span role="presentation" class="icon text-chapter"><svg class="svg-icon" data-icon="chapter" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1 9H9V9h10zm-4 4H9v-2h6zm4-8H9V5h10z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Work Envs (WSL, VMs...)</h4>
+            
+    </div>
+</a>
+                                    <div class="entity-list-item no-hover">
+                        <span role="presentation" class="icon text-chapter"></span>
+                        <div class="content">
+                            <div component="chapter-contents" class="chapter-child-menu">
+    <button type="button"
+            refs="chapter-contents@toggle"
+            aria-expanded="false"
+            class="text-muted chapter-contents-toggle ">
+        <svg class="svg-icon" data-icon="caret-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 17.5l5-5-5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg> <svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg> <span>3 Pages</span>
+    </button>
+    <ul refs="chapter-contents@list"
+        class="chapter-contents-list sub-menu inset-list "         role="menu">
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/wsl" class="page   entity-list-item" data-entity-type="page" data-entity-id="70">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">🐧 WSL</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/wsl-disk-space-issues-and-solutions" class="page   entity-list-item" data-entity-type="page" data-entity-id="185">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">WSL Disk Space Issues and Solutions</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/mount-disk-network-drive" class="page   entity-list-item" data-entity-type="page" data-entity-id="186">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Mount Disk network drive</h4>
+            
+    </div>
+</a>            </li>
+            </ul>
+</div>                        </div>
+                    </div>
+
+                
+            </li>
+                    <li class="list-item-page page ">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/esa-vpn-wsl" class="page   entity-list-item" data-entity-type="page" data-entity-id="404">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">ESA VPN WSL</h4>
+            
+    </div>
+</a>
+                
+            </li>
+                    <li class="list-item-chapter chapter ">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/chapter/monitoring" class="chapter   entity-list-item" data-entity-type="chapter" data-entity-id="147">
+    <span role="presentation" class="icon text-chapter"><svg class="svg-icon" data-icon="chapter" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1 9H9V9h10zm-4 4H9v-2h6zm4-8H9V5h10z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">📈Monitoring</h4>
+            
+    </div>
+</a>
+                                    <div class="entity-list-item no-hover">
+                        <span role="presentation" class="icon text-chapter"></span>
+                        <div class="content">
+                            <div component="chapter-contents" class="chapter-child-menu">
+    <button type="button"
+            refs="chapter-contents@toggle"
+            aria-expanded="true"
+            class="text-muted chapter-contents-toggle  open ">
+        <svg class="svg-icon" data-icon="caret-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 17.5l5-5-5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg> <svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg> <span>6 Pages</span>
+    </button>
+    <ul refs="chapter-contents@list"
+        class="chapter-contents-list sub-menu inset-list  open "         style="display: block;"         role="menu">
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-introduction" class="page   entity-list-item" data-entity-type="page" data-entity-id="849">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">➡️ Monitoring - Introduction</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-alerting" class="page   entity-list-item" data-entity-type="page" data-entity-id="852">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Monitoring - alerting</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-architecture" class="page   entity-list-item" data-entity-type="page" data-entity-id="855">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Monitoring - architecture</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus" class="page  selected entity-list-item" data-entity-type="page" data-entity-id="858">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Monitoring - health prober (gatus)</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-services-probes" class="page   entity-list-item" data-entity-type="page" data-entity-id="861">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Monitoring - Services &amp; probes</h4>
+            
+    </div>
+</a>            </li>
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-dashboards" class="page   entity-list-item" data-entity-type="page" data-entity-id="864">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Monitoring - Dashboards</h4>
+            
+    </div>
+</a>            </li>
+            </ul>
+</div>                        </div>
+                    </div>
+
+                
+            </li>
+                    <li class="list-item-chapter chapter ">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/chapter/acp" class="chapter   entity-list-item" data-entity-type="chapter" data-entity-id="164">
+    <span role="presentation" class="icon text-chapter"><svg class="svg-icon" data-icon="chapter" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1 9H9V9h10zm-4 4H9v-2h6zm4-8H9V5h10z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">ACP</h4>
+            
+    </div>
+</a>
+                                    <div class="entity-list-item no-hover">
+                        <span role="presentation" class="icon text-chapter"></span>
+                        <div class="content">
+                            <div component="chapter-contents" class="chapter-child-menu">
+    <button type="button"
+            refs="chapter-contents@toggle"
+            aria-expanded="false"
+            class="text-muted chapter-contents-toggle ">
+        <svg class="svg-icon" data-icon="caret-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 17.5l5-5-5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg> <svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg> <span>1 Page</span>
+    </button>
+    <ul refs="chapter-contents@list"
+        class="chapter-contents-list sub-menu inset-list "         role="menu">
+                    <li class="list-item-page " role="presentation">
+                <a href="https://bookstack.shared.acrist-services.com/books/guides/page/adding-acp-authentication" class="page   entity-list-item" data-entity-type="page" data-entity-id="1073">
+    <span role="presentation" class="icon text-page"><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+    <div class="content">
+            <h4 class="entity-list-item-name break-text">Adding ACP authentication</h4>
+            
+    </div>
+</a>            </li>
+            </ul>
+</div>                        </div>
+                    </div>
+
+                
+            </li>
+            </ul>
+</nav>                    </aside>
+                </div>
+            </div>
+        </div>
+
+        <div class=" tri-layout-middle">
+            <div id="main-content" class="tri-layout-middle-contents">
+                
+    <div class="mb-m print-hidden">
+        <nav class="breadcrumbs text-center" aria-label="Breadcrumb">
+    
+    
+            <a href="https://bookstack.shared.acrist-services.com/books" class="text-book icon-list-item outline-hover">
+            <span><svg class="svg-icon" data-icon="books" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M19.252 1.708H8.663a1.77 1.77 0 0 0-1.765 1.764v14.12c0 .97.794 1.764 1.765 1.764h10.59a1.77 1.77 0 0 0 1.764-1.765V3.472a1.77 1.77 0 0 0-1.765-1.764M8.663 3.472h4.412v7.06L10.87 9.208l-2.206 1.324z"/><path fill="none" d="M30.61 3.203h24v24h-24z"/><path d="M2.966 6.61v14c0 1.1.9 2 2 2h14v-2h-14v-14z"/></svg></span>
+            <span>Books</span>
+        </a>
+            
+    
+    
+            
+                
+                                    <div components="dropdown dropdown-search"
+     option:dropdown-search:url="/search/entity/siblings?entity_type=book&entity_id=17"
+     option:dropdown-search:local-search-selector=".entity-list-item"
+     class="dropdown-search">
+    <div class="dropdown-search-toggle-breadcrumb" refs="dropdown@toggle"
+         aria-haspopup="true" aria-expanded="false" tabindex="0">
+        <div class="separator"><svg class="svg-icon" data-icon="chevron-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/><path d="M0 0h24v24H0z" fill="none"/></svg></div>
+    </div>
+    <div refs="dropdown@menu" class="dropdown-search-dropdown card" role="menu">
+        <div class="dropdown-search-search">
+            <svg class="svg-icon" data-icon="search" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/><path fill="none" d="M0 0h24v24H0z"/></svg>            <input refs="dropdown-search@searchInput"
+                   aria-label="Search"
+                   autocomplete="off"
+                   placeholder="Search"
+                   type="text">
+        </div>
+        <div refs="dropdown-search@loading">
+            <div class="loading-container">
+    <div></div>
+    <div></div>
+    <div></div>
+    </div>        </div>
+        <div refs="dropdown-search@listContainer" class="dropdown-search-list px-m" tabindex="-1"></div>
+    </div>
+</div>                        <a href="https://bookstack.shared.acrist-services.com/books/guides" class="text-book icon-list-item outline-hover">
+                <span><svg class="svg-icon" data-icon="book" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2M6 4h5v8l-2.5-1.5L6 12z"/></svg></span>
+                <span>
+                    Guides
+                </span>
+            </a>
+                            
+                
+                                    <div components="dropdown dropdown-search"
+     option:dropdown-search:url="/search/entity/siblings?entity_type=chapter&entity_id=147"
+     option:dropdown-search:local-search-selector=".entity-list-item"
+     class="dropdown-search">
+    <div class="dropdown-search-toggle-breadcrumb" refs="dropdown@toggle"
+         aria-haspopup="true" aria-expanded="false" tabindex="0">
+        <div class="separator"><svg class="svg-icon" data-icon="chevron-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/><path d="M0 0h24v24H0z" fill="none"/></svg></div>
+    </div>
+    <div refs="dropdown@menu" class="dropdown-search-dropdown card" role="menu">
+        <div class="dropdown-search-search">
+            <svg class="svg-icon" data-icon="search" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/><path fill="none" d="M0 0h24v24H0z"/></svg>            <input refs="dropdown-search@searchInput"
+                   aria-label="Search"
+                   autocomplete="off"
+                   placeholder="Search"
+                   type="text">
+        </div>
+        <div refs="dropdown-search@loading">
+            <div class="loading-container">
+    <div></div>
+    <div></div>
+    <div></div>
+    </div>        </div>
+        <div refs="dropdown-search@listContainer" class="dropdown-search-list px-m" tabindex="-1"></div>
+    </div>
+</div>                        <a href="https://bookstack.shared.acrist-services.com/books/guides/chapter/monitoring" class="text-chapter icon-list-item outline-hover">
+                <span><svg class="svg-icon" data-icon="chapter" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1 9H9V9h10zm-4 4H9v-2h6zm4-8H9V5h10z"/></svg></span>
+                <span>
+                    📈Monitoring
+                </span>
+            </a>
+                            
+                
+                                    <div components="dropdown dropdown-search"
+     option:dropdown-search:url="/search/entity/siblings?entity_type=page&entity_id=858"
+     option:dropdown-search:local-search-selector=".entity-list-item"
+     class="dropdown-search">
+    <div class="dropdown-search-toggle-breadcrumb" refs="dropdown@toggle"
+         aria-haspopup="true" aria-expanded="false" tabindex="0">
+        <div class="separator"><svg class="svg-icon" data-icon="chevron-right" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/><path d="M0 0h24v24H0z" fill="none"/></svg></div>
+    </div>
+    <div refs="dropdown@menu" class="dropdown-search-dropdown card" role="menu">
+        <div class="dropdown-search-search">
+            <svg class="svg-icon" data-icon="search" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/><path fill="none" d="M0 0h24v24H0z"/></svg>            <input refs="dropdown-search@searchInput"
+                   aria-label="Search"
+                   autocomplete="off"
+                   placeholder="Search"
+                   type="text">
+        </div>
+        <div refs="dropdown-search@loading">
+            <div class="loading-container">
+    <div></div>
+    <div></div>
+    <div></div>
+    </div>        </div>
+        <div refs="dropdown-search@listContainer" class="dropdown-search-list px-m" tabindex="-1"></div>
+    </div>
+</div>                        <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus" class="text-page icon-list-item outline-hover">
+                <span><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+                <span>
+                    Monitoring - health pr...
+                </span>
+            </a>
+                    </nav>    </div>
+
+    <main class="content-wrap card">
+        <div component="page-display"
+             option:page-display:page-id="858"
+             class="page-content clearfix">
+            <div dir="auto">
+
+    <h1 class="break-text" id="bkmrk-page-title">Monitoring - health prober (gatus)</h1>
+
+    <div style="clear:left;"></div>
+
+            <p id="bkmrk-how-liveness%2Freadine">How liveness/readiness and dependency monitoring work for the api-framework services.</p>
+<p id="bkmrk-the-design-principle">The design principle: <strong>one source of truth, split one file per probe</strong>. Each thing to probe is
+declared once — its url, params, auth, interval, and success conditions all <strong>together</strong> in a
+probe file — and each probe is its own ConfigMap. Gatus mounts all of them; each service fuses
+only the ConfigMaps it needs into one dir via a projected volume. No module/target split, no
+separate "how to probe" config, no new probe per token, and — because a service only references
+its own probe ConfigMaps — its config/secrets are scoped to what it needs.</p>
+<h2 id="bkmrk-diagram">Diagram</h2>
+<pre id="bkmrk-flowchart-tb-subgrap"><code class="language-mermaid">flowchart TB
+    subgraph MON["namespace: monitoring"]
+        PROMTAIL["promtail&lt;br/&gt;tails pod logs&lt;br/&gt;labels: endpoint · group · cluster&lt;br/&gt;service_endpoint · dependency_endpoint · prober_namespace"]
+        LOKI["Loki&lt;br/&gt;log store&lt;br/&gt;+ ruler: rules/health-prober.yaml every 30s"]
+        AM["Alertmanager&lt;br/&gt;group_by cluster+namespace&lt;br/&gt;renders project.tmpl"]
+        GRAF["Grafana&lt;br/&gt;project-status · project-prober-details · namespaces-status&lt;br/&gt;LogQL over Loki (uid loki-shared)"]
+    end
+
+    subgraph PROJ["namespace: project (api-framework)"]
+        GC["per-probe ConfigMaps&lt;br/&gt;health-prober-*&lt;br/&gt;url + auth + interval + conditions&lt;br/&gt;+ critical (required)"]
+        SEC["keycloak-config&lt;br/&gt;tokens via ${ENV}"]
+        GATUS["Gatus — the prober&lt;br/&gt;mounts ALL probe ConfigMaps (subPath)&lt;br/&gt;http · tcp · apikey · oauth2&lt;br/&gt;logs [watchdog.execute] per probe"]
+        MAIL["smtp-service (maildev)&lt;br/&gt;dev only: SMTP :1025 · UI :1080"]
+        VM["vmagent (optional)&lt;br/&gt;scrapes /metrics&lt;br/&gt;remote_write + cluster label"]
+
+        subgraph SVC["api-framework service (microservice-N)"]
+            READER["HEALTH_PROBER_CONFIG reader&lt;br/&gt;validate (name·url·critical) + build checks&lt;br/&gt;hot-reload every 30s · bad config → readiness false"]
+            ROUTES["/liveness · /readiness"]
+            MTR["/metrics&lt;br/&gt;liveness_status (2/1/0)"]
+        end
+    end
+
+    PROM["prometheus-server&lt;br/&gt;cluster Prometheus"]
+    DEPS["external dependencies&lt;br/&gt;keycloak · postgres · external APIs"]
+
+    %% config: two consumers, different mounts / reload behaviour
+    GC --&gt;|projected · hot-reload 30s| READER
+    GC --&gt;|subPath · restart to reload| GATUS
+    SEC -.-&gt;|$ENV expand| GATUS
+    SEC -.-&gt;|$ENV expand| READER
+
+    %% app-side checks (this service's own deps)
+    READER --&gt; ROUTES
+    ROUTES -.-&gt;|publishes| MTR
+    READER --&gt;|app-side checks| DEPS
+
+    %% prober probes everything
+    GATUS --&gt;|probe /liveness| ROUTES
+    GATUS --&gt;|probe| DEPS
+
+    %% log-native pipeline: promtail ships the probe results, Loki serves both consumers
+    GATUS ==&gt;|stdout| PROMTAIL
+    PROMTAIL ==&gt;|push| LOKI
+    LOKI ==&gt;|firing alerts, /api/v2/alerts| AM
+    AM ==&gt;|SMTP| MAIL
+    GRAF --&gt;|LogQL query| LOKI
+
+    %% second, optional path: metrics to the cluster's own Prometheus
+    GATUS --&gt;|"/metrics: gatus_results_*"| VM
+    MTR --&gt;|"/metrics: liveness_status"| VM
+    VM ==&gt;|remote_write| PROM
+</code></pre>
+<h2 id="bkmrk-components">Components</h2>
+<table id="bkmrk-component-role-where">
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gatus</strong></td>
+<td>The prober. Probes services + dependencies on a schedule; logs one <code>[watchdog.execute]</code> line per probe.</td>
+<td><code>k8s/config/templates/health-prober.yaml</code></td>
+</tr>
+<tr>
+<td><strong>per-probe ConfigMaps</strong></td>
+<td>The source of truth — <code>health-prober-base</code> (metrics/alerting) + <code>health-prober-*</code> (one per endpoint).</td>
+<td><code>health-prober.yaml</code></td>
+</tr>
+<tr>
+<td><strong>api-framework</strong></td>
+<td>Each service mounts only the probe ConfigMaps it needs (projected volume) and builds them for <code>/liveness</code>; publishes <code>liveness_status</code>.</td>
+<td><code>api_framework/services/prober_config.py</code>, <code>liveness.py</code></td>
+</tr>
+<tr>
+<td><strong>promtail</strong></td>
+<td>Tails the prober's logs and promotes the probe result to Loki labels.</td>
+<td><code>promtail.yaml</code></td>
+</tr>
+<tr>
+<td><strong>Loki</strong></td>
+<td>Stores the probe results and runs the <strong>ruler</strong> that evaluates the alert rules.</td>
+<td><code>loki.yaml</code>, <code>rules/health-prober.yaml</code></td>
+</tr>
+<tr>
+<td><strong>Alertmanager</strong></td>
+<td>Groups firing alerts per project and mails them.</td>
+<td><code>alertmanager.yaml</code>, <code>alerting/</code></td>
+</tr>
+<tr>
+<td><strong>Grafana</strong></td>
+<td>Dashboards over Loki.</td>
+<td><code>grafana.yaml</code>, <code>dashboards/</code></td>
+</tr>
+<tr>
+<td><strong>vmagent</strong> (optional)</td>
+<td>Scrapes the prober's and the services' <code>/metrics</code> and remote-writes them to the cluster Prometheus.</td>
+<td>the chart's <code>vmagent.*</code> values</td>
+</tr>
+</tbody>
+</table>
+<p id="bkmrk-the-probe-results-tr">The probe results travel to the dashboards and alerts as <strong>logs</strong>. Metrics are a second, optional
+path: see vmagent below. In the dev env <code>prometheus</code> and <code>vmagent</code> are
+deployed but no dashboard queries them — see <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-dashboards">Monitoring - Dashboards</a>
+for why the dashboards are LogQL.</p>
+<h2 id="bkmrk-1.-the-config-%E2%80%94-one-">1. The config — one ConfigMap per probe</h2>
+<p id="bkmrk-the-source-of-truth-">The source of truth is one ConfigMap per probe: <code>health-prober-base</code> holds <code>metrics</code> + <code>alerting</code>; each
+<code>health-prober-*</code> holds one endpoint. Gatus mounts all of them; each microservice fuses only the
+ones it needs via a projected volume. A probe ConfigMap:</p>
+<pre id="bkmrk-%23-health-prober-keyc"><code class="language-yaml"># health-prober-keycloak-oauth (oauth2 client-credentials, secret via ${ENV})
+endpoints:
+  - name: keycloak-oauth
+    group: dependency
+    url: "https://keycloak/realms/DSY/protocol/openid-connect/userinfo"
+    critical: "false"       # REQUIRED
+    client:
+      oauth2:
+        token-url: "https://keycloak/realms/DSY/protocol/openid-connect/token"
+        client-id: "dev-env-client"
+        client-secret: "${KEYCLOAK_CLIENT_SECRET}"
+        scopes: ["openid"]
+    conditions: ["[STATUS] == 200"]
+</code></pre>
+<pre id="bkmrk-%23-health-prober-post"><code class="language-yaml"># health-prober-postgres (tcp)
+endpoints:
+  - name: postgres-db
+    group: dependency
+    url: "tcp://postgres:5432"
+    critical: "true"        # REQUIRED
+    conditions: ["[CONNECTED] == true"]
+</code></pre>
+<p id="bkmrk-conventions%3A">Conventions:</p>
+<ul id="bkmrk-group-%E2%80%94-service-%28an-">
+<li>
+<strong><code>group</code></strong> — <code>service</code> (an api-framework app; feeds the up/down + crash-fallback signal) or
+<code>dependency</code> (something a service relies on).</li>
+<li>
+<strong><code>critical</code></strong> (REQUIRED, <code>"true"</code>/<code>"false"</code>) — whether a failure fails a service's <code>/liveness</code>
+(critical down → status <code>down</code>; non-critical down → <code>degraded</code>). Gatus ignores it.</li>
+<li>
+<strong>Enforced at startup</strong> — a mounted config missing <code>name</code>/<code>url</code>/<code>critical</code>, or otherwise
+malformed, keeps the service <strong>not-ready</strong>: <code>/readiness</code> = <code>503</code> with <code>"bad liveness probe config"</code>.</li>
+<li>
+<strong>Selection is by mounting</strong> — there is no owner key. Each microservice's projected volume lists
+the probe ConfigMaps it needs; Gatus mounts all. This scopes each service's config <strong>and
+secrets</strong> (e.g. the meteofrance token lives only in <code>health-prober-meteofrance</code>, mounted to Gatus).</li>
+<li>
+<strong>Secrets</strong> — <code>${VAR}</code> is expanded from the environment by <strong>both</strong> Gatus and the library, so
+tokens live in Secrets/ConfigMaps (<code>keycloak-config</code>), never in the file.</li>
+</ul>
+<h2 id="bkmrk-2.-two-consumers-of-">2. Two consumers of the same probe files</h2>
+<h3 id="bkmrk-gatus-%28the-prober%29">Gatus (the prober)</h3>
+<p id="bkmrk-mounts-all-probe-con">Mounts <strong>all</strong> probe ConfigMaps via <code>subPath</code> into a clean <code>/config</code> dir (directory mode) and
+probes every endpoint on its interval — http, tcp, header-auth (<code>apikey</code>/bearer), and oauth2
+client-credentials. Exposes results at <code>/metrics</code> (<code>gatus_results_*</code>). <code>subPath</code> does not
+propagate ConfigMap updates → <code>kubectl rollout restart deploy/health-prober</code> after edits.</p>
+<h3 id="bkmrk-api-framework-%28%2Flive">api-framework (<code>/liveness</code>)</h3>
+<p id="bkmrk-each-service-fuses-o">Each service fuses <strong>only its own</strong> probe ConfigMaps into <code>/etc/health-prober</code> via a projected volume and
+sets <code>HEALTH_PROBER_CONFIG=/etc/health-prober/*.yaml</code>. At startup <code>register_liveness_from_prober()</code> builds a
+<code>LivenessCheck</code> for <strong>every</strong> endpoint in those files — no filtering, because the mount already
+scoped it to this service's deps.</p>
+<p id="bkmrk-endpoint-%E2%86%92-check-map">Endpoint → check mapping (<code>prober_config.py</code> → <code>liveness.py</code>):</p>
+<table id="bkmrk-endpoint-check-url%3A-">
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url: http(s)://…</code> (+ optional <code>headers</code>)</td>
+<td><code>HTTPLivenessCheck</code></td>
+</tr>
+<tr>
+<td><code>url: tcp://host:port</code></td>
+<td><code>TCPLivenessCheck</code></td>
+</tr>
+<tr>
+<td><code>url: ssh://host[:port]</code></td>
+<td><code>SSHLivenessCheck</code> (validates the SSH banner; port default 22)</td>
+</tr>
+<tr>
+<td><code>http(s)</code> + <code>client.oauth2</code></td>
+<td><code>OAuth2ClientCredentialsLivenessCheck</code> (mints a token, calls the endpoint with it)</td>
+</tr>
+</tbody>
+</table>
+<p id="bkmrk-because-both-consume">Because both consumers read the same block, an endpoint like <code>keycloak-oauth</code> or a header-auth API
+is defined <strong>once</strong> and used in both places — never repeated.</p>
+<h2 id="bkmrk-3.-probe-results-as-">3. Probe results as logs (promtail → Loki)</h2>
+<p id="bkmrk-gatus-logs-one-line-">Gatus logs one line per probe, and that line is the signal everything downstream reads:</p>
+<pre id="bkmrk-2026%2F07%2F28-09%3A05%3A47-"><code>2026/07/28 09:05:47 [watchdog.execute] Monitored group=service; endpoint=microservice-2; success=false; errors=1; duration=2.43s
+</code></pre>
+<p id="bkmrk-promtail-%28promtail.y"><strong>promtail</strong> (<code>promtail.yaml</code>) tails the prober's stdout and promotes fields to Loki labels. Scoped to
+<code>{app="health-prober"}</code> so the cardinality stays bounded:</p>
+<table id="bkmrk-label-source-why-it-">
+<thead>
+<tr>
+<th>label</th>
+<th>source</th>
+<th>why it exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>endpoint</code>, <code>group</code></td>
+<td>regex over the log line</td>
+<td>the two labels every query selects on</td>
+</tr>
+<tr>
+<td><code>service_endpoint</code></td>
+<td>copy of <code>endpoint</code>, only on <code>group="service"</code> lines</td>
+<td>see the Loki caveat below</td>
+</tr>
+<tr>
+<td><code>dependency_endpoint</code></td>
+<td>copy of <code>endpoint</code>, only on <code>group="dependency"</code> lines</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>prober_namespace</code></td>
+<td>relabel: namespace, only on health-prober pods</td>
+<td>lets the dashboards list namespaces that actually run a prober</td>
+</tr>
+<tr>
+<td><code>cluster</code>, <code>namespace</code>, <code>pod</code>, …</td>
+<td>standard promtail relabels</td>
+<td>selectors + the pod-merge below</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bkmrk-why-the-duplicate-%2A_">Why the duplicate <code>*_endpoint</code> labels</h3>
+<p id="bkmrk-the-obvious-query-is">The obvious query is <code>label_values({group="service"}, endpoint)</code>. <strong>The shared Loki (2.6.x, from
+<code>loki-stack 2.10.2</code>) ignores the stream selector on the label-values API</strong> and returns every endpoint
+it knows, which put dependencies in the services row and vice versa. <code>label_values(service_endpoint)</code>
+carries the filter in the label name, so it needs no selector and works on any Loki version. Same
+reasoning for <code>prober_namespace</code>. The dev-env Loki (2.9.8) <em>does</em> honour selectors, which is exactly
+why the bug was invisible locally.</p>
+<h3 id="bkmrk-reading-the-current-">Reading the current status</h3>
+<p id="bkmrk-every-dashboard-pane">Every dashboard panel and alert rule uses the same expression shape:</p>
+<pre id="bkmrk-max-by-%28ep%29-%28-last_o"><code>max by (ep) (
+  last_over_time({app="health-prober", …} |= "watchdog.execute"
+    | pattern "&lt;_&gt; [watchdog.execute] Monitored group=&lt;grp&gt;; endpoint=&lt;ep&gt;; success=&lt;ok&gt;; errors=&lt;_&gt;; duration=&lt;_&gt;"
+    | label_format up=`{{if eq .ok "true"}}1{{else}}0{{end}}`
+    | label_format pod="", filename="", pod_template_hash="", node_name=""
+    | unwrap up [2m])
+) * 2
+</code></pre>
+<p id="bkmrk-two-details-that-are">Two details that are load-bearing:</p>
+<ul id="bkmrk-last_over_time%2C-not-">
+<li>
+<strong><code>last_over_time</code>, not <code>min_over_time</code>/<code>max_over_time</code>.</strong> A window aggregate reports the <em>worst
+value in the window</em>, so a service that went down 10s ago read "degraded" for a full 5 minutes.
+<code>last_over_time</code> reports the newest sample, so state changes land on the next probe.</li>
+<li>
+<strong>The <code>label_format</code> that blanks <code>pod</code>/<code>filename</code>/<code>pod_template_hash</code>/<code>node_name</code>.</strong> Each prober pod
+is its own Loki stream, so <code>last_over_time</code> returns one "last" per pod; a terminated pod's final
+<code>success=true</code> then outvoted the live pod's <code>success=false</code> for up to 2 minutes. Blanking those
+labels merges the streams so "latest" means latest.</li>
+</ul>
+<p id="bkmrk-the-%5B2m%5D-window-only">The <code>[2m]</code> window only has to be wider than the slowest probe interval (60s for meteofrance).</p>
+<h2 id="bkmrk-4.-grafana">4. Grafana</h2>
+<p id="bkmrk-three-dashboards-ove">Three dashboards over Loki, shared verbatim with the monitoring repo — see
+<a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-dashboards">Monitoring - Dashboards</a>.</p>
+<h2 id="bkmrk-5.-vmagent%2C-the-metr">5. vmagent, the metrics path</h2>
+<p id="bkmrk-gatus-also-exposes-%2F">Gatus also exposes <code>/metrics</code> (<code>gatus_results_total</code>, <code>gatus_results_duration_seconds</code>), and every
+api-framework service exposes <code>liveness_status</code> (2 = up, 1 = degraded, 0 = down). vmagent scrapes
+both and remote-writes them to the Prometheus of the <strong>same cluster</strong> — it is per cluster, not
+shared, unlike the logs which all land in one Loki.</p>
+<pre id="bkmrk-vmagent%3A-enabled%3A-tr"><code class="language-yaml">vmagent:
+  enabled: true
+  remoteWriteUrl: http://prometheus-server.monitoring.svc.cluster.local/api/v1/write
+  scrapeInterval: 10s
+  extraArgs:
+    - --remoteWrite.label=cluster=acri-dev    # per environment
+</code></pre>
+<p id="bkmrk-two-things-it-gets-y">Two things it gets you that the log path does not: the raw Gatus counters (useful for ratios and
+long windows), and the app's own <code>liveness_status</code>, which distinguishes <strong>degraded</strong> — a
+non-critical dependency down while the service still serves — from plain up/down. The dashboards
+cannot show that today because they read Gatus only.</p>
+<p id="bkmrk-details-worth-knowin">Details worth knowing:</p>
+<ul id="bkmrk-the-cluster-label-is">
+<li>
+<strong>The cluster label is stamped here</strong>, not by Gatus, which cannot label its own series. Forget it
+and dev and prod series merge.</li>
+<li>
+<strong>A writable queue directory is mandatory.</strong> vmagent defaults <code>-remoteWrite.tmpDataPath</code> to a path
+relative to the working directory and dies with <code>mkdir vmagent-remotewrite-data: permission denied</code> on a read-only filesystem. The chart passes an absolute path and mounts an emptyDir.</li>
+<li>
+<strong>Scrape targets</strong> default to the prober plus every <code>services</code> entry on <code>:5000</code>; override with
+<code>vmagent.extraScrapeTargets</code> when ports or hosts differ.</li>
+<li>
+<strong>Leave it off</strong> where no Prometheus consumes the series — a kind dev env, say. Nothing in the
+dashboards or alerts depends on it.</li>
+</ul>
+<h2 id="bkmrk-6.-alerting">6. Alerting</h2>
+<p id="bkmrk-the-loki-ruler-evalu">The Loki ruler evaluates alert rules over the same logs and pushes to Alertmanager, which mails one
+grouped notification per project — see <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-alerting">Monitoring - alerting</a>.</p>
+<h2 id="bkmrk-7.-operations">7. Operations</h2>
+<ul id="bkmrk-add%2Fchange-a-probe-%E2%80%94">
+<li>
+<strong>Add/change a probe</strong> — edit (or add) the <code>health-prober-*</code> ConfigMap.
+<ul>
+<li>
+<strong>Prober (Gatus)</strong> mounts via <code>subPath</code>, which does <strong>not</strong> propagate → <code>kubectl rollout restart deploy/health-prober</code>.</li>
+<li>
+<strong>Microservices</strong> mount via a <strong>projected</strong> volume (propagates in ~1 min) and the library
+<strong>re-reads the config every <code>LIVENESS_RELOAD_INTERVAL</code>s (default 30)</strong> — so <code>/liveness</code> updates
+with <strong>no restart</strong>. A brand-new probe still needs its mount added to <code>health-prober.yaml</code> and
+to each consuming microservice's projected volume.</li>
+</ul>
+</li>
+<li>
+<strong>Change a token/secret</strong> — env vars are fixed at container start, so this needs a pod restart.</li>
+<li>
+<strong>Change a promtail label</strong> — promtail does <strong>not</strong> hot-reload; the pods must restart. In prod the
+chart stamps a <code>checksum/config</code> annotation, so an ArgoCD sync rolls them for you. New labels are
+<strong>forward-only</strong>: only lines written after the restart carry them.</li>
+<li>
+<strong>Change an alert rule</strong> — the ruler re-reads its rule files on its own; no restart needed.</li>
+<li>
+<strong>Switch/disable Gatus</strong> — <code>gatus.enabled</code> in <code>k8s/config/values.yaml</code>.</li>
+</ul>
+<h2 id="bkmrk-source-map">Source map</h2>
+<ul id="bkmrk-prober-%2B-per-probe-c">
+<li>Prober + per-probe ConfigMaps: <code>k8s/config/templates/health-prober.yaml</code>
+</li>
+<li>App-side reader: <code>api-framework/api_framework/services/prober_config.py</code>
+</li>
+<li>Check classes: <code>api-framework/api_framework/services/liveness.py</code>
+</li>
+<li>Log labels: <code>k8s/config/templates/promtail.yaml</code>
+</li>
+<li>Loki + ruler: <code>k8s/config/templates/loki.yaml</code>
+</li>
+<li>Alert rules: <code>k8s/config/rules/health-prober.yaml</code>
+</li>
+<li>Alertmanager + email template: <code>k8s/config/templates/alertmanager.yaml</code>, <code>k8s/config/alerting/</code>
+</li>
+<li>Dashboards: <code>k8s/config/templates/grafana.yaml</code>, <code>k8s/config/dashboards/*.json</code>
+</li>
+<li>Framework reference: <code>api-framework/docs/monitoring.md</code>
+</li>
+</ul>
+
+    </div>        </div>
+        <div component="pointer"
+      option:pointer:page-id="858">
+    <div id="pointer"
+         refs="pointer@pointer"
+         tabindex="-1"
+         aria-label="Page Section Options"
+         class="pointer-container">
+        <div class="pointer flex-container-row items-center justify-space-between p-s anim is-page-editable" >
+            <div refs="pointer@mode-section" class="flex-container-row items-center gap-s">
+                <button refs="pointer@mode-toggle"
+                        title="Permalink mode, Press to show include tag"
+                        class="text-button icon px-xs"><svg class="svg-icon" data-icon="link" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5"/></svg></button>
+                <div class="input-group">
+                    <input refs="pointer@link-input" aria-label="Page Section Permalink" readonly="readonly" type="text" id="pointer-url" placeholder="url">
+                    <button refs="pointer@link-button" class="button outline icon" type="button" title="Copy Link"><svg class="svg-icon" data-icon="copy" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z"/></svg></button>
+                </div>
+            </div>
+            <div refs="pointer@mode-section" hidden class="flex-container-row items-center gap-s">
+                <button refs="pointer@mode-toggle"
+                        title="Include tag mode, Press to show permalink"
+                        class="text-button icon px-xs"><svg class="svg-icon" data-icon="include" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 .5h24v24H0z"/><path d="m12 16.5 4-4h-3v-9h-2v9H8zm9-13h-6v1.99h6v14.03H3V5.49h6V3.5H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2v-14c0-1.1-.9-2-2-2"/></svg></button>
+                <div class="input-group">
+                    <input refs="pointer@include-input" aria-label="Page Section Include Tag" readonly="readonly" type="text" id="pointer-include" placeholder="include">
+                    <button refs="pointer@include-button" class="button outline icon" type="button" title="Copy Link"><svg class="svg-icon" data-icon="copy" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z"/></svg></button>
+                </div>
+            </div>
+                            <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/edit" id="pointer-edit" data-edit-href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-health-prober-gatus/edit"
+                   class="button primary outline icon heading-edit-icon ml-s px-s" title="Jump to section in editor"><svg class="svg-icon" data-icon="edit" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/><path fill="none" d="M0 0h24v24H0z"/></svg></a>
+                    </div>
+    </div>
+
+    <button refs="pointer@section-mode-button" class="screen-reader-only">Enter section select mode</button>
+</div>
+    </main>
+
+    <div id="sibling-navigation" class="grid half collapse-xs items-center mb-m px-m no-row-gap fade-in-when-active print-hidden">
+    <div>
+                    <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-architecture" data-shortcut="previous" class="outline-hover no-link-style block rounded">
+                <div class="px-m pt-xs text-muted">Previous</div>
+                <div class="inline-block">
+                    <div class="icon-list-item no-hover">
+                        <span class="text-page "><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+                        <span>Monitoring - architecture</span>
+                    </div>
+                </div>
+            </a>
+            </div>
+    <div>
+                    <a href="https://bookstack.shared.acrist-services.com/books/guides/page/monitoring-services-probes" data-shortcut="next" class="outline-hover no-link-style block rounded text-xs-right">
+                <div class="px-m pt-xs text-muted text-xs-right">Next</div>
+                <div class="inline block">
+                    <div class="icon-list-item no-hover">
+                        <span class="text-page "><svg class="svg-icon" data-icon="page" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></span>
+                        <span>Monitoring - Services &amp; probes</span>
+                    </div>
+                </div>
+            </a>
+            </div>
+</div>
+                        <div class="px-xl print-hidden">
+                <hr class="darker">
+            </div>
+        
+        <div class="comments-container mb-l print-hidden">
+            <section component="page-comments"
+         option:page-comments:page-id="858"
+         option:page-comments:created-text="Comment added"
+         option:page-comments:count-text="{0} No Comments|{1} 1 Comment|[2,*] :count Comments"
+         option:page-comments:wysiwyg-language="en-GB"
+         option:page-comments:wysiwyg-text-direction="ltr"
+         class="comments-list"
+         aria-label="Comments">
+
+    <div refs="page-comments@comment-count-bar" class="grid half left-focus v-center no-row-gap">
+        <h5 refs="page-comments@comments-title">No Comments</h5>
+                    <div class="text-m-right" refs="page-comments@add-button-container">
+                <button type="button"
+                        refs="page-comments@add-comment-button"
+                        class="button outline">Add Comment</button>
+            </div>
+            </div>
+
+    <div refs="page-comments@commentContainer" class="comment-container">
+            </div>
+
+            <div refs="page-comments@form-container" hidden class="comment-branch mb-m">
+    <div class="comment-box">
+
+        <div class="header p-s">New Comment</div>
+        <div refs="page-comments@reply-to-row" hidden class="primary-background-light text-muted px-s py-xs">
+            <div class="grid left-focus v-center">
+                <div>
+                    <a refs="page-comments@form-reply-link" href="#">In reply to 1234</a>
+                </div>
+                <div class="text-right">
+                    <button refs="page-comments@remove-reply-to-button" class="text-button">Remove</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content px-s pt-s">
+            <form refs="page-comments@form" novalidate>
+                <div class="form-group description-input">
+                <textarea refs="page-comments@form-input" name="html"
+                          rows="3"
+                          placeholder="Leave a comment here"></textarea>
+                </div>
+                <div class="form-group text-right">
+                    <button type="button" class="button outline"
+                            refs="page-comments@hide-form-button">Cancel</button>
+                    <button type="submit" class="button">Save Comment</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>            
+                
+</section>            <div class="clearfix"></div>
+        </div>
+                </div>
+        </div>
+    </div>
+
+    </div>
+
+    
+    <div component="back-to-top" class="back-to-top print-hidden">
+        <div class="inner">
+            <svg class="svg-icon" data-icon="chevron-up" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/><path fill="none" d="M0 0h24v24H0z"/></svg> <span>Back to top</span>
+        </div>
+    </div>
+
+            <script src="https://bookstack.shared.acrist-services.com/dist/app.js?version=v24.10.3" type="module" nonce="zF3jJMkEM8q7FvKTgLiKoXKc"></script>
+                    <script src="https://bookstack.shared.acrist-services.com/libs/tinymce/tinymce.min.js?version=v24.10.3" nonce="zF3jJMkEM8q7FvKTgLiKoXKc" defer></script>
+            <script nonce="zF3jJMkEM8q7FvKTgLiKoXKc">
+    window.editor_translations = {"General":"General","Advanced":"Advanced","None":"None","Cancel":"Cancel","Save":"Save","Close":"Close","Undo":"Undo","Redo":"Redo","Left":"Left","Center":"Center","Right":"Right","Top":"Top","Middle":"Middle","Bottom":"Bottom","Width":"Width","Height":"Height","More":"More","Select...":"Select...","Formats":"Formats","Large Header":"Large Header","Medium Header":"Medium Header","Small Header":"Small Header","Tiny Header":"Tiny Header","Paragraph":"Paragraph","Blockquote":"Blockquote","Inline code":"Inline code","Callouts":"Callouts","Information":"Information","Success":"Success","Warning":"Warning","Danger":"Danger","Bold":"Bold","Italic":"Italic","Underline":"Underline","Strikethrough":"Strikethrough","Superscript":"Superscript","Subscript":"Subscript","Text color":"Text color","Custom color":"Custom color","Remove color":"Remove color","Background color":"Background color","Align left":"Align left","Align center":"Align center","Align right":"Align right","Justify":"Justify","Bullet list":"Bullet list","Numbered list":"Numbered list","Task list":"Task list","Increase indent":"Increase indent","Decrease indent":"Decrease indent","Table":"Table","Insert image":"Insert image","Insert\/Edit Image":"Insert\/Edit Image","Insert\/edit link":"Insert\/edit link","Insert\/Edit Link":"Insert\/Edit Link","Insert horizontal line":"Insert horizontal line","Insert code block":"Insert code block","Edit code block":"Edit code block","Insert\/edit drawing":"Insert\/edit drawing","Drawing manager":"Drawing manager","Insert\/edit media":"Insert\/edit media","Insert\/Edit Media":"Insert\/Edit Media","Clear formatting":"Clear formatting","Source code":"Source code","Source Code":"Source Code","Fullscreen":"Fullscreen","Image options":"Image options","Table properties":"Table properties","Table Properties":"Table Properties","Delete table":"Delete table","Clear table formatting":"Clear table formatting","Resize to contents":"Resize to contents","Row header":"Row header","Insert row before":"Insert row before","Insert row after":"Insert row after","Delete row":"Delete row","Insert column before":"Insert column before","Insert column after":"Insert column after","Delete column":"Delete column","Cell":"Cell","Row":"Row","Column":"Column","Cell properties":"Cell properties","Cell Properties":"Cell Properties","Cell type":"Cell type","Scope":"Scope","Header cell":"Header cell","Merge cells":"Merge cells","Split cell":"Split cell","Row Group":"Row Group","Column Group":"Column Group","Horizontal align":"Horizontal align","Vertical align":"Vertical align","Border width":"Border width","Border style":"Border style","Border color":"Border color","Row properties":"Row properties","Row Properties":"Row Properties","Cut row":"Cut row","Copy row":"Copy row","Paste row before":"Paste row before","Paste row after":"Paste row after","Row type":"Row type","Header":"Header","Body":"Body","Footer":"Footer","Alignment":"Alignment","Cut column":"Cut column","Copy column":"Copy column","Paste column before":"Paste column before","Paste column after":"Paste column after","Cell padding":"Cell padding","Cell spacing":"Cell spacing","Caption":"Caption","Show caption":"Show caption","Constrain proportions":"Constrain proportions","Solid":"Solid","Dotted":"Dotted","Dashed":"Dashed","Double":"Double","Groove":"Groove","Ridge":"Ridge","Inset":"Inset","Outset":"Outset","Hidden":"Hidden","Source":"Source","Alternative description":"Alternative description","Embed":"Embed","Paste your embed code below:":"Paste your embed code below:","URL":"URL","Text to display":"Text to display","Title":"Title","Open link":"Open link","Open link in...":"Open link in...","Current window":"Current window","New window":"New window","Remove link":"Remove link","Insert collapsible block":"Insert collapsible block","Unwrap":"Unwrap","Edit label":"Edit label","Toggle open\/closed":"Toggle open\/closed","Edit collapsible block":"Edit collapsible block","Toggle label":"Toggle label","About the editor":"About the editor","About the WYSIWYG Editor":"About the WYSIWYG Editor","Editor License \u0026 Copyright":"Editor License \u0026 Copyright","This editor is built using :tinyLink which is provided under the MIT license.":"This editor is built using :tinyLink which is provided under the MIT license.","The copyright and license details of TinyMCE can be found here.":"The copyright and license details of TinyMCE can be found here.","Save Page \u0026 Continue":"Save Page \u0026 Continue","(Keep pressing to toggle through types)":"(Keep pressing to toggle through types)","Link to content":"Link to content","Shortcuts":"Shortcuts","Shortcut":"Shortcut","The following shortcuts are available in the editor:":"The following shortcuts are available in the editor:","(Windows\/Linux)":"(Windows\/Linux)","(Mac)":"(Mac)","Description":"Description"};
+</script>            <div id="entity-selector-wrap">
+    <div components="popup entity-selector-popup" class="popup-background">
+        <div class="popup-body small" tabindex="-1">
+            <div class="popup-header primary-background">
+                <div class="popup-title">Entity Select</div>
+                <button refs="popup@hide" type="button" class="popup-header-close"><svg class="svg-icon" data-icon="close" role="presentation"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            </div>
+            <div class="form-group entity-selector-container">
+    <div component="entity-selector"
+         refs="entity-selector-popup@selector"
+         class="entity-selector "
+         option:entity-selector:entity-types="book,chapter,page"
+         option:entity-selector:entity-permission="view"
+         option:entity-selector:search-endpoint="">
+        <input refs="entity-selector@input" type="hidden" name="entity-selector" value="">
+        <input refs="entity-selector@search" type="text" placeholder="Search" >
+        <div class="text-center loading" refs="entity-selector@loading"><div class="loading-container">
+    <div></div>
+    <div></div>
+    <div></div>
+    </div></div>
+        <div refs="entity-selector@results"></div>
+    </div>
+</div>            <div class="popup-footer">
+                <button refs="entity-selector-popup@select" type="button" disabled class="button">Select</button>
+            </div>
+        </div>
+    </div>
+</div>        
+    </body>
+</html>
