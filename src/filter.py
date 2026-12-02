@@ -1,3 +1,10 @@
+def has_preserved_attribute(attributes):
+    attributes = attributes.lower()
+
+    return (
+        'contenteditable' in attributes
+        or 'lang=' in attributes
+    )
 
 def filter_html(
     html: str,
@@ -89,10 +96,12 @@ def filter_html(
         if pos < n and content[pos] not in ' \t\r\n/':
             return None
 
+        # Extract the remaining content.
         attributes = content[pos:].strip()
 
         self_closing = False
 
+        # Detect and remove the trailing slash BEFORE returning attributes.
         if not closing and attributes.endswith('/'):
             self_closing = True
             attributes = attributes[:-1].rstrip()
@@ -131,7 +140,6 @@ def filter_html(
             pos = boundary
 
     while i < length:
-
         # Text.
         if html[i] != '<':
             if template_depth == 0:
@@ -223,7 +231,6 @@ def filter_html(
 
         # Closing tags.
         if closing:
-
             if preserve_stack:
                 result.append(original)
 
@@ -254,9 +261,10 @@ def filter_html(
             i = end + 1
             continue
 
-        if 'contenteditable' in attributes.lower():
+        if has_preserved_attribute(attributes) and tag != 'html':
             result.append(original)
-            preserve_stack.append(tag)
+            if not self_closing and tag not in void_tags:
+                preserve_stack.append(tag)
 
             i = end + 1
             continue

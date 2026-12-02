@@ -2,6 +2,7 @@
 preserve divs:
     - with contenteditable attributes  [DONE]
     - containing `lang` attribute,  `lang="en"`
+    - replace </div> by `\n`
 
 find: 
 ```html
@@ -32,6 +33,7 @@ find:
 
 <!-- Detect charset-->
 <meta charset="UTF-8">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
 ```
 
 ## Proxy server
@@ -40,4 +42,6 @@ Implement a proxy server, convert:
 - <a hrer="">
 - <form action="/search">
 
+## Syntax higligter
 
+for `<code data-lang="rust`

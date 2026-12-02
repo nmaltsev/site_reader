@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+                <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1"/>
+<meta name="csrf-token" content="Vqxn9OZg41DXNrtIKAHLKUxvGKNWtMtFk68LZWhC"/>
+
+<meta name="color-scheme" content="light"/>
+<link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
+
+<link
+    rel="preload"
+    href="https://laravel.com/build/assets/TimelessSans-Regular-jBootILQ.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin="anonymous"
+/>
+
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=merriweather:400|dm-serif-display:400&display=swap" rel="stylesheet">
+
+
+<link rel="preload" as="style" href="https://laravel.com/build/assets/app-CC1BKoG6.css" />
+	<link rel="modulepreload" as="script" href="https://laravel.com/build/assets/app-fcOvtfiZ.js" />
+	<link rel="stylesheet" href="https://laravel.com/build/assets/app-CC1BKoG6.css" />
+
+    
+    
+    
+
+
+        
+        
+    
+
+
+
+
+
+        <link rel="modulepreload" as="script" href="https://laravel.com/build/assets/inertia-4oWRUPnW.js" />
+	<link rel="modulepreload" as="script" href="https://laravel.com/build/assets/posthog-CKN57NA-.js" />
+	<link rel="modulepreload" as="script" href="https://laravel.com/build/assets/rolldown-runtime-XKyaHtl9.js" />
+	<link rel="modulepreload" as="script" href="https://laravel.com/build/assets/jsx-runtime-C3cWAN_r.js" />
+	<link rel="modulepreload" as="script" href="https://laravel.com/build/assets/react-dom-BwXff0Px.js" />        <meta name="robots" content="noindex, nofollow" data-inertia>
+<link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png" data-inertia="apple-touch-icon-light">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png" data-inertia="favicon-32-light">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png" data-inertia="favicon-16-light">
+<link rel="manifest" href="/img/favicon/site.webmanifest" data-inertia="favicon-manifest">
+<link rel="mask-icon" href="/img/favicon/safari-pinned-tab.svg" color="#ff2d20" data-inertia="favicon-mask">
+<link rel="shortcut icon" href="/img/favicon/favicon.ico" data-inertia="favicon-shortcut">
+<meta name="msapplication-TileColor" content="#ff2d20" data-inertia="msapplication-TileColor">
+<meta name="msapplication-config" content="/img/favicon/browserconfig.xml" data-inertia="msapplication-config">
+<meta name="theme-color" content="#ffffff" data-inertia="theme-color">
+<title data-inertia>Routing | Laravel Rust</title>
+<meta name="description" content="Laravel Rust documentation: install the full-stack Rust framework and build with its routing, models, queues, auth, and tests." data-inertia="description">
+<meta property="og:type" content="website" data-inertia="og:type">
+<meta property="og:site_name" content="Laravel" data-inertia="og:site_name">
+<meta property="og:locale" content="en_US" data-inertia="og:locale">
+<meta property="og:url" content="https://laravel.com/rust/docs/routing" data-inertia="og:url">
+<meta property="og:title" content="Routing | Laravel Rust" data-inertia="og:title">
+<meta property="og:description" content="Laravel Rust documentation: install the full-stack Rust framework and build with its routing, models, queues, auth, and tests." data-inertia="og:description">
+<meta property="og:image" content="https://laravel.com/images/og/php/laravel-rust.jpg" data-inertia="og:image">
+<meta property="twitter:card" content="summary_large_image" data-inertia="twitter:card">
+<meta name="twitter:site" content="@laravel" data-inertia="twitter:site">
+<meta property="twitter:url" content="https://laravel.com/rust/docs/routing" data-inertia="twitter:url">
+<meta property="twitter:title" content="Routing | Laravel Rust" data-inertia="twitter:title">
+<meta property="twitter:description" content="Laravel Rust documentation: install the full-stack Rust framework and build with its routing, models, queues, auth, and tests." data-inertia="twitter:description">
+<meta property="twitter:image" content="https://laravel.com/images/og/php/laravel-rust.jpg" data-inertia="twitter:image">
+<link rel="canonical" href="https://laravel.com/rust/docs/routing" data-inertia="canonical">
+            </head>
+
+        <body
+        class="bg-white font-sans text-neutral-900 antialiased dark:text-neutral-100 [--cloud-content-padding:1.5rem] md:[--cloud-content-padding:3rem] lg:[--cloud-content-padding:4rem] [--cloud-content-padding-r:var(--cloud-content-padding)] lg:[--cloud-content-padding-r:2.5rem] [--laravel-content-padding:1.5rem] md:[--laravel-content-padding:3rem] lg:[--laravel-content-padding:4rem] [--minimal-gutter:2rem] dark:bg-neutral-900"
+    >
+        <a id="skip-to-content-link" href="#main-content" class="absolute top-3 left-3 z-50 bg-sand-light-3 px-4 py-2 text-sand-light-12 dark:bg-sand-dark-3 dark:text-sand-dark-12">Skip to content</a>
+	<header class="sticky top-0 z-50 h-12 border-b font-sans md:h-16 border-rule bg-surface max-lg:bg-surface">
+	<nav aria-label="Main" class="flex h-full items-center">
+	<a aria-label="Laravel" class="-m-1 shrink-0 p-1 text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/">
+	<svg viewBox="-0.316 -0.316 29.632 29.776" preserveAspectRatio="none" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-6 shrink-0 max-md:size-4.5">
+	<path d="M22.9 16.1275L28.5 13.0164V6.7942L22.9 3.68309L17.3 6.7942V13.0164M28.5 6.7942L22.9 9.90531M17.3 6.7942L22.9 9.90531M17.3 13.0164L22.9 16.1275M17.3 13.0164L6.1 19.2386M11.7 16.1275V3.68309L6.1 0.571979L0.5 3.68309V22.3498L11.7 28.572L22.9 22.3498V16.1275M22.9 16.1275V9.90531M22.9 16.1275L11.7 22.3498M6.1 6.7942V19.2386L11.7 22.3498M0.5 3.68309L6.1 6.7942M11.7 28.572V22.3498M6.1 6.7942L11.7 3.68309" stroke="currentColor" stroke-width="1.8975">
+	</path>
+	</svg>
+	</a>
+	<ul role="list" class="flex min-w-0 [scrollbar-width:none] items-center gap-x-2 overflow-x-auto max-nav:hidden">
+	<li class="shrink-0">
+	<a class="px-2 py-1.5 text-sm/5 font-medium tracking-[-0.01em] focus-inset text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/cloud">Cloud</a>
+	</li>
+	<li class="shrink-0">
+	<button type="button" id="radix-_R_19db_" aria-haspopup="menu" aria-expanded="false" data-state="closed" class="px-2 py-1.5 text-sm/5 font-medium tracking-[-0.01em] focus-inset text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12 group flex items-center gap-1 focus-visible:text-shade-light-12 data-[state=open]:text-shade-light-12 dark:focus-visible:text-shade-dark-12 dark:data-[state=open]:text-shade-dark-12">Frameworks<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="size-4 text-shade-light-9 dark:text-shade-dark-9" aria-hidden="true">
+	<g class="transition-transform duration-150 ease-out group-data-[state=open]:-translate-y-[5.25px]">
+	<path d="M5.75 8.75L10 13" class="transition-transform duration-150 ease-out origin-[10px_13px] group-data-[state=open]:-rotate-90">
+	</path>
+	<path d="M10 13L14.25 8.75" class="transition-transform duration-150 ease-out origin-[10px_13px] group-data-[state=open]:rotate-90">
+	</path>
+	</g>
+	</svg>
+	</button>
+	</li>
+	<li class="shrink-0">
+	<a aria-current="page" class="px-2 py-1.5 text-sm/5 font-medium tracking-[-0.01em] focus-inset hover:text-shade-light-12 dark:hover:text-shade-dark-12 text-shade-light-12 dark:text-shade-dark-12" href="/rust/docs">Docs</a>
+	</li>
+	<li class="shrink-0">
+	<button type="button" id="radix-_R_29db_" aria-haspopup="menu" aria-expanded="false" data-state="closed" class="px-2 py-1.5 text-sm/5 font-medium tracking-[-0.01em] focus-inset text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12 group flex items-center gap-1 focus-visible:text-shade-light-12 data-[state=open]:text-shade-light-12 dark:focus-visible:text-shade-dark-12 dark:data-[state=open]:text-shade-dark-12">Community<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="size-4 text-shade-light-9 dark:text-shade-dark-9" aria-hidden="true">
+	<g class="transition-transform duration-150 ease-out group-data-[state=open]:-translate-y-[5.25px]">
+	<path d="M5.75 8.75L10 13" class="transition-transform duration-150 ease-out origin-[10px_13px] group-data-[state=open]:-rotate-90">
+	</path>
+	<path d="M10 13L14.25 8.75" class="transition-transform duration-150 ease-out origin-[10px_13px] group-data-[state=open]:rotate-90">
+	</path>
+	</g>
+	</svg>
+	</button>
+	</li>
+	<li class="shrink-0">
+	<a class="px-2 py-1.5 text-sm/5 font-medium tracking-[-0.01em] focus-inset text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/blog">Blog</a>
+	</li>
+	</ul>
+	<button type="button" aria-label="Search the docs" aria-haspopup="dialog" class="h-8 text-sand-light-11 hover:bg-sand-light-2 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:bg-sand-dark-3 dark:hover:text-sand-dark-12 border-rule relative flex shrink-0 items-center gap-2 w-8 justify-center border-0 lg:hidden text-left">
+	<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0 size-5">
+	<path d="M19 19L15.6629 15.6629M15.6629 15.6629C16.7932 14.5325 17.4923 12.971 17.4923 11.2462C17.4923 7.7965 14.6958 5 11.2462 5C7.7965 5 5 7.7965 5 11.2462C5 14.6958 7.7965 17.4923 11.2462 17.4923C12.971 17.4923 14.5325 16.7932 15.6629 15.6629Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	<dialog aria-label="Search the Laravel Rust docs" class="mx-auto mt-[12vh] w-[min(40rem,calc(100%-2rem))] border border-sand-light-6 bg-white p-0 font-sans text-sand-light-12 backdrop:bg-sand-light-12/30 dark:border-sand-dark-6 dark:bg-sand-dark-1 dark:text-sand-dark-12 dark:backdrop:bg-black/60">
+	</dialog>
+	<select aria-label="Documentation version" class="h-8 border hover:bg-sand-light-2 hover:text-sand-light-12 dark:hover:bg-sand-dark-3 dark:hover:text-sand-dark-12 border-rule w-full appearance-none bg-transparent bg-none py-0 pr-7 pl-2.5 font-mono text-xs text-sand-light-12 focus:shadow-none focus:ring-0 focus-visible:[outline:auto_1px] focus-visible:outline-offset-0 focus-visible:outline-laravel-red dark:text-sand-dark-12">
+	<option value="/rust/docs/0.x/routing" selected="">0.x</option>
+	<option value="/rust/docs/main/routing">Main</option>
+	</select>
+	<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="pointer-events-none absolute right-2 size-3.5 rotate-90 text-sand-light-10 dark:text-sand-dark-10">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	<button type="button" title="Switch to light mode" class="flex size-8 items-center justify-center rounded-none text-sand-light-11 hover:bg-sand-light-3 hover:text-sand-light-12 max-md:hidden dark:text-sand-dark-11 dark:hover:bg-sand-dark-3 dark:hover:text-sand-dark-12 [&amp;_svg]:size-4.5">
+	<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="size-5">
+	<path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25">
+	</path>
+	</svg>Switch to light mode</button>
+	<a class="minimal-button group relative inline-flex shrink-0 items-center justify-center gap-2 text-sm/none font-medium tracking-[-0.01em] whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 h-8 px-3 bg-shade-light-12 text-shade-light-1 hover:bg-shade-light-11 active:bg-shade-light-12 dark:bg-shade-dark-12 dark:text-shade-dark-1 dark:hover:bg-white dark:active:bg-shade-dark-11 max-md:hidden" href="/cloud">Deploy on Cloud<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-4 shrink-0 transition-transform duration-100 ease-out will-change-transform group-hover:translate-x-0.5 text-shade-light-1 dark:text-shade-dark-1">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</a>
+	<button type="button" aria-expanded="false" aria-controls="_R_b_" aria-label="Open menu" class="mr-[calc(var(--laravel-content-padding)-0.375rem)] flex size-8 shrink-0 items-center justify-center text-shade-light-12 hover:bg-shade-light-3 nav:hidden dark:text-shade-dark-12 dark:hover:bg-shade-dark-4">
+	<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="size-5">
+	<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5">
+	</path>
+	</svg>
+	</button>
+	</nav>
+	</header>
+	<button type="button" aria-expanded="false" aria-controls="_R_f_" class="-ml-2 flex h-8 shrink-0 items-center gap-1.5 px-2 text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="size-4.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5">
+        </path>
+        </svg>Menu</button>
+	<p class="flex min-w-0 items-center gap-1 text-sm/5 tracking-[-0.01em] text-sand-light-11 dark:text-sand-dark-11">
+	<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 dark:text-sand-dark-9">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>Routing</p>
+	<aside class="sticky top-(--docs-header) flex h-[calc(100dvh-var(--docs-header))] flex-col border-r max-lg:hidden border-rule">
+	<nav aria-label="Documentation language" class="grid h-8 shrink-0 grid-cols-2 gap-0.5 border bg-sand-light-2 p-0.5 dark:bg-sand-dark-2 border-rule w-full">
+	<a class="focus-inset flex items-center justify-center gap-1.5 border text-xs/none font-medium tracking-[-0.01em] border-transparent text-sand-light-10 hover:bg-sand-light-3 hover:text-sand-light-12 dark:text-sand-dark-10 dark:hover:bg-sand-dark-3 dark:hover:text-sand-dark-12" href="/php/docs/routing">PHP</a>
+	<a aria-current="page" class="focus-inset flex items-center justify-center gap-1.5 border text-xs/none font-medium tracking-[-0.01em] border-sand-light-5 bg-white text-sand-light-12 shadow-[0_1px_1px_rgba(0,0,0,0.05)] dark:border-sand-dark-6 dark:bg-sand-dark-4 dark:text-sand-dark-12 dark:shadow-none" href="/rust/docs/routing">Rust</a>
+	</nav>
+	<button type="button" aria-label="Search the docs" aria-haspopup="dialog" class="h-8 border text-sand-light-11 hover:bg-sand-light-2 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:bg-sand-dark-3 dark:hover:text-sand-dark-12 border-rule relative flex shrink-0 items-center gap-2 px-2.5 w-full text-left">
+	<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0 size-4.5">
+	<path d="M19 19L15.6629 15.6629M15.6629 15.6629C16.7932 14.5325 17.4923 12.971 17.4923 11.2462C17.4923 7.7965 14.6958 5 11.2462 5C7.7965 5 5 7.7965 5 11.2462C5 14.6958 7.7965 17.4923 11.2462 17.4923C12.971 17.4923 14.5325 16.7932 15.6629 15.6629Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>Search<kbd class="ml-auto flex shrink-0 items-center gap-0.5 text-sand-light-9 dark:text-sand-dark-9">⌘K</kbd>
+	</button>
+	<select aria-label="Documentation version" class="h-8 border hover:bg-sand-light-2 hover:text-sand-light-12 dark:hover:bg-sand-dark-3 dark:hover:text-sand-dark-12 border-rule w-full appearance-none bg-transparent bg-none py-0 pr-7 pl-2.5 font-mono text-xs text-sand-light-12 focus:shadow-none focus:ring-0 focus-visible:[outline:auto_1px] focus-visible:outline-offset-0 focus-visible:outline-laravel-red dark:text-sand-dark-12">
+	<option value="/rust/docs/0.x/routing" selected="">0.x</option>
+	<option value="/rust/docs/main/routing">Main</option>
+	</select>
+	<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="pointer-events-none absolute right-2 size-3.5 rotate-90 text-sand-light-10 dark:text-sand-dark-10">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	<nav id="indexed-nav" aria-label="Documentation" class="clean-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-8 pb-16 pt-6">
+	<ul role="list" class="flex flex-col gap-0.5">
+	<li class="">
+        <h2>
+            <button type="button" aria-expanded="false" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">Getting Started<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9">
+            <path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+            </path>
+            </svg>
+            </button>
+        </h2>
+        <ul role="list" hidden="" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+            <li class="">
+            <a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/installation">Installation</a>
+            </li>
+            <li class="">
+            <a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/development">Development</a>
+            </li>
+            <li class="">
+            <a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/configuration">Configuration</a>
+            </li>
+            <li class="">
+            <a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/structure">Directory Structure</a>
+            </li>
+            <li class="">
+            <a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/prelude">The Prelude</a>
+            </li>
+            <li class="">
+            <a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/deployment">Deployment</a>
+            </li>
+        </ul>
+	</li>
+	<li class="">
+	<h2>
+	<button type="button" aria-expanded="false" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">Architecture Concepts<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	</h2>
+	<ul role="list" hidden="" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/lifecycle">Request Lifecycle</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/container">Service Container</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/context">The Context</a>
+	</li>
+	</ul>
+	</li>
+	<li class="sub--on">
+	<h2>
+	<button type="button" aria-expanded="true" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">The Basics<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9 rotate-90">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	</h2>
+	<ul role="list" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li class="active">
+	<a aria-current="page" class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-laravel-red text-laravel-red" href="/rust/docs/routing">Routing</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/handlers">Handlers</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/middleware">Middleware</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/requests">Requests</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/validation">Validation</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/responses">Responses</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/urls">URL Generation</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/session">Session</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/cookies">Cookies</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/csrf">CSRF Protection</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/errors">Error Handling</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/logging">Logging</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/tracing">Tracing</a>
+	</li>
+	</ul>
+	</li>
+	<li class="">
+	<h2>
+	<button type="button" aria-expanded="false" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">Frontend<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	</h2>
+	<ul role="list" hidden="" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/inertia">Inertia (React / Vue / Svelte)</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/views">Views</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/templates">Templates</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/head">Head Metadata</a>
+	</li>
+	</ul>
+	</li>
+	<li class="">
+	<h2>
+	<button type="button" aria-expanded="false" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">Digging Deeper<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	</h2>
+	<ul role="list" hidden="" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/broadcasting">Broadcasting</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/cache">Cache</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/tasks">Concurrency and Tasks</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/console">Console</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/events">Events</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/feature-flags">Feature Flags</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/filesystem">File Storage</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/http-client">HTTP Client</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/packages">Package Development</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/processes">Processes</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/queues">Queues</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/rate-limiting">Rate Limiting</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/scheduling">Task Scheduling</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/websockets">WebSockets</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/workflows">Workflows</a>
+	</li>
+	</ul>
+	</li>
+	<li class="">
+	<h2>
+	<button type="button" aria-expanded="false" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">Database<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	</h2>
+	<ul role="list" hidden="" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/database">Getting Started</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/queries">Query Builder</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/pagination">Pagination</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/schema">Schema Builder</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/migrations">Migrations</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/seeding">Seeding</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/redis">Redis</a>
+	</li>
+	</ul>
+	</li>
+	<li class="">
+	<h2>
+	<button type="button" aria-expanded="false" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">Models<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	</h2>
+	<ul role="list" hidden="" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/models">Getting Started</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/model-relationships">Relationships</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/factories">Factories</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/search">Search</a>
+	</li>
+	</ul>
+	</li>
+	<li class="">
+	<h2>
+	<button type="button" aria-expanded="false" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">Security<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	</h2>
+	<ul role="list" hidden="" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/authentication">Authentication</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/authorization">Authorization</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/verification">Email Verification</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/encryption">Encryption</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/hashing">Hashing</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/passwords">Resetting Passwords</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/social-login">Social Login</a>
+	</li>
+	</ul>
+	</li>
+	<li class="">
+	<h2>
+	<button type="button" aria-expanded="false" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">Communication<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	</h2>
+	<ul role="list" hidden="" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/mail">Mail</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/notifications">Notifications</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/slack">Slack</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/sms">SMS</a>
+	</li>
+	</ul>
+	</li>
+	<li class="">
+	<h2>
+	<button type="button" aria-expanded="false" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">Utilities<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	</h2>
+	<ul role="list" hidden="" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/time">Dates and Time</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/lottery">Lottery</a>
+	</li>
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/strings">Strings</a>
+	</li>
+	</ul>
+	</li>
+	<li class="">
+	<h2>
+	<button type="button" aria-expanded="false" class="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 px-2 py-1.5 text-left text-sm/5 font-medium tracking-[-0.01em] text-ink hover:bg-sand-light-2 dark:hover:bg-sand-dark-3">Testing<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="size-3.5 shrink-0 text-sand-light-9 transition-transform duration-150 ease-out dark:text-sand-dark-9">
+	<path d="M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+	</path>
+	</svg>
+	</button>
+	</h2>
+	<ul role="list" hidden="" class="mt-1 mb-3 ml-px flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li class="">
+	<a class="relative -ml-px block border-l py-1 pr-2 pl-3.5 text-sm/5 tracking-[-0.01em] border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12" href="/rust/docs/testing">Testing</a>
+	</li>
+	</ul>
+	</li>
+	</ul>
+	</nav>
+	</aside>
+	<section class="docs_main">The Basics<h1>Routing</h1>
+<ul>
+<li>
+	<a href="#basic-routing">Basic routing</a>
+<ul>
+<li>
+	<a href="#the-default-route-files">The default route files</a>
+	</li>
+<li>
+	<a href="#available-router-methods">Available router methods</a>
+	</li>
+<li>
+	<a href="#redirect-routes">Redirect routes</a>
+	</li>
+<li>
+	<a href="#view-and-inertia-routes">View and Inertia routes</a>
+	</li>
+<li>
+	<a href="#listing-your-routes">Listing your routes</a>
+	</li>
+</ul>
+</li>
+<li>
+	<a href="#route-parameters">Route parameters</a>
+<ul>
+<li>
+	<a href="#optional-parameters">Optional parameters</a>
+	</li>
+<li>
+	<a href="#restricting-parameter-values">Restricting parameter values</a>
+	</li>
+<li>
+	<a href="#records-in-route-parameters">Models in route parameters</a>
+	</li>
+</ul>
+</li>
+<li>
+	<a href="#routes-are-identified-by-their-handlers">Linking to routes</a>
+	</li>
+<li>
+	<a href="#route-groups">Route groups</a>
+<ul>
+<li>
+	<a href="#prefixes">Prefixes</a>
+	</li>
+<li>
+	<a href="#middleware">Middleware</a>
+	</li>
+<li>
+	<a href="#domain-routing">Domain routing</a>
+	</li>
+<li>
+	<a href="#head-metadata">Head metadata</a>
+	</li>
+</ul>
+</li>
+<li>
+	<a href="#resource-routes">Resource routes</a>
+<ul>
+<li>
+	<a href="#partial-resources">Register only some actions</a>
+	</li>
+<li>
+	<a href="#nested-resources">Nest a resource in its parent's module</a>
+	</li>
+<li>
+	<a href="#single-resources">Mark a resource as single</a>
+	</li>
+<li>
+	<a href="#resource-middleware">Add middleware to some actions</a>
+	</li>
+</ul>
+</li>
+<li>
+	<a href="#fallback-routes">Fallback routes</a>
+	</li>
+<li>
+	<a href="#form-method-spoofing">Form method spoofing</a>
+	</li>
+<li>
+	<a href="#accessing-the-current-route">Accessing the current route</a>
+	</li>
+<li>
+	<a href="#cors">CORS</a>
+	</li>
+<li>
+	<a href="#the-health-route">The health route</a>
+	</li>
+</ul>
+<h2 id="basic-routing">
+	<a href="#basic-routing">Basic routing</a>
+	</h2>
+<p>When someone visits a page in your application or submits a form, Laravel looks at the request's method and URI, such as <code>GET /greeting</code>, and finds the route that matches it. The route tells Laravel which code should handle the request. The simplest route pairs a URI with a closure that returns the response:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use laravel::prelude::*;2&nbsp;3pub fn routes(route: &amp;mut Router) {4    route.get(&quot;/greeting&quot;, async || &quot;Hello World&quot;);5}
+use laravel::prelude::*;
+
+pub fn routes(route: &amp;mut Router) {
+    route.get(&quot;/greeting&quot;, async || &quot;Hello World&quot;);
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use laravel::prelude::*;2&nbsp;3pub fn routes(route: &amp;mut Router) {4    route.get(&quot;/greeting&quot;, async || &quot;Hello World&quot;);5}
+use laravel::prelude::*;
+
+pub fn routes(route: &amp;mut Router) {
+    route.get(&quot;/greeting&quot;, async || &quot;Hello World&quot;);
+}</code>
+	</pre>
+
+<p>A closure may also ask for what it needs through its arguments, and Laravel provides them when the request comes in. For example, a closure that takes a <code>User</code> receives the user whose ID is in the URI, so a request to <code>/users/1</code> returns the name of user 1. If no user has that ID, Laravel responds with a <code>404</code> page instead:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use crate::models::User;2&nbsp;3pub fn routes(route: &amp;mut Router) {4    route.get(&quot;/users/{user}&quot;, async |user: User| user.name);5}
+use crate::models::User;
+
+pub fn routes(route: &amp;mut Router) {
+    route.get(&quot;/users/{user}&quot;, async |user: User| user.name);
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use crate::models::User;2&nbsp;3pub fn routes(route: &amp;mut Router) {4    route.get(&quot;/users/{user}&quot;, async |user: User| user.name);5}
+use crate::models::User;
+
+pub fn routes(route: &amp;mut Router) {
+    route.get(&quot;/users/{user}&quot;, async |user: User| user.name);
+}</code>
+	</pre>
+
+<p>Closures are handy for a quick page, but as your application grows, a route file full of them gets hard to read, since every page's logic sits in one place. So most routes point at a <a href="/rust/docs/handlers">handler</a> instead: an async function in its own module under <code>src/http/handlers</code>. The route file stays a short list of URIs, and each handler holds the code for one page. A handler's arguments are extractors, such as the <a href="/rust/docs/requests">request</a>, a <a href="/rust/docs/container">service</a>, or <a href="#route-parameters">route parameters</a>, and it returns a <a href="/rust/docs/responses">response</a>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use crate::http::handlers::users;2&nbsp;3pub fn routes(route: &amp;mut Router) {4    route.get(&quot;/users&quot;, users::index);5    route.get(&quot;/users/{user}&quot;, users::show);6    route.post(&quot;/users&quot;, users::store);7}
+use crate::http::handlers::users;
+
+pub fn routes(route: &amp;mut Router) {
+    route.get(&quot;/users&quot;, users::index);
+    route.get(&quot;/users/{user}&quot;, users::show);
+    route.post(&quot;/users&quot;, users::store);
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use crate::http::handlers::users;2&nbsp;3pub fn routes(route: &amp;mut Router) {4    route.get(&quot;/users&quot;, users::index);5    route.get(&quot;/users/{user}&quot;, users::show);6    route.post(&quot;/users&quot;, users::store);7}
+use crate::http::handlers::users;
+
+pub fn routes(route: &amp;mut Router) {
+    route.get(&quot;/users&quot;, users::index);
+    route.get(&quot;/users/{user}&quot;, users::show);
+    route.post(&quot;/users&quot;, users::store);
+}</code>
+	</pre>
+
+<h3 id="the-default-route-files">
+	<a href="#the-default-route-files">The default route files</a>
+	</h3>
+<p>A route file is a function that receives a <code>Router</code>. Your application keeps its route files in <code>src/routes</code> and registers them in <code>src/app.rs</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1Application::configure()2    .with_routing(|routing, _| {3        routing4            .web(routes::web::routes)5            .api(routes::api::routes);6    })
+Application::configure()
+    .with_routing(|routing, _| {
+        routing
+            .web(routes::web::routes)
+            .api(routes::api::routes);
+    })</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1Application::configure()2    .with_routing(|routing, _| {3        routing4            .web(routes::web::routes)5            .api(routes::api::routes);6    })
+Application::configure()
+    .with_routing(|routing, _| {
+        routing
+            .web(routes::web::routes)
+            .api(routes::api::routes);
+    })</code>
+	</pre>
+
+<p>For most applications, you'll start by defining routes in <code>src/routes/web.rs</code>. Routes registered with <code>web</code> run within the <code>web</code> <a href="/rust/docs/middleware#middleware-groups">middleware group</a>, which provides sessions, encrypted cookies, and <a href="/rust/docs/csrf">CSRF protection</a>.</p>
+<p>If other applications, scripts, or services will call your application's API, define those routes in <code>src/routes/api.rs</code>. Routes registered with <code>api</code> are stateless and run within the <code>api</code> middleware group. Laravel adds <code>/api</code> to the start of every URI in <code>src/routes/api.rs</code>, so a <code>/users</code> route defined in that file responds to <code>/api/users</code>. You may change the prefix with <code>api_prefix</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1routing.api(routes::api::routes).api_prefix(&quot;/api/v1&quot;);
+routing.api(routes::api::routes).api_prefix(&quot;/api/v1&quot;);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1routing.api(routes::api::routes).api_prefix(&quot;/api/v1&quot;);
+routing.api(routes::api::routes).api_prefix(&quot;/api/v1&quot;);</code>
+	</pre>
+
+<p>To register a route file that runs neither group, use <code>routes</code>. Its routes get no session, no CSRF check, and no prefix, so you choose their middleware yourself:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1// src/app.rs2.with_routing(|routing, _| {3    routing4        .web(routes::web::routes)5        .api(routes::api::routes)6        .routes(routes::webhooks::routes);7})
+// src/app.rs
+.with_routing(|routing, _| {
+    routing
+        .web(routes::web::routes)
+        .api(routes::api::routes)
+        .routes(routes::webhooks::routes);
+})</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1// src/app.rs2.with_routing(|routing, _| {3    routing4        .web(routes::web::routes)5        .api(routes::api::routes)6        .routes(routes::webhooks::routes);7})
+// src/app.rs
+.with_routing(|routing, _| {
+    routing
+        .web(routes::web::routes)
+        .api(routes::api::routes)
+        .routes(routes::webhooks::routes);
+})</code>
+	</pre>
+
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'> 1// src/routes/webhooks.rs 2use laravel::prelude::*; 3&nbsp; 4use crate::http::handlers::webhooks; 5use crate::http::middleware::verify_stripe_signature; 6&nbsp; 7pub fn routes(route: &amp;mut Router) { 8    route.middleware(verify_stripe_signature).group(|route| { 9        route.post(&quot;/webhooks/stripe&quot;, webhooks::stripe);10    });11}
+// src/routes/webhooks.rs
+use laravel::prelude::*;
+
+use crate::http::handlers::webhooks;
+use crate::http::middleware::verify_stripe_signature;
+
+pub fn routes(route: &amp;mut Router) {
+    route.middleware(verify_stripe_signature).group(|route| {
+        route.post(&quot;/webhooks/stripe&quot;, webhooks::stripe);
+    });
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'> 1// src/routes/webhooks.rs 2use laravel::prelude::*; 3&nbsp; 4use crate::http::handlers::webhooks; 5use crate::http::middleware::verify_stripe_signature; 6&nbsp; 7pub fn routes(route: &amp;mut Router) { 8    route.middleware(verify_stripe_signature).group(|route| { 9        route.post(&quot;/webhooks/stripe&quot;, webhooks::stripe);10    });11}
+// src/routes/webhooks.rs
+use laravel::prelude::*;
+
+use crate::http::handlers::webhooks;
+use crate::http::middleware::verify_stripe_signature;
+
+pub fn routes(route: &amp;mut Router) {
+    route.middleware(verify_stripe_signature).group(|route| {
+        route.post(&quot;/webhooks/stripe&quot;, webhooks::stripe);
+    });
+}</code>
+	</pre>
+
+<p>You may call <code>web</code>, <code>api</code>, and <code>routes</code> more than once, to split your routes across several files.</p>
+<p>The closure's second argument is your application's configuration, so you may register some routes only in some environments:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1.with_routing(|routing, config| {2    routing.web(routes::web::routes);3&nbsp;4    if config.app.debug {5        routing.web(routes::debug::routes);6    }7})
+.with_routing(|routing, config| {
+    routing.web(routes::web::routes);
+
+    if config.app.debug {
+        routing.web(routes::debug::routes);
+    }
+})</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1.with_routing(|routing, config| {2    routing.web(routes::web::routes);3&nbsp;4    if config.app.debug {5        routing.web(routes::debug::routes);6    }7})
+.with_routing(|routing, config| {
+    routing.web(routes::web::routes);
+
+    if config.app.debug {
+        routing.web(routes::debug::routes);
+    }
+})</code>
+	</pre>
+
+<h3 id="available-router-methods">
+	<a href="#available-router-methods">Available router methods</a>
+	</h3>
+<p>The router has a method for each HTTP verb:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.get(uri, handler);2route.post(uri, handler);3route.put(uri, handler);4route.patch(uri, handler);5route.delete(uri, handler);6route.options(uri, handler);
+route.get(uri, handler);
+route.post(uri, handler);
+route.put(uri, handler);
+route.patch(uri, handler);
+route.delete(uri, handler);
+route.options(uri, handler);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.get(uri, handler);2route.post(uri, handler);3route.put(uri, handler);4route.patch(uri, handler);5route.delete(uri, handler);6route.options(uri, handler);
+route.get(uri, handler);
+route.post(uri, handler);
+route.put(uri, handler);
+route.patch(uri, handler);
+route.delete(uri, handler);
+route.options(uri, handler);</code>
+	</pre>
+
+<p>A <code>GET</code> route also responds to <code>HEAD</code>. To respond to several methods, use <code>on</code>. To respond to every method, use <code>any</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use laravel::http::Method;2&nbsp;3route.on(&amp;[Method::GET, Method::POST], &quot;/search&quot;, search::show);4route.any(&quot;/webhooks/stripe&quot;, webhooks::stripe);
+use laravel::http::Method;
+
+route.on(&amp;[Method::GET, Method::POST], &quot;/search&quot;, search::show);
+route.any(&quot;/webhooks/stripe&quot;, webhooks::stripe);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use laravel::http::Method;2&nbsp;3route.on(&amp;[Method::GET, Method::POST], &quot;/search&quot;, search::show);4route.any(&quot;/webhooks/stripe&quot;, webhooks::stripe);
+use laravel::http::Method;
+
+route.on(&amp;[Method::GET, Method::POST], &quot;/search&quot;, search::show);
+route.any(&quot;/webhooks/stripe&quot;, webhooks::stripe);</code>
+	</pre>
+
+<h3 id="redirect-routes">
+	<a href="#redirect-routes">Redirect routes</a>
+	</h3>
+<p>A route that only redirects to another URI doesn't need a handler. Use <code>redirect</code> for a <code>302</code>, or <code>permanent_redirect</code> for a <code>301</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.redirect(&quot;/here&quot;, &quot;/there&quot;);2route.permanent_redirect(&quot;/here&quot;, &quot;/there&quot;);
+route.redirect(&quot;/here&quot;, &quot;/there&quot;);
+route.permanent_redirect(&quot;/here&quot;, &quot;/there&quot;);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.redirect(&quot;/here&quot;, &quot;/there&quot;);2route.permanent_redirect(&quot;/here&quot;, &quot;/there&quot;);
+route.redirect(&quot;/here&quot;, &quot;/there&quot;);
+route.permanent_redirect(&quot;/here&quot;, &quot;/there&quot;);</code>
+	</pre>
+
+<p>Redirects are especially handy when you rename part of your site. Say your blog's posts moved from <code>/posts</code> to <code>/articles</code>. Visitors and search engines still have the old links, so redirect them to the new ones. The destination may use the same parameters as the old URI:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.permanent_redirect(&quot;/posts/{post}&quot;, &quot;/articles/{post}&quot;);2route.permanent_redirect(&quot;/blog/{*slug}&quot;, &quot;https://blog.example.com/{*slug}&quot;);
+route.permanent_redirect(&quot;/posts/{post}&quot;, &quot;/articles/{post}&quot;);
+route.permanent_redirect(&quot;/blog/{*slug}&quot;, &quot;https://blog.example.com/{*slug}&quot;);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.permanent_redirect(&quot;/posts/{post}&quot;, &quot;/articles/{post}&quot;);2route.permanent_redirect(&quot;/blog/{*slug}&quot;, &quot;https://blog.example.com/{*slug}&quot;);
+route.permanent_redirect(&quot;/posts/{post}&quot;, &quot;/articles/{post}&quot;);
+route.permanent_redirect(&quot;/blog/{*slug}&quot;, &quot;https://blog.example.com/{*slug}&quot;);</code>
+	</pre>
+
+<p>The second redirect uses a wildcard parameter, <code>{*slug}</code>, which captures the rest of the path, slashes and all. So <code>/blog/2026/hello-world</code> redirects to <code>https://blog.example.com/2026/hello-world</code>, which is handy when you move a whole section of your site to another domain.</p>
+<h3 id="view-and-inertia-routes">
+	<a href="#view-and-inertia-routes">View and Inertia routes</a>
+	</h3>
+<p>Some pages have no logic behind them, such as an about page or a pricing page whose content lives entirely in its template. Writing a handler that only renders the page would add a function with nothing in it, so the route may render a <a href="/rust/docs/views">view</a> or an <a href="/rust/docs/inertia">Inertia</a> page itself. Use <code>view</code> with the view's name, or <code>inertia</code> with the name of the page component:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.view(&quot;/about&quot;, &quot;about&quot;);2route.inertia(&quot;/pricing&quot;, &quot;Pricing&quot;);
+route.view(&quot;/about&quot;, &quot;about&quot;);
+route.inertia(&quot;/pricing&quot;, &quot;Pricing&quot;);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.view(&quot;/about&quot;, &quot;about&quot;);2route.inertia(&quot;/pricing&quot;, &quot;Pricing&quot;);
+route.view(&quot;/about&quot;, &quot;about&quot;);
+route.inertia(&quot;/pricing&quot;, &quot;Pricing&quot;);</code>
+	</pre>
+
+<p>The view receives only the data <a href="/rust/docs/views#sharing-data-with-all-views">shared with every view</a>, and the page only your <a href="/rust/docs/inertia#shared-data">shared props</a>. For more data, write a handler. These routes and redirect routes have no handler to <a href="#routes-are-identified-by-their-handlers">link to</a>, so link to them by their URI.</p>
+<h3 id="listing-your-routes">
+	<a href="#listing-your-routes">Listing your routes</a>
+	</h3>
+<p>The <code>route:list</code> <a href="/rust/docs/console">console command</a> gives you an overview of every route your application defines:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="shell" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1laravel route:list
+laravel route:list</code>
+	<code data-theme="min-light" data-lang="shell" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1laravel route:list
+laravel route:list</code>
+	</pre>
+
+<p>You may also add a few options to the command. <code>-v</code> shows each route's middleware, and <code>--json</code> prints the list as JSON for scripts and other tools. To see only some of your routes, filter the list by URI with <code>--path=admin</code>, or by handler with <code>--handler=users</code>.</p>
+<h2 id="route-parameters">
+	<a href="#route-parameters">Route parameters</a>
+	</h2>
+<p>To capture a segment of the URI, such as a user's ID, define a route parameter in braces:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.get(&quot;/users/{user}&quot;, users::show);2route.get(&quot;/posts/{post}/comments/{comment}&quot;, comments::show);
+route.get(&quot;/users/{user}&quot;, users::show);
+route.get(&quot;/posts/{post}/comments/{comment}&quot;, comments::show);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.get(&quot;/users/{user}&quot;, users::show);2route.get(&quot;/posts/{post}/comments/{comment}&quot;, comments::show);
+route.get(&quot;/users/{user}&quot;, users::show);
+route.get(&quot;/posts/{post}/comments/{comment}&quot;, comments::show);</code>
+	</pre>
+
+<p>Handlers receive parameters with the <code>Params</code> extractor, which parses each one into the type you give it, such as <code>u64</code> or <code>String</code>. Several parameters arrive as a tuple, in the order the URI names them:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use laravel::prelude::*;2&nbsp;3pub async fn show(Params(id): Params&lt;u64&gt;) -&gt; String {4    format!(&quot;User {id}&quot;)5}6&nbsp;7pub async fn show_comment(Params((post, comment)): Params&lt;(u64, u64)&gt;) -&gt; String {8    format!(&quot;Comment {comment} on post {post}&quot;)9}
+use laravel::prelude::*;
+
+pub async fn show(Params(id): Params&lt;u64&gt;) -&gt; String {
+    format!(&quot;User {id}&quot;)
+}
+
+pub async fn show_comment(Params((post, comment)): Params&lt;(u64, u64)&gt;) -&gt; String {
+    format!(&quot;Comment {comment} on post {post}&quot;)
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use laravel::prelude::*;2&nbsp;3pub async fn show(Params(id): Params&lt;u64&gt;) -&gt; String {4    format!(&quot;User {id}&quot;)5}6&nbsp;7pub async fn show_comment(Params((post, comment)): Params&lt;(u64, u64)&gt;) -&gt; String {8    format!(&quot;Comment {comment} on post {post}&quot;)9}
+use laravel::prelude::*;
+
+pub async fn show(Params(id): Params&lt;u64&gt;) -&gt; String {
+    format!(&quot;User {id}&quot;)
+}
+
+pub async fn show_comment(Params((post, comment)): Params&lt;(u64, u64)&gt;) -&gt; String {
+    format!(&quot;Comment {comment} on post {post}&quot;)
+}</code>
+	</pre>
+
+<p>If a parameter doesn't parse into its type, such as <code>/users/taylor</code> for a <code>u64</code>, the request gets a <code>404</code> and your handler never runs.</p>
+<p>A wildcard parameter, written as <code>{*path}</code>, captures the rest of the URI, including its slashes:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.get(&quot;/files/{*path}&quot;, files::show);
+route.get(&quot;/files/{*path}&quot;, files::show);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.get(&quot;/files/{*path}&quot;, files::show);
+route.get(&quot;/files/{*path}&quot;, files::show);</code>
+	</pre>
+
+<p>When several routes match a URI, Laravel compares them one segment at a time. A fixed segment such as <code>create</code> beats a parameter such as <code>{user}</code>, and a parameter beats a wildcard such as <code>{*path}</code>. So <code>/users/create</code> reaches a <code>/users/create</code> route even if you registered <code>/users/{user}</code> first.</p>
+<h3 id="optional-parameters">
+	<a href="#optional-parameters">Optional parameters</a>
+	</h3>
+<p>Add <code>?</code> to a parameter's name to make its segment optional. Optional parameters must come at the end of the URI:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.get(&quot;/archive/{year?}/{month?}&quot;, archive::show);
+route.get(&quot;/archive/{year?}/{month?}&quot;, archive::show);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.get(&quot;/archive/{year?}/{month?}&quot;, archive::show);
+route.get(&quot;/archive/{year?}/{month?}&quot;, archive::show);</code>
+	</pre>
+
+<p>This route matches <code>/archive</code>, <code>/archive/2026</code>, and <code>/archive/2026/10</code>. Give each optional parameter an <code>Option</code> type, and choose defaults in your handler. This handler receives the parameters in a struct, which keeps them named and organized, so <code>params.year</code> can't be mixed up with <code>params.month</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'> 1use laravel::prelude::*; 2&nbsp; 3#[derive(Deserialize)] 4pub struct ArchiveParams { 5    year: Option&lt;u16&gt;, 6    month: Option&lt;u8&gt;, 7} 8&nbsp; 9pub async fn show(Params(params): Params&lt;ArchiveParams&gt;) -&gt; String {10    match params.year {11        Some(year) =&gt; format!(&quot;Archive for {year}, month {:?}&quot;, params.month),12        None =&gt; &quot;All archives&quot;.to_owned(),13    }14}
+use laravel::prelude::*;
+
+#[derive(Deserialize)]
+pub struct ArchiveParams {
+    year: Option&lt;u16&gt;,
+    month: Option&lt;u8&gt;,
+}
+
+pub async fn show(Params(params): Params&lt;ArchiveParams&gt;) -&gt; String {
+    match params.year {
+        Some(year) =&gt; format!(&quot;Archive for {year}, month {:?}&quot;, params.month),
+        None =&gt; &quot;All archives&quot;.to_owned(),
+    }
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'> 1use laravel::prelude::*; 2&nbsp; 3#[derive(Deserialize)] 4pub struct ArchiveParams { 5    year: Option&lt;u16&gt;, 6    month: Option&lt;u8&gt;, 7} 8&nbsp; 9pub async fn show(Params(params): Params&lt;ArchiveParams&gt;) -&gt; String {10    match params.year {11        Some(year) =&gt; format!(&quot;Archive for {year}, month {:?}&quot;, params.month),12        None =&gt; &quot;All archives&quot;.to_owned(),13    }14}
+use laravel::prelude::*;
+
+#[derive(Deserialize)]
+pub struct ArchiveParams {
+    year: Option&lt;u16&gt;,
+    month: Option&lt;u8&gt;,
+}
+
+pub async fn show(Params(params): Params&lt;ArchiveParams&gt;) -&gt; String {
+    match params.year {
+        Some(year) =&gt; format!(&quot;Archive for {year}, month {:?}&quot;, params.month),
+        None =&gt; &quot;All archives&quot;.to_owned(),
+    }
+}</code>
+	</pre>
+
+<p>A tuple works too, and is shorter when you have one or two parameters. For example, <code>Params&lt;(u16, Option&lt;u8&gt;)&gt;</code> fits <code>/archive/{year}/{month?}</code>.</p>
+<h3 id="restricting-parameter-values">
+	<a href="#restricting-parameter-values">Restricting parameter values</a>
+	</h3>
+<p>A parameter that doesn't parse into its type is a <code>404</code>, so the type you choose is also the parameter's constraint. To accept only a fixed set of values, such as the categories of a store, receive the parameter as an enum:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'> 1use laravel::prelude::*; 2&nbsp; 3#[derive(Deserialize)] 4#[serde(rename_all = &quot;lowercase&quot;)] 5pub enum Category { 6    Movies, 7    Songs, 8    Paintings, 9}10&nbsp;11pub async fn show(Params(category): Params&lt;Category&gt;) -&gt; &amp;&#39;static str {12    match category {13        Category::Movies =&gt; &quot;Movies&quot;,14        Category::Songs =&gt; &quot;Songs&quot;,15        Category::Paintings =&gt; &quot;Paintings&quot;,16    }17}
+use laravel::prelude::*;
+
+#[derive(Deserialize)]
+#[serde(rename_all = &quot;lowercase&quot;)]
+pub enum Category {
+    Movies,
+    Songs,
+    Paintings,
+}
+
+pub async fn show(Params(category): Params&lt;Category&gt;) -&gt; &amp;&#39;static str {
+    match category {
+        Category::Movies =&gt; &quot;Movies&quot;,
+        Category::Songs =&gt; &quot;Songs&quot;,
+        Category::Paintings =&gt; &quot;Paintings&quot;,
+    }
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'> 1use laravel::prelude::*; 2&nbsp; 3#[derive(Deserialize)] 4#[serde(rename_all = &quot;lowercase&quot;)] 5pub enum Category { 6    Movies, 7    Songs, 8    Paintings, 9}10&nbsp;11pub async fn show(Params(category): Params&lt;Category&gt;) -&gt; &amp;&#39;static str {12    match category {13        Category::Movies =&gt; &quot;Movies&quot;,14        Category::Songs =&gt; &quot;Songs&quot;,15        Category::Paintings =&gt; &quot;Paintings&quot;,16    }17}
+use laravel::prelude::*;
+
+#[derive(Deserialize)]
+#[serde(rename_all = &quot;lowercase&quot;)]
+pub enum Category {
+    Movies,
+    Songs,
+    Paintings,
+}
+
+pub async fn show(Params(category): Params&lt;Category&gt;) -&gt; &amp;&#39;static str {
+    match category {
+        Category::Movies =&gt; &quot;Movies&quot;,
+        Category::Songs =&gt; &quot;Songs&quot;,
+        Category::Paintings =&gt; &quot;Paintings&quot;,
+    }
+}</code>
+	</pre>
+
+<p>With this handler on <code>/categories/{category}</code>, <code>/categories/songs</code> reaches the handler and <code>/categories/podcasts</code> is a <code>404</code>.</p>
+<h3 id="records-in-route-parameters">
+	<a href="#records-in-route-parameters">Models in route parameters</a>
+	</h3>
+<p>When a parameter holds a model's key, such as the post's ID in <code>/posts/{post}</code>, take the <a href="/rust/docs/models#route-model-binding">model</a> as a handler argument. Before your handler runs, Laravel automatically retrieves the post with that ID from your database and passes it in. If no post has that ID, Laravel responds with a <code>404</code>, and your handler never runs:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use crate::models::Post;2&nbsp;3pub async fn show(post: Post) -&gt; String {4    post.title5}
+use crate::models::Post;
+
+pub async fn show(post: Post) -&gt; String {
+    post.title
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use crate::models::Post;2&nbsp;3pub async fn show(post: Post) -&gt; String {4    post.title5}
+use crate::models::Post;
+
+pub async fn show(post: Post) -&gt; String {
+    post.title
+}</code>
+	</pre>
+
+<p>To find the post by another field, such as its slug, name the field after a colon, as in <code>/blog/{post:slug}</code>. To learn more about finding models by something other than their ID, check out the models guide's section on <a href="/rust/docs/models#customizing-the-key">customizing the key</a>.</p>
+<p>To find a model outside a handler's arguments, such as in middleware, call <code>request.model</code> with the parameter's name:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1let post: Post = request.model(&quot;post&quot;).await?;
+let post: Post = request.model(&quot;post&quot;).await?;</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1let post: Post = request.model(&quot;post&quot;).await?;
+let post: Post = request.model(&quot;post&quot;).await?;</code>
+	</pre>
+
+<p>A handler may take a model and other route parameters together. Take the model as its own argument, and the other parameters with <code>Params</code>. A struct works best here, because it only names the parameters you want and leaves out the model's. For example, for a route on <code>/posts/{post}/comments/{sort}</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'> 1use laravel::prelude::*; 2&nbsp; 3use crate::models::Post; 4&nbsp; 5#[derive(Deserialize)] 6pub struct CommentParams { 7    sort: String, 8} 9&nbsp;10pub async fn index(post: Post, Params(params): Params&lt;CommentParams&gt;) -&gt; String {11    format!(&quot;Comments on {}, sorted by {}&quot;, post.title, params.sort)12}
+use laravel::prelude::*;
+
+use crate::models::Post;
+
+#[derive(Deserialize)]
+pub struct CommentParams {
+    sort: String,
+}
+
+pub async fn index(post: Post, Params(params): Params&lt;CommentParams&gt;) -&gt; String {
+    format!(&quot;Comments on {}, sorted by {}&quot;, post.title, params.sort)
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'> 1use laravel::prelude::*; 2&nbsp; 3use crate::models::Post; 4&nbsp; 5#[derive(Deserialize)] 6pub struct CommentParams { 7    sort: String, 8} 9&nbsp;10pub async fn index(post: Post, Params(params): Params&lt;CommentParams&gt;) -&gt; String {11    format!(&quot;Comments on {}, sorted by {}&quot;, post.title, params.sort)12}
+use laravel::prelude::*;
+
+use crate::models::Post;
+
+#[derive(Deserialize)]
+pub struct CommentParams {
+    sort: String,
+}
+
+pub async fn index(post: Post, Params(params): Params&lt;CommentParams&gt;) -&gt; String {
+    format!(&quot;Comments on {}, sorted by {}&quot;, post.title, params.sort)
+}</code>
+	</pre>
+
+<h2 id="routes-are-identified-by-their-handlers">
+	<a href="#routes-are-identified-by-their-handlers">Linking to routes</a>
+	</h2>
+<p>You link to a route by its handler, the function you registered it with. In a handler or middleware, pass the handler and any parameters to <code>route!</code> or <code>redirect!</code> (both are in the <a href="/rust/docs/prelude">prelude</a>):</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1let url = route!(users::show, 1)?; // http://localhost/users/12&nbsp;3let response = redirect!(users::show, 1);
+let url = route!(users::show, 1)?; // http://localhost/users/1
+
+let response = redirect!(users::show, 1);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1let url = route!(users::show, 1)?; // http://localhost/users/12&nbsp;3let response = redirect!(users::show, 1);
+let url = route!(users::show, 1)?; // http://localhost/users/1
+
+let response = redirect!(users::show, 1);</code>
+	</pre>
+
+<p>You may pass a model in place of its ID. Laravel fills the parameter with the model's route key, which is its ID unless you've <a href="/rust/docs/models#customizing-the-key">customized the key</a>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1let url = route!(posts::show, &amp;post)?; // http://localhost/posts/422&nbsp;3let response = redirect!(posts::show, &amp;post);
+let url = route!(posts::show, &amp;post)?; // http://localhost/posts/42
+
+let response = redirect!(posts::show, &amp;post);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1let url = route!(posts::show, &amp;post)?; // http://localhost/posts/422&nbsp;3let response = redirect!(posts::show, &amp;post);
+let url = route!(posts::show, &amp;post)?; // http://localhost/posts/42
+
+let response = redirect!(posts::show, &amp;post);</code>
+	</pre>
+
+<p>For a route with several parameters, pass them in the order the URI names them, or pass them by name with <code>key = value</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1// http://localhost/posts/42/comments/72let url = route!(comments::show, &amp;post, &amp;comment)?;
+// http://localhost/posts/42/comments/7
+let url = route!(comments::show, &amp;post, &amp;comment)?;</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1// http://localhost/posts/42/comments/72let url = route!(comments::show, &amp;post, &amp;comment)?;
+// http://localhost/posts/42/comments/7
+let url = route!(comments::show, &amp;post, &amp;comment)?;</code>
+	</pre>
+
+<p>Because your links point at handlers rather than URIs, you may change a route's URI without touching any code that links to it. If you rename or remove a handler, the compiler shows you every <code>route!</code> and <code>redirect!</code> call that still uses it.</p>
+<p>If you need to generate a URL in a <a href="/rust/docs/templates#urls">template</a>, pass <code>route</code> the handler's path, written the way <code>route:list</code> prints it, followed by the route's parameters:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="html" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1&lt;a href=&quot;{{ route(&quot;posts::show&quot;, post) }}&quot;&gt;{{ post.title }}&lt;/a&gt;
+&lt;a href=&quot;{{ route(&quot;posts::show&quot;, post) }}&quot;&gt;{{ post.title }}&lt;/a&gt;</code>
+	<code data-theme="min-light" data-lang="html" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1&lt;a href=&quot;{{ route(&quot;posts::show&quot;, post) }}&quot;&gt;{{ post.title }}&lt;/a&gt;
+&lt;a href=&quot;{{ route(&quot;posts::show&quot;, post) }}&quot;&gt;{{ post.title }}&lt;/a&gt;</code>
+	</pre>
+
+<p>To learn more about generating URLs, including adding query strings and creating signed URLs, check out the <a href="/rust/docs/urls">URL generation documentation</a>.</p>
+<h2 id="route-groups">
+	<a href="#route-groups">Route groups</a>
+	</h2>
+<p>Route groups let many routes share attributes, such as a prefix or middleware, without repeating them on each route. You may also place a group inside another group. The inner group's prefix is added after the outer group's, and the inner group's routes run the middleware from both groups.</p>
+<h3 id="prefixes">
+	<a href="#prefixes">Prefixes</a>
+	</h3>
+<p>The <code>prefix</code> method adds a URI prefix to each route in the group. For example, you may want every admin route to start with <code>/admin</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.prefix(&quot;/admin&quot;).group(|route| {2    route.get(&quot;/users&quot;, admin::users::index); // Matches &quot;/admin/users&quot;...3});
+route.prefix(&quot;/admin&quot;).group(|route| {
+    route.get(&quot;/users&quot;, admin::users::index); // Matches &quot;/admin/users&quot;...
+});</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.prefix(&quot;/admin&quot;).group(|route| {2    route.get(&quot;/users&quot;, admin::users::index); // Matches &quot;/admin/users&quot;...3});
+route.prefix(&quot;/admin&quot;).group(|route| {
+    route.get(&quot;/users&quot;, admin::users::index); // Matches &quot;/admin/users&quot;...
+});</code>
+	</pre>
+
+<h3 id="middleware">
+	<a href="#middleware">Middleware</a>
+	</h3>
+<p>To assign <a href="/rust/docs/middleware">middleware</a> to every route in a group, call <code>middleware</code> before <code>group</code>. You may combine it with other attributes:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use laravel::auth::Authenticate;2&nbsp;3route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {4    route.get(&quot;/&quot;, admin::dashboard);5    route.get(&quot;/reports&quot;, admin::reports);6});
+use laravel::auth::Authenticate;
+
+route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {
+    route.get(&quot;/&quot;, admin::dashboard);
+    route.get(&quot;/reports&quot;, admin::reports);
+});</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use laravel::auth::Authenticate;2&nbsp;3route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {4    route.get(&quot;/&quot;, admin::dashboard);5    route.get(&quot;/reports&quot;, admin::reports);6});
+use laravel::auth::Authenticate;
+
+route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {
+    route.get(&quot;/&quot;, admin::dashboard);
+    route.get(&quot;/reports&quot;, admin::reports);
+});</code>
+	</pre>
+
+<p>You may also assign middleware to a single route. Inside a group, the route runs its own middleware after the group's middleware. Here, every admin page requires a logged-in user, and the billing page also requires a verified email address:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use laravel::auth::{Authenticate, RequireVerifiedEmail};2&nbsp;3route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {4    route.get(&quot;/&quot;, admin::dashboard);5    route.get(&quot;/billing&quot;, admin::billing).middleware(RequireVerifiedEmail);6});
+use laravel::auth::{Authenticate, RequireVerifiedEmail};
+
+route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {
+    route.get(&quot;/&quot;, admin::dashboard);
+    route.get(&quot;/billing&quot;, admin::billing).middleware(RequireVerifiedEmail);
+});</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use laravel::auth::{Authenticate, RequireVerifiedEmail};2&nbsp;3route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {4    route.get(&quot;/&quot;, admin::dashboard);5    route.get(&quot;/billing&quot;, admin::billing).middleware(RequireVerifiedEmail);6});
+use laravel::auth::{Authenticate, RequireVerifiedEmail};
+
+route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {
+    route.get(&quot;/&quot;, admin::dashboard);
+    route.get(&quot;/billing&quot;, admin::billing).middleware(RequireVerifiedEmail);
+});</code>
+	</pre>
+
+<p>Sometimes one route in a group shouldn't run one of the group's middleware. Call <code>without_middleware</code> on that route. This status page lives under <code>/admin</code>, but anyone may see it:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {2    route.get(&quot;/&quot;, admin::dashboard);3    route.get(&quot;/status&quot;, admin::status).without_middleware::&lt;Authenticate&gt;();4});
+route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {
+    route.get(&quot;/&quot;, admin::dashboard);
+    route.get(&quot;/status&quot;, admin::status).without_middleware::&lt;Authenticate&gt;();
+});</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {2    route.get(&quot;/&quot;, admin::dashboard);3    route.get(&quot;/status&quot;, admin::status).without_middleware::&lt;Authenticate&gt;();4});
+route.prefix(&quot;/admin&quot;).middleware(Authenticate).group(|route| {
+    route.get(&quot;/&quot;, admin::dashboard);
+    route.get(&quot;/status&quot;, admin::status).without_middleware::&lt;Authenticate&gt;();
+});</code>
+	</pre>
+
+<p>
+	<code>without_middleware</code> also works on middleware from the <code>web</code> and <code>api</code> groups, such as CSRF protection, and on a whole group when you call it before <code>group</code>. To learn more, check out the middleware guide's section on <a href="/rust/docs/middleware#excluding-middleware">excluding middleware</a>.</p>
+<h3 id="domain-routing">
+	<a href="#domain-routing">Domain routing</a>
+	</h3>
+<p>Use <code>domain</code> to restrict a group to a host. A domain may capture a part of the host as a parameter, such as each customer's account in a multi-tenant application:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.domain(&quot;admin.example.com&quot;).group(|route| {2    route.get(&quot;/dashboard&quot;, admin::dashboard);3});4&nbsp;5route.domain(&quot;{account}.example.com&quot;).group(|route| {6    route.get(&quot;/users/{user}&quot;, users::show);7});
+route.domain(&quot;admin.example.com&quot;).group(|route| {
+    route.get(&quot;/dashboard&quot;, admin::dashboard);
+});
+
+route.domain(&quot;{account}.example.com&quot;).group(|route| {
+    route.get(&quot;/users/{user}&quot;, users::show);
+});</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.domain(&quot;admin.example.com&quot;).group(|route| {2    route.get(&quot;/dashboard&quot;, admin::dashboard);3});4&nbsp;5route.domain(&quot;{account}.example.com&quot;).group(|route| {6    route.get(&quot;/users/{user}&quot;, users::show);7});
+route.domain(&quot;admin.example.com&quot;).group(|route| {
+    route.get(&quot;/dashboard&quot;, admin::dashboard);
+});
+
+route.domain(&quot;{account}.example.com&quot;).group(|route| {
+    route.get(&quot;/users/{user}&quot;, users::show);
+});</code>
+	</pre>
+
+<p>The second group matches <code>acme.example.com/users/42</code>. Its handler receives the account from the domain along with the user from the path. Domain parameters come first:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use laravel::prelude::*;2&nbsp;3pub async fn show(Params((account, user)): Params&lt;(String, u64)&gt;) -&gt; String {4    format!(&quot;User {user} on the {account} account&quot;)5}
+use laravel::prelude::*;
+
+pub async fn show(Params((account, user)): Params&lt;(String, u64)&gt;) -&gt; String {
+    format!(&quot;User {user} on the {account} account&quot;)
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use laravel::prelude::*;2&nbsp;3pub async fn show(Params((account, user)): Params&lt;(String, u64)&gt;) -&gt; String {4    format!(&quot;User {user} on the {account} account&quot;)5}
+use laravel::prelude::*;
+
+pub async fn show(Params((account, user)): Params&lt;(String, u64)&gt;) -&gt; String {
+    format!(&quot;User {user} on the {account} account&quot;)
+}</code>
+	</pre>
+
+<p>Routes with a domain take precedence over routes without one. Among routes with a domain, the first one registered wins, so register specific hosts before patterns such as <code>{account}.example.com</code>.</p>
+
+    
+        <svg width="2" height="18" viewBox="0 0 2 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 17V16.99M1 1V13" stroke="#FDFDFC" stroke-width="2" stroke-linecap="square"/>
+</svg>
+
+    
+    <p class="callout text-pretty">
+In production, Laravel only answers requests for the host in your <code>APP_URL</code> and its subdomains. If a domain route uses another domain, such as <code>example.org</code> when your <code>APP_URL</code> is <code>https://example.com</code>, add that domain to your <a href="/rust/docs/middleware#trusting-hosts">trusted hosts</a>. Otherwise, Laravel rejects its requests with a <code>400</code>.</p>
+
+<p>When you link to a route on one of these domains, pass the domain's parameters first, then the path's:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1let url = route!(users::show, &quot;acme&quot;, 42)?; // http://acme.example.com/users/42
+let url = route!(users::show, &quot;acme&quot;, 42)?; // http://acme.example.com/users/42</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1let url = route!(users::show, &quot;acme&quot;, 42)?; // http://acme.example.com/users/42
+let url = route!(users::show, &quot;acme&quot;, 42)?; // http://acme.example.com/users/42</code>
+	</pre>
+
+<p>To learn more, check out the URL generation guide's section on <a href="/rust/docs/urls#domain-parameters">domain parameters</a>.</p>
+<h3 id="head-metadata">
+	<a href="#head-metadata">Head metadata</a>
+	</h3>
+<p>
+	<code>with_head</code> gives a route or a group its <a href="/rust/docs/head">head metadata</a>, such as its title:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use laravel::head::{Head, Robots};2&nbsp;3route.get(&quot;/&quot;, welcome::show).with_head(Head::new().title(&quot;Welcome&quot;));4&nbsp;5route.with_head(Head::new().robots(Robots::None)).prefix(&quot;/admin&quot;).group(|route| {6    route.get(&quot;/dashboard&quot;, admin::dashboard).with_head(Head::new().title(&quot;Dashboard&quot;));7});
+use laravel::head::{Head, Robots};
+
+route.get(&quot;/&quot;, welcome::show).with_head(Head::new().title(&quot;Welcome&quot;));
+
+route.with_head(Head::new().robots(Robots::None)).prefix(&quot;/admin&quot;).group(|route| {
+    route.get(&quot;/dashboard&quot;, admin::dashboard).with_head(Head::new().title(&quot;Dashboard&quot;));
+});</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use laravel::head::{Head, Robots};2&nbsp;3route.get(&quot;/&quot;, welcome::show).with_head(Head::new().title(&quot;Welcome&quot;));4&nbsp;5route.with_head(Head::new().robots(Robots::None)).prefix(&quot;/admin&quot;).group(|route| {6    route.get(&quot;/dashboard&quot;, admin::dashboard).with_head(Head::new().title(&quot;Dashboard&quot;));7});
+use laravel::head::{Head, Robots};
+
+route.get(&quot;/&quot;, welcome::show).with_head(Head::new().title(&quot;Welcome&quot;));
+
+route.with_head(Head::new().robots(Robots::None)).prefix(&quot;/admin&quot;).group(|route| {
+    route.get(&quot;/dashboard&quot;, admin::dashboard).with_head(Head::new().title(&quot;Dashboard&quot;));
+});</code>
+	</pre>
+
+<p>When a route and its group both set the same tag, such as the title, Laravel uses the route's value. A handler can still change any tag for its own page by calling <a href="/rust/docs/head">
+	<code>head::merge</code>
+	</a>.</p>
+<h2 id="resource-routes">
+	<a href="#resource-routes">Resource routes</a>
+	</h2>
+<p>Most applications have models that need the same set of create, read, update, and delete (CRUD) routes. A photo gallery, for example, needs a page that lists your photos, a form to upload a new one, a page that shows a single photo, and routes to edit and delete it. Registering those seven routes for every model gets repetitive, so Laravel can register them all at once. Write a module of <a href="/rust/docs/handlers">handlers</a> named after the actions, and register the module with <code>resource!</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use laravel::routing::resource;2&nbsp;3use crate::http::handlers::photos;4&nbsp;5pub fn routes(route: &amp;mut Router) {6    resource!(photos);7}
+use laravel::routing::resource;
+
+use crate::http::handlers::photos;
+
+pub fn routes(route: &amp;mut Router) {
+    resource!(photos);
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use laravel::routing::resource;2&nbsp;3use crate::http::handlers::photos;4&nbsp;5pub fn routes(route: &amp;mut Router) {6    resource!(photos);7}
+use laravel::routing::resource;
+
+use crate::http::handlers::photos;
+
+pub fn routes(route: &amp;mut Router) {
+    resource!(photos);
+}</code>
+	</pre>
+
+<p>Each public function in <code>photos</code> that has an action's name gets that action's route:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>URI</th>
+<th>Handler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/photos</code>
+	</td>
+<td>
+	<code>photos::index</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/photos/create</code>
+	</td>
+<td>
+	<code>photos::create</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>POST</code>
+	</td>
+<td>
+	<code>/photos</code>
+	</td>
+<td>
+	<code>photos::store</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/photos/{photo}</code>
+	</td>
+<td>
+	<code>photos::show</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/photos/{photo}/edit</code>
+	</td>
+<td>
+	<code>photos::edit</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>PUT</code>, <code>PATCH</code>
+	</td>
+<td>
+	<code>/photos/{photo}</code>
+	</td>
+<td>
+	<code>photos::update</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>DELETE</code>
+	</td>
+<td>
+	<code>/photos/{photo}</code>
+	</td>
+<td>
+	<code>photos::destroy</code>
+	</td>
+</tr>
+</tbody>
+</table>
+<p>A module without <code>create</code> or <code>edit</code>, such as an API module, gets only the other routes.</p>
+<p>The routes are ordinary routes, so their handlers may take the photo as a <a href="#records-in-route-parameters">model</a>. Laravel finds the photo by the <code>{photo}</code> parameter, or responds with a <code>404</code>, and you may link to the route with the model itself:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1// src/http/handlers/photos.rs2use crate::models::Photo;3&nbsp;4pub async fn show(photo: Photo) -&gt; String {5    photo.title6}
+// src/http/handlers/photos.rs
+use crate::models::Photo;
+
+pub async fn show(photo: Photo) -&gt; String {
+    photo.title
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1// src/http/handlers/photos.rs2use crate::models::Photo;3&nbsp;4pub async fn show(photo: Photo) -&gt; String {5    photo.title6}
+// src/http/handlers/photos.rs
+use crate::models::Photo;
+
+pub async fn show(photo: Photo) -&gt; String {
+    photo.title
+}</code>
+	</pre>
+
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1let url = route!(photos::show, &amp;photo)?; // http://localhost/photos/42
+let url = route!(photos::show, &amp;photo)?; // http://localhost/photos/42</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1let url = route!(photos::show, &amp;photo)?; // http://localhost/photos/42
+let url = route!(photos::show, &amp;photo)?; // http://localhost/photos/42</code>
+	</pre>
+
+<p>The resource's name comes from the module's name, with underscores written as dashes, so <code>blog_posts</code> routes <code>/blog-posts/{blog_post}</code>. The parameter is the singular of the name, so <code>photos</code> has <code>{photo}</code> and <code>categories</code> has <code>{category}</code>.</p>
+<h3 id="partial-resources">
+	<a href="#partial-resources">Register only some actions</a>
+	</h3>
+<p>Sometimes you only want some of the resource's routes. Invoices, for example, may be listed and viewed but never edited, so you may list the actions you want, the same way you'd write a <code>use</code> declaration. When you want most of the actions, it's shorter to name the ones to leave out with <code>except</code>. Here, photos get every route except the <code>create</code> and <code>edit</code> forms:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use laravel::routing::{Action, resource};2&nbsp;3resource!(invoices::{index, show});4resource!(photos).except([Action::Create, Action::Edit]);
+use laravel::routing::{Action, resource};
+
+resource!(invoices::{index, show});
+resource!(photos).except([Action::Create, Action::Edit]);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use laravel::routing::{Action, resource};2&nbsp;3resource!(invoices::{index, show});4resource!(photos).except([Action::Create, Action::Edit]);
+use laravel::routing::{Action, resource};
+
+resource!(invoices::{index, show});
+resource!(photos).except([Action::Create, Action::Edit]);</code>
+	</pre>
+
+<h3 id="nested-resources">
+	<a href="#nested-resources">Nest a resource in its parent's module</a>
+	</h3>
+<p>Some resources only make sense inside another one. For example, every comment in a photo gallery is posted on a photo. You'd list the comments on photo 42 at <code>/photos/42/comments</code>, and show a single comment at <code>/photos/42/comments/7</code>. To nest a resource like this, put its handlers in a module inside the parent's module. The comment handlers live in <code>src/http/handlers/photos/comments.rs</code>, declared from the photos module:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1// src/http/handlers/photos.rs2pub mod comments;
+// src/http/handlers/photos.rs
+pub mod comments;</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1// src/http/handlers/photos.rs2pub mod comments;
+// src/http/handlers/photos.rs
+pub mod comments;</code>
+	</pre>
+
+<p>Then register the nested module. Laravel builds each URI from both modules:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1resource!(photos::comments);
+resource!(photos::comments);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1resource!(photos::comments);
+resource!(photos::comments);</code>
+	</pre>
+
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>URI</th>
+<th>Handler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/photos/{photo}/comments</code>
+	</td>
+<td>
+	<code>photos::comments::index</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/photos/{photo}/comments/create</code>
+	</td>
+<td>
+	<code>photos::comments::create</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>POST</code>
+	</td>
+<td>
+	<code>/photos/{photo}/comments</code>
+	</td>
+<td>
+	<code>photos::comments::store</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/photos/{photo}/comments/{comment}</code>
+	</td>
+<td>
+	<code>photos::comments::show</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/photos/{photo}/comments/{comment}/edit</code>
+	</td>
+<td>
+	<code>photos::comments::edit</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>PUT</code>, <code>PATCH</code>
+	</td>
+<td>
+	<code>/photos/{photo}/comments/{comment}</code>
+	</td>
+<td>
+	<code>photos::comments::update</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>DELETE</code>
+	</td>
+<td>
+	<code>/photos/{photo}/comments/{comment}</code>
+	</td>
+<td>
+	<code>photos::comments::destroy</code>
+	</td>
+</tr>
+</tbody>
+</table>
+<p>Your handlers may take both the photo and the comment as models. Laravel looks up the photo from <code>{photo}</code> and the comment from <code>{comment}</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1// src/http/handlers/photos/comments.rs2use crate::models::{Comment, Photo};3&nbsp;4pub async fn show(photo: Photo, comment: Comment) -&gt; String {5    format!(&quot;{} on {}&quot;, comment.body, photo.title)6}
+// src/http/handlers/photos/comments.rs
+use crate::models::{Comment, Photo};
+
+pub async fn show(photo: Photo, comment: Comment) -&gt; String {
+    format!(&quot;{} on {}&quot;, comment.body, photo.title)
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1// src/http/handlers/photos/comments.rs2use crate::models::{Comment, Photo};3&nbsp;4pub async fn show(photo: Photo, comment: Comment) -&gt; String {5    format!(&quot;{} on {}&quot;, comment.body, photo.title)6}
+// src/http/handlers/photos/comments.rs
+use crate::models::{Comment, Photo};
+
+pub async fn show(photo: Photo, comment: Comment) -&gt; String {
+    format!(&quot;{} on {}&quot;, comment.body, photo.title)
+}</code>
+	</pre>
+
+<p>Once a comment exists, its own ID is often enough to find it, without the photo's ID in front. If you'd like shorter URIs in that case, call <code>shallow</code>. The routes for a single comment then leave the photo out, while the routes for listing and creating comments keep it, since they need to know which photo the comments belong to:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1resource!(photos::comments).shallow();
+resource!(photos::comments).shallow();</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1resource!(photos::comments).shallow();
+resource!(photos::comments).shallow();</code>
+	</pre>
+
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>URI</th>
+<th>Handler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/photos/{photo}/comments</code>
+	</td>
+<td>
+	<code>photos::comments::index</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/photos/{photo}/comments/create</code>
+	</td>
+<td>
+	<code>photos::comments::create</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>POST</code>
+	</td>
+<td>
+	<code>/photos/{photo}/comments</code>
+	</td>
+<td>
+	<code>photos::comments::store</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/comments/{comment}</code>
+	</td>
+<td>
+	<code>photos::comments::show</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/comments/{comment}/edit</code>
+	</td>
+<td>
+	<code>photos::comments::edit</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>PUT</code>, <code>PATCH</code>
+	</td>
+<td>
+	<code>/comments/{comment}</code>
+	</td>
+<td>
+	<code>photos::comments::update</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>DELETE</code>
+	</td>
+<td>
+	<code>/comments/{comment}</code>
+	</td>
+<td>
+	<code>photos::comments::destroy</code>
+	</td>
+</tr>
+</tbody>
+</table>
+<p>Not every folder of handlers is a parent resource. For example, if you keep your admin pages in <code>src/http/handlers/admin/</code>, <code>resource!(admin::users)</code> would treat <code>admin</code> as a parent and route <code>/admin/{admin}/users</code>. In this situation, since <code>admin</code> isn't an actual resource, import the module and add the <code>/admin</code> prefix with a <a href="#prefixes">group</a>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use crate::http::handlers::admin::users;2&nbsp;3route.prefix(&quot;/admin&quot;).group(|route| {4    resource!(users); // /admin/users, /admin/users/{user}, ...5});
+use crate::http::handlers::admin::users;
+
+route.prefix(&quot;/admin&quot;).group(|route| {
+    resource!(users); // /admin/users, /admin/users/{user}, ...
+});</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use crate::http::handlers::admin::users;2&nbsp;3route.prefix(&quot;/admin&quot;).group(|route| {4    resource!(users); // /admin/users, /admin/users/{user}, ...5});
+use crate::http::handlers::admin::users;
+
+route.prefix(&quot;/admin&quot;).group(|route| {
+    resource!(users); // /admin/users, /admin/users/{user}, ...
+});</code>
+	</pre>
+
+<h3 id="single-resources">
+	<a href="#single-resources">Mark a resource as single</a>
+	</h3>
+<p>Some resources aren't a list of things. Each user has exactly one profile, so there's no need for an ID in its URIs: <code>/profile</code> shows the logged-in user's profile, and <code>/profile/edit</code> shows the form to change it. To register a resource like this without an ID in its URIs, call <code>single</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1resource!(profile).single();
+resource!(profile).single();</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1resource!(profile).single();
+resource!(profile).single();</code>
+	</pre>
+
+<p>With <code>show</code>, <code>edit</code>, and <code>update</code> handlers in the <code>profile</code> module, these routes will be registered:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>URI</th>
+<th>Handler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/profile</code>
+	</td>
+<td>
+	<code>profile::show</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>GET</code>
+	</td>
+<td>
+	<code>/profile/edit</code>
+	</td>
+<td>
+	<code>profile::edit</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>PUT</code>, <code>PATCH</code>
+	</td>
+<td>
+	<code>/profile</code>
+	</td>
+<td>
+	<code>profile::update</code>
+	</td>
+</tr>
+</tbody>
+</table>
+<p>A single resource may have any action except <code>index</code>, since there's only one of it to list.</p>
+<h3 id="resource-middleware">
+	<a href="#resource-middleware">Add middleware to some actions</a>
+	</h3>
+<p>
+	<code>resource!</code> returns the resource's routes, so you may add <a href="/rust/docs/middleware">middleware</a> to all of them with <code>middleware</code>, or to only some of their actions with <code>middleware_for</code>. To keep some actions from running one of the group's middleware, call <code>without_middleware_for</code>. In this example, anyone may browse the photos, but only a logged-in user with a verified email address may upload, change, or delete one:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'> 1use laravel::auth::{Authenticate, RequireVerifiedEmail}; 2use laravel::routing::{Action, resource}; 3&nbsp; 4route.middleware(Authenticate).group(|route| { 5    resource!(photos) 6        .middleware_for( 7            [Action::Store, Action::Update, Action::Destroy], 8            RequireVerifiedEmail, 9        )10        .without_middleware_for::&lt;Authenticate&gt;([Action::Index, Action::Show]);11});
+use laravel::auth::{Authenticate, RequireVerifiedEmail};
+use laravel::routing::{Action, resource};
+
+route.middleware(Authenticate).group(|route| {
+    resource!(photos)
+        .middleware_for(
+            [Action::Store, Action::Update, Action::Destroy],
+            RequireVerifiedEmail,
+        )
+        .without_middleware_for::&lt;Authenticate&gt;([Action::Index, Action::Show]);
+});</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'> 1use laravel::auth::{Authenticate, RequireVerifiedEmail}; 2use laravel::routing::{Action, resource}; 3&nbsp; 4route.middleware(Authenticate).group(|route| { 5    resource!(photos) 6        .middleware_for( 7            [Action::Store, Action::Update, Action::Destroy], 8            RequireVerifiedEmail, 9        )10        .without_middleware_for::&lt;Authenticate&gt;([Action::Index, Action::Show]);11});
+use laravel::auth::{Authenticate, RequireVerifiedEmail};
+use laravel::routing::{Action, resource};
+
+route.middleware(Authenticate).group(|route| {
+    resource!(photos)
+        .middleware_for(
+            [Action::Store, Action::Update, Action::Destroy],
+            RequireVerifiedEmail,
+        )
+        .without_middleware_for::&lt;Authenticate&gt;([Action::Index, Action::Show]);
+});</code>
+	</pre>
+
+<h2 id="fallback-routes">
+	<a href="#fallback-routes">Fallback routes</a>
+	</h2>
+<p>Without a fallback, a request that matches no route gets a <code>404</code> page. The <code>fallback</code> method defines a route that handles those requests instead:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1route.fallback(pages::not_found);
+route.fallback(pages::not_found);</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1route.fallback(pages::not_found);
+route.fallback(pages::not_found);</code>
+	</pre>
+
+<p>Your application's fallback, <code>async || laravel::abort(404)</code>, renders unknown pages with its Inertia <a href="/rust/docs/errors#error-pages">error page</a>. A fallback in your web route file runs the <code>web</code> middleware group, like the file's other routes. A fallback handles only URIs under its group's prefix, so, for example, an API's fallback handles <code>/api/..</code> and your web fallback handles everything else.</p>
+<p>
+	<a name="static-files">
+	</a>
+Before a request reaches your fallback, Laravel serves a matching file from your <code>public</code> directory, if there is one.</p>
+<h2 id="form-method-spoofing">
+	<a href="#form-method-spoofing">Form method spoofing</a>
+	</h2>
+<p>HTML forms can only send <code>GET</code> and <code>POST</code> requests. To call a <code>PUT</code>, <code>PATCH</code>, or <code>DELETE</code> route from a form, add a hidden <code>_method</code> field. Laravel uses its value as the request method:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="html" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1&lt;form action=&quot;/posts/1&quot; method=&quot;POST&quot;&gt;2    &lt;input type=&quot;hidden&quot; name=&quot;_method&quot; value=&quot;DELETE&quot;&gt;3    {{ csrf_field() }}4&lt;/form&gt;
+&lt;form action=&quot;/posts/1&quot; method=&quot;POST&quot;&gt;
+    &lt;input type=&quot;hidden&quot; name=&quot;_method&quot; value=&quot;DELETE&quot;&gt;
+    {{ csrf_field() }}
+&lt;/form&gt;</code>
+	<code data-theme="min-light" data-lang="html" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1&lt;form action=&quot;/posts/1&quot; method=&quot;POST&quot;&gt;2    &lt;input type=&quot;hidden&quot; name=&quot;_method&quot; value=&quot;DELETE&quot;&gt;3    {{ csrf_field() }}4&lt;/form&gt;
+&lt;form action=&quot;/posts/1&quot; method=&quot;POST&quot;&gt;
+    &lt;input type=&quot;hidden&quot; name=&quot;_method&quot; value=&quot;DELETE&quot;&gt;
+    {{ csrf_field() }}
+&lt;/form&gt;</code>
+	</pre>
+
+<p>In a form that uploads files, put <code>_method</code> before your file inputs. <a href="/rust/docs/inertia">Inertia</a> and other JavaScript clients send real <code>PUT</code>, <code>PATCH</code>, and <code>DELETE</code> requests, so they don't need <code>_method</code>.</p>
+<h2 id="accessing-the-current-route">
+	<a href="#accessing-the-current-route">Accessing the current route</a>
+	</h2>
+<p>Sometimes code other than the handler needs to know which route matched, such as <a href="/rust/docs/middleware">middleware</a> that only applies to some pages. To read a domain or path parameter from the request, call <code>request.route</code>. It gives you the parameter as a string, or <code>None</code> when the route has no such parameter:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1if let Some(account) = request.route(&quot;account&quot;) {2    tracing::info!(account, &quot;Serving an account page&quot;);3}
+if let Some(account) = request.route(&quot;account&quot;) {
+    tracing::info!(account, &quot;Serving an account page&quot;);
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1if let Some(account) = request.route(&quot;account&quot;) {2    tracing::info!(account, &quot;Serving an account page&quot;);3}
+if let Some(account) = request.route(&quot;account&quot;) {
+    tracing::info!(account, &quot;Serving an account page&quot;);
+}</code>
+	</pre>
+
+<p>If you need the parameter as another type, such as a number, use <code>route_as</code> with that type instead. Like a handler's <code>Params</code>, it responds with a <code>404</code> when the value doesn't fit the type:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1let user_id: u64 = request.route_as(&quot;user&quot;)?;
+let user_id: u64 = request.route_as(&quot;user&quot;)?;</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1let user_id: u64 = request.route_as(&quot;user&quot;)?;
+let user_id: u64 = request.route_as(&quot;user&quot;)?;</code>
+	</pre>
+
+<p>The <code>current_route</code> method returns the route that matched the request, and <code>route_is</code> tells you whether a given handler handles it:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1if let Some(route) = request.current_route() {2    route.uri();     // &quot;/users/{user}&quot;3    route.handler(); // &quot;app::http::handlers::users::show&quot;4}5&nbsp;6if request.route_is(users::show) {7    // ...8}
+if let Some(route) = request.current_route() {
+    route.uri();     // &quot;/users/{user}&quot;
+    route.handler(); // &quot;app::http::handlers::users::show&quot;
+}
+
+if request.route_is(users::show) {
+    // ...
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1if let Some(route) = request.current_route() {2    route.uri();     // &quot;/users/{user}&quot;3    route.handler(); // &quot;app::http::handlers::users::show&quot;4}5&nbsp;6if request.route_is(users::show) {7    // ...8}
+if let Some(route) = request.current_route() {
+    route.uri();     // &quot;/users/{user}&quot;
+    route.handler(); // &quot;app::http::handlers::users::show&quot;
+}
+
+if request.route_is(users::show) {
+    // ...
+}</code>
+	</pre>
+
+<p>Global middleware run before routing, so <code>current_route()</code> returns <code>None</code> there. Route middleware and handlers see the matched route.</p>
+<h2 id="cors">
+	<a href="#cors">CORS</a>
+	</h2>
+<p>When JavaScript on another domain calls your application, such as a single-page app calling your API, browsers first ask whether you allow it. Laravel answers these cross-origin resource sharing (CORS) requests for you, using the <code>cors</code> section of your <a href="/rust/docs/configuration">configuration</a>. By default, any origin may call routes under <code>api/*</code>.</p>
+<p>To change who may call your application, edit your application's <code>src/config/cors.rs</code> <a href="/rust/docs/configuration#config-files">configuration file</a>. This example adds a <code>webhooks/*</code> path, allows only <code>https://app.example.com</code>, and lets requests carry cookies:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'> 1// src/config/cors.rs 2use laravel::config; 3use laravel::config::cors::{Allowed, Cors}; 4use laravel::time::ToSpan; 5&nbsp; 6#[config::section] 7fn cors() -&gt; Cors { 8    Cors { 9        paths: vec![&quot;api/*&quot;.to_owned(), &quot;webhooks/*&quot;.to_owned()],10        methods: Allowed::Any,11        origins: Allowed::only([&quot;https://app.example.com&quot;]),12        origin_patterns: Vec::new(),13        headers: Allowed::Any,14        exposed_headers: Vec::new(),15        max_age: Some(0.seconds().into()),16        credentials: true,17    }18}
+// src/config/cors.rs
+use laravel::config;
+use laravel::config::cors::{Allowed, Cors};
+use laravel::time::ToSpan;
+
+#[config::section]
+fn cors() -&gt; Cors {
+    Cors {
+        paths: vec![&quot;api/*&quot;.to_owned(), &quot;webhooks/*&quot;.to_owned()],
+        methods: Allowed::Any,
+        origins: Allowed::only([&quot;https://app.example.com&quot;]),
+        origin_patterns: Vec::new(),
+        headers: Allowed::Any,
+        exposed_headers: Vec::new(),
+        max_age: Some(0.seconds().into()),
+        credentials: true,
+    }
+}</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'> 1// src/config/cors.rs 2use laravel::config; 3use laravel::config::cors::{Allowed, Cors}; 4use laravel::time::ToSpan; 5&nbsp; 6#[config::section] 7fn cors() -&gt; Cors { 8    Cors { 9        paths: vec![&quot;api/*&quot;.to_owned(), &quot;webhooks/*&quot;.to_owned()],10        methods: Allowed::Any,11        origins: Allowed::only([&quot;https://app.example.com&quot;]),12        origin_patterns: Vec::new(),13        headers: Allowed::Any,14        exposed_headers: Vec::new(),15        max_age: Some(0.seconds().into()),16        credentials: true,17    }18}
+// src/config/cors.rs
+use laravel::config;
+use laravel::config::cors::{Allowed, Cors};
+use laravel::time::ToSpan;
+
+#[config::section]
+fn cors() -&gt; Cors {
+    Cors {
+        paths: vec![&quot;api/*&quot;.to_owned(), &quot;webhooks/*&quot;.to_owned()],
+        methods: Allowed::Any,
+        origins: Allowed::only([&quot;https://app.example.com&quot;]),
+        origin_patterns: Vec::new(),
+        headers: Allowed::Any,
+        exposed_headers: Vec::new(),
+        max_age: Some(0.seconds().into()),
+        credentials: true,
+    }
+}</code>
+	</pre>
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it allows</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+	<code>paths</code>
+	</td>
+<td>The paths that answer cross-origin requests, where <code>*</code> is a wildcard</td>
+<td>
+	<code>api/*</code>
+	</td>
+</tr>
+<tr>
+<td>
+	<code>origins</code>
+	</td>
+<td>The origins that may call your application, where <code>*</code> is a wildcard: <code>https://*.example.com</code>
+	</td>
+<td>any</td>
+</tr>
+<tr>
+<td>
+	<code>origin_patterns</code>
+	</td>
+<td>Regular expressions for other origins: <code>OriginPattern::new(r&quot;https://pr-\d+\.preview\.dev&quot;)</code>
+	</td>
+<td>none</td>
+</tr>
+<tr>
+<td>
+	<code>methods</code>
+	</td>
+<td>The methods they may use</td>
+<td>any</td>
+</tr>
+<tr>
+<td>
+	<code>headers</code>
+	</td>
+<td>The request headers they may send</td>
+<td>any</td>
+</tr>
+<tr>
+<td>
+	<code>exposed_headers</code>
+	</td>
+<td>The response headers their JavaScript may read</td>
+<td>none</td>
+</tr>
+<tr>
+<td>
+	<code>max_age</code>
+	</td>
+<td>How long browsers may cache a preflight's answer</td>
+<td>none</td>
+</tr>
+<tr>
+<td>
+	<code>credentials</code>
+	</td>
+<td>Whether requests may carry cookies</td>
+<td>
+	<code>false</code>
+	</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-health-route">
+	<a href="#the-health-route">The health route</a>
+	</h2>
+<p>Your application answers health checks from load balancers and uptime monitors at <code>/up</code>, set in <code>src/app.rs</code>:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1.with_routing(|routing, _| {2    routing3        .web(routes::web::routes)4        .api(routes::api::routes)5        .health(&quot;/up&quot;);6})
+.with_routing(|routing, _| {
+    routing
+        .web(routes::web::routes)
+        .api(routes::api::routes)
+        .health(&quot;/up&quot;);
+})</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1.with_routing(|routing, _| {2    routing3        .web(routes::web::routes)4        .api(routes::api::routes)5        .health(&quot;/up&quot;);6})
+.with_routing(|routing, _| {
+    routing
+        .web(routes::web::routes)
+        .api(routes::api::routes)
+        .health(&quot;/up&quot;);
+})</code>
+	</pre>
+
+<p>It responds with a <code>200</code> once your application has booted, and a <code>503</code> if it couldn't, such as when a package's boot check failed. It runs before any middleware, so probes by IP address work.</p>
+<p>The health route doesn't check your database. If your application shouldn't serve requests while its database is down, query the database in a <code>booted</code> callback in <code>src/app.rs</code>. If the query fails, the application doesn't start:</p>
+
+<pre>
+	<code data-theme="olaolu-palenight" data-lang="rust" class='torchlight' style='background-color: #292D3E; --theme-selection-background: #7580B850;'>1use laravel::db;2&nbsp;3Application::configure()4    .booted(async |_| {5        db::query!(&quot;SELECT 1&quot;).statement().await?;6&nbsp;7        Ok(())8    })
+use laravel::db;
+
+Application::configure()
+    .booted(async |_| {
+        db::query!(&quot;SELECT 1&quot;).statement().await?;
+
+        Ok(())
+    })</code>
+	<code data-theme="min-light" data-lang="rust" class='torchlight' style='background-color: #ffffff; --theme-selection-background: #EEE;'>1use laravel::db;2&nbsp;3Application::configure()4    .booted(async |_| {5        db::query!(&quot;SELECT 1&quot;).statement().await?;6&nbsp;7        Ok(())8    })
+use laravel::db;
+
+Application::configure()
+    .booted(async |_| {
+        db::query!(&quot;SELECT 1&quot;).statement().await?;
+
+        Ok(())
+    })</code>
+	</pre>
+
+</section>
+	<aside class="max-xl:hidden">
+	<button class="group inline-flex items-center gap-2 text-xs font-medium text-sand-light-11 not-disabled:hover:text-sand-light-12 dark:text-sand-dark-11 dark:not-disabled:hover:text-sand-dark-12">
+	<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="inline-block size-4 text-sand-light-9 group-not-disabled:group-hover:text-sand-light-12 dark:text-sand-dark-11 dark:group-not-disabled:group-hover:text-sand-dark-12">
+	<path d="M5.83301 5.83325V1.83325H14.1663V10.1666H10.1663" stroke="currentColor" stroke-width="1.25" stroke-linecap="square">
+	</path>
+	<path d="M1.83301 5.83325H10.1663V14.1666H1.83301V5.83325Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="square">
+	</path>
+	</svg>Copy as markdown</button>
+	<nav aria-labelledby="on-this-page-label" class="flex flex-col gap-3">
+	<p id="on-this-page-label" class="font-mono text-[11px]/[normal] tracking-[0.06em] text-sand-light-9 uppercase dark:text-sand-dark-9">On this page</p>
+	<ul role="list" id="on-this-page-content" class="flex flex-col border-l border-sand-light-6 dark:border-sand-dark-6">
+	<li>
+	<a href="#basic-routing" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-3.5 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Basic routing</a>
+	<ul role="list" class="flex flex-col">
+	<li>
+	<a href="#the-default-route-files" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">The default route files</a>
+	</li>
+	<li>
+	<a href="#available-router-methods" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Available router methods</a>
+	</li>
+	<li>
+	<a href="#redirect-routes" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Redirect routes</a>
+	</li>
+	<li>
+	<a href="#view-and-inertia-routes" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">View and Inertia routes</a>
+	</li>
+	<li>
+	<a href="#listing-your-routes" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Listing your routes</a>
+	</li>
+	</ul>
+	</li>
+	<li>
+	<a href="#route-parameters" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-3.5 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Route parameters</a>
+	<ul role="list" class="flex flex-col">
+	<li>
+	<a href="#optional-parameters" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Optional parameters</a>
+	</li>
+	<li>
+	<a href="#restricting-parameter-values" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Restricting parameter values</a>
+	</li>
+	<li>
+	<a href="#records-in-route-parameters" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Models in route parameters</a>
+	</li>
+	</ul>
+	</li>
+	<li>
+	<a href="#routes-are-identified-by-their-handlers" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-3.5 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Linking to routes</a>
+	</li>
+	<li>
+	<a href="#route-groups" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-3.5 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Route groups</a>
+	<ul role="list" class="flex flex-col">
+	<li>
+	<a href="#prefixes" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Prefixes</a>
+	</li>
+	<li>
+	<a href="#middleware" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Middleware</a>
+	</li>
+	<li>
+	<a href="#domain-routing" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Domain routing</a>
+	</li>
+	<li>
+	<a href="#head-metadata" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Head metadata</a>
+	</li>
+	</ul>
+	</li>
+	<li>
+	<a href="#resource-routes" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-3.5 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Resource routes</a>
+	<ul role="list" class="flex flex-col">
+	<li>
+	<a href="#partial-resources" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Register only some actions</a>
+	</li>
+	<li>
+	<a href="#nested-resources" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Nest a resource in its parent&#x27;s module</a>
+	</li>
+	<li>
+	<a href="#single-resources" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Mark a resource as single</a>
+	</li>
+	<li>
+	<a href="#resource-middleware" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-6 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Add middleware to some actions</a>
+	</li>
+	</ul>
+	</li>
+	<li>
+	<a href="#fallback-routes" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-3.5 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Fallback routes</a>
+	</li>
+	<li>
+	<a href="#form-method-spoofing" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-3.5 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Form method spoofing</a>
+	</li>
+	<li>
+	<a href="#accessing-the-current-route" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-3.5 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">Accessing the current route</a>
+	</li>
+	<li>
+	<a href="#cors" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-3.5 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">CORS</a>
+	</li>
+	<li>
+	<a href="#the-health-route" class="-ml-px block border-l py-1 pr-2 text-[13px]/5 tracking-[-0.01em] pl-3.5 border-transparent text-sand-light-11 hover:border-sand-light-9 hover:text-sand-light-12 dark:text-sand-dark-11 dark:hover:border-sand-dark-9 dark:hover:text-sand-dark-12">The health route</a>
+	</li>
+	</ul>
+	</nav>
+	</aside>
+	<footer class="border-t pb-8 pt-8 border-rule">
+	<nav aria-label="Footer" class="flex flex-col">
+	<a aria-label="Laravel" class="-mx-1 self-start p-1 text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/">
+	<svg aria-hidden="true" viewBox="-0.316 -0.316 29.632 29.776" overflow="visible" fill="none" class="size-6">
+	<g stroke="currentColor" stroke-width="1.8975">
+	<path d="M17.3 13.0164L6.1 19.2386M11.7 16.1275V3.68309L6.1 0.571979L0.5 3.68309V22.3498L11.7 28.572L22.9 22.3498V16.1275M22.9 16.1275L11.7 22.3498M6.1 6.7942V19.2386L11.7 22.3498M0.5 3.68309L6.1 6.7942M11.7 28.572V22.3498M6.1 6.7942L11.7 3.68309M17.3 13.0164L22.9 16.1275">
+	</path>
+	<path d="M22.9 16.1275L28.5 13.0164V6.7942L22.9 3.68309L17.3 6.7942V13.0164L22.9 16.1275M28.5 6.7942L22.9 9.90531M17.3 6.7942L22.9 9.90531M22.9 16.1275V9.90531">
+	</path>
+	</g>
+	</svg>
+	</a>
+	<p class="text-sm text-pretty text-shade-light-10 dark:text-shade-dark-10">Build and scale ambitious applications.</p>
+	<p class="flex h-6 items-center text-sm font-medium tracking-[-0.01em] text-shade-light-12 dark:text-shade-dark-12">Products</p>
+	<ul role="list" class="flex flex-col">
+	<li>
+	<a class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/cloud">Cloud</a>
+	</li>
+	<li>
+	<a href="https://forge.laravel.com" class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12">Forge</a>
+	</li>
+	<li>
+	<a href="https://nightwatch.laravel.com" class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12">Nightwatch</a>
+	</li>
+	</ul>
+	<p class="flex h-6 items-center text-sm font-medium tracking-[-0.01em] text-shade-light-12 dark:text-shade-dark-12">Frameworks</p>
+	<ul role="list" class="flex flex-col">
+	<li>
+	<a class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/rust">Laravel Rust</a>
+	</li>
+	<li>
+	<a class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/php">Laravel PHP</a>
+	</li>
+	<li>
+	<a class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/inertia">Inertia</a>
+	</li>
+	</ul>
+	<p class="flex h-6 items-center text-sm font-medium tracking-[-0.01em] text-shade-light-12 dark:text-shade-dark-12">Company</p>
+	<ul role="list" class="flex flex-col">
+	<li>
+	<a class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/blog">Blog</a>
+	</li>
+	<li>
+	<a class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/community">Community</a>
+	</li>
+	<li>
+	<a class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/partners">Partners</a>
+	</li>
+	<li>
+	<a class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/team#positions">Careers</a>
+	</li>
+	<li>
+	<a class="flex min-h-8 w-fit items-center text-sm font-medium tracking-[-0.01em] text-shade-light-11 hover:text-shade-light-12 dark:text-shade-dark-11 dark:hover:text-shade-dark-12" href="/team">About us</a>
+	</li>
+	</ul>
+	</nav>
+	<p class="px-(--laravel-content-padding) max-xl:order-last lg:px-(--minimal-gutter)">© 2026 Laravel</p>
+	<a class="hit-area-1 hover:text-shade-light-12 dark:hover:text-shade-dark-12" href="/legal">Legal</a>
+	<a href="https://trust.laravel.com" class="hit-area-1 hover:text-shade-light-12 dark:hover:text-shade-dark-12">Trust</a>
+	<a href="https://status.laravel.com" class="hit-area-1 hover:text-shade-light-12 dark:hover:text-shade-dark-12">Status</a>
+	<a href="https://www.linkedin.com/company/laravel" class="flex text-shade-light-9 hover:text-shade-light-12 dark:text-shade-dark-9 dark:hover:text-shade-dark-12">
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="size-4">
+	<path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z">
+	</path>
+	</svg>Laravel on LinkedIn</a>
+	<a href="https://x.com/laravel" class="flex text-shade-light-9 hover:text-shade-light-12 dark:text-shade-dark-9 dark:hover:text-shade-dark-12">
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="size-4">
+	<path d="M13.969 10.1571L22.7069 0H20.6363L13.0491 8.81931L6.9893 0H0L9.16366 13.3364L0 23.9877H2.07073L10.083 14.6742L16.4826 23.9877H23.4719L13.9684 10.1571H13.969ZM11.1328 13.4538L10.2043 12.1258L2.81684 1.55881H5.99736L11.9592 10.0867L12.8876 11.4147L20.6373 22.4998H17.4567L11.1328 13.4544V13.4538Z" fill="currentColor">
+	</path>
+	</svg>Laravel on X</a>
+	<a href="https://www.reddit.com/r/laravel" class="flex text-shade-light-9 hover:text-shade-light-12 dark:text-shade-dark-9 dark:hover:text-shade-dark-12">
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="size-4">
+	<path fill="currentColor" d="M8 0C12.4183 2.57702e-07 16 3.58172 16 8C16 12.4183 12.4183 16 8 16C3.58172 16 2.57711e-07 12.4183 0 8C0 3.58172 3.58172 0 8 0ZM11.3398 3.16309C11.0124 3.16309 10.7316 3.35016 10.6006 3.63086L8.66406 3.21875C8.60793 3.2094 8.55166 3.21902 8.50488 3.24707C8.4581 3.27514 8.42985 3.32179 8.41113 3.37793L7.82129 6.16602C6.57702 6.20352 5.46376 6.5688 4.65918 7.1582C4.45333 6.96171 4.16326 6.83106 3.85449 6.83105C3.20894 6.83105 2.68467 7.35447 2.68457 8C2.68457 8.47702 2.9655 8.87918 3.37695 9.06641C3.35824 9.17869 3.34961 9.30121 3.34961 9.42285C3.34995 11.2191 5.43631 12.6689 8.01855 12.6689C10.6006 12.6688 12.6872 11.2191 12.6875 9.42285C12.6875 9.30121 12.6779 9.18845 12.6592 9.07617C13.0428 8.88903 13.333 8.47718 13.333 8C13.3329 7.35447 12.8086 6.83105 12.1631 6.83105C11.845 6.8311 11.5642 6.95239 11.3584 7.1582C10.5632 6.58752 9.45936 6.21286 8.24316 6.16602L8.77637 3.66797L10.5068 4.0332C10.5257 4.47284 10.8908 4.82811 11.3398 4.82812C11.7983 4.82812 12.1729 4.4536 12.1729 3.99512C12.1726 3.53682 11.7982 3.16309 11.3398 3.16309ZM9.69336 10.7227C9.77756 10.6388 9.91783 10.6387 10.002 10.7227C10.0675 10.8162 10.0676 10.948 9.9834 11.0322C9.41261 11.6029 8.3269 11.6396 8.00879 11.6396C7.69056 11.6396 6.59554 11.5936 6.03418 11.0322C5.94998 10.948 5.95001 10.8069 6.03418 10.7227C6.11839 10.6384 6.25954 10.6384 6.34375 10.7227C6.69931 11.0782 7.46652 11.21 8.01855 11.21C8.57057 11.2099 9.32852 11.0781 9.69336 10.7227ZM6.16602 8C6.6243 8.00023 6.99805 8.37467 6.99805 8.83301C6.99801 9.29132 6.62428 9.66579 6.16602 9.66602C5.70756 9.66602 5.33305 9.29146 5.33301 8.83301C5.33301 8.37453 5.70754 8 6.16602 8ZM9.83301 8C10.2915 8 10.666 8.37453 10.666 8.83301C10.666 9.29146 10.2915 9.66602 9.83301 9.66602C9.37475 9.66578 9.00102 9.29131 9.00098 8.83301C9.00098 8.37467 9.37472 8.00023 9.83301 8Z">
+	</path>
+	</svg>Laravel on Reddit</a>
+	<a href="https://github.com/laravel" class="flex text-shade-light-9 hover:text-shade-light-12 dark:text-shade-dark-9 dark:hover:text-shade-dark-12">
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="size-4">
+	<path fill-rule="evenodd" clip-rule="evenodd" d="M0 12.305C0 17.74 3.438 22.352 8.207 23.979C8.807 24.092 9.027 23.712 9.027 23.386C9.027 23.094 9.016 22.32 9.01 21.293C5.671 22.037 4.967 19.643 4.967 19.643C4.422 18.223 3.635 17.845 3.635 17.845C2.545 17.081 3.718 17.096 3.718 17.096C4.921 17.183 5.555 18.364 5.555 18.364C6.626 20.244 8.364 19.702 9.048 19.386C9.157 18.591 9.468 18.049 9.81 17.741C7.145 17.431 4.344 16.376 4.344 11.661C4.344 10.318 4.811 9.219 5.579 8.359C5.456 8.048 5.044 6.797 5.696 5.103C5.696 5.103 6.704 4.773 8.996 6.364C9.954 6.091 10.98 5.955 12.001 5.95C13.02 5.955 14.047 6.091 15.005 6.364C17.295 4.772 18.302 5.103 18.302 5.103C18.956 6.797 18.544 8.048 18.421 8.359C19.191 9.219 19.655 10.318 19.655 11.661C19.655 16.387 16.849 17.428 14.175 17.732C14.606 18.112 14.99 18.862 14.99 20.011C14.99 21.656 14.975 22.982 14.975 23.386C14.975 23.715 15.191 24.098 15.8 23.977C20.565 22.347 24 17.738 24 12.305C24 5.508 18.627 0 12 0C5.373 0 0 5.508 0 12.305Z" fill="currentColor">
+	</path>
+	</svg>Laravel on GitHub</a>
+	</footer>
+        
+        
+        
+
+        
+        
+
+        
+        
+
+        
+        
+        
+    </body>
+</html>
