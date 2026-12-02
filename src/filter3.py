@@ -1,4 +1,5 @@
 strip_tags = {"div", "span"}
+preseve_attributes = ('lang=')
 raw_tags = {"script", "style"}
 
 void_tags = {
@@ -6,6 +7,7 @@ void_tags = {
     "img", "input", "link", "meta", "param",
     "source", "track", "wbr"
 }
+TAG_LETTERS = '_-qwertyuiopasdfghjklzxcvbnm'
 
 def filter_html(
     html: str,
@@ -23,6 +25,7 @@ def filter_html(
         next_pos = html.find('<', pos)
 
         if next_pos > -1:
+            # TODO 
             result += html[pos:next_pos]
 
             if html[next_pos:next_pos+9].upper() == '<![CDATA[':
@@ -51,7 +54,7 @@ def filter_html(
                     if preserve_comments:
                         result += comment_fragment
                     pos = end_pos + 3
-            elif (html[next_pos+1] in '/_-qwertyuiopasdfghjklzxcvbnm' and html[next_pos+2] in '_-0123456789qwertyuiopasdfghjklzxcvbnm'):
+            elif (html[next_pos+1] in '/' + TAG_LETTERS and html[next_pos+2] in '0123456789' + TAG_LETTERS):
                 # validate the tag by the 2 leading characters
                 
                 end_pos = html.find('>', next_pos)
@@ -88,3 +91,22 @@ def filter_html(
 
     result += html[pos:length]
     return result
+
+"""
+[lang=]/template/style/script
+
+preserve_tag_stack = [
+    ['div', 1], # 0;
+    ['div', 2], #1:
+]
+
+<div lang> <!-- 0: preserve_tag_stack.push(['div', 1]) -->
+    <div> preserve_tag_stack[-1][1]+=1
+    </div> preserve_tag_stack[-1][1]-=1
+
+    <div lang> <!-- 1: preserve_tag_stack.push(['div', 1]) -->
+        <div> preserve_tag_stack[-1][1]+=1
+        </div> preserve_tag_stack[-1][1]-=1
+    </div> <is closing div>! -> preserve_tag_stack[-1] exists && preserve_tag_stack[-1][0]=='div' && preserve_tag_stack[-1][1] == 1 -> save in document
+</div>
+"""

@@ -1,348 +1,268 @@
-def has_preserved_attribute(attributes):
-    attributes = attributes.lower()
 
-    return (
-        'contenteditable' in attributes
-        or 'lang=' in attributes
-    )
+strip_tags = {"div", "span"}
+raw_tags = {"script", "style", "template"}
+
+void_tags = {
+    "area", "base", "br", "col", "embed", "hr",
+    "img", "input", "link", "meta", "param",
+    "source", "track", "wbr"
+}
+
 
 def filter_html(
     html: str,
     preserve_comments: bool = True,
-    preserve_cdata: bool = True
+    preserve_cdata: bool = True,
+    debug=True
 ) -> str:
-
     length = len(html)
-    result = []
-    i = 0
+    result = ''
+    pos = 0
+    next_pos = pos
+    level = 0
+    preserve = True
 
-    template_depth = 0
-    preserve_stack = []
+    # Stack of suppressed tags (script/style/template).
+    suppressed = []
 
-    strip_tags = {"div", "span"}
-    raw_tags = {"script", "style"}
+    # Stack of div/span tags and whether their opening tag is preserved.
+    strip_stack = []
 
-    void_tags = {
-        "area", "base", "br", "col", "embed", "hr",
-        "img", "input", "link", "meta", "param",
-        "source", "track", "wbr"
-    }
-
-    def valid_name(name):
-        if not name:
-            return False
-
-        for c in name:
-            if not (
-                'a' <= c.lower() <= 'z'
-                or '0' <= c <= '9'
-                or c in '-_'
-            ):
-                return False
-
-        return True
-
-    def find_tag_end(pos):
+    def find_tag_end(start):
+        """Find > outside quoted attribute values."""
         quote = None
+        i = start + 1
 
-        while pos < length:
-            c = html[pos]
+        while i < length:
+            ch = html[i]
 
             if quote:
-                if c == quote:
+                if ch == quote:
                     quote = None
-            elif c in ("'", '"'):
-                quote = c
-            elif c == '>':
-                return pos
+            elif ch == '"' or ch == "'":
+                quote = ch
+            elif ch == '>':
+                return i
 
-            pos += 1
+            i += 1
 
         return -1
 
-    def parse_tag(start, end):
-        content = html[start + 1:end]
-        pos = 0
-        n = len(content)
+    def parse_tag(raw):
+        """Return (name, closing, self_closing, has_lang)."""
+        raw = raw.strip()
 
-        while pos < n and content[pos] in ' \t\r\n':
-            pos += 1
+        if not raw:
+            return None, False, False, False
 
-        closing = False
+        closing = raw.startswith('/')
 
-        if pos < n and content[pos] == '/':
-            closing = True
-            pos += 1
+        if closing:
+            raw = raw[1:].lstrip()
 
-        name_start = pos
+        self_closing = raw.endswith('/')
+        if self_closing:
+            raw = raw[:-1].rstrip()
 
-        while pos < n:
-            c = content[pos]
-
-            if not (
-                'a' <= c.lower() <= 'z'
-                or '0' <= c <= '9'
-                or c in '-_'
-            ):
-                break
-
-            pos += 1
-
-        name = content[name_start:pos]
-
-        if not valid_name(name):
-            return None
-
-        if pos < n and content[pos] not in ' \t\r\n/':
-            return None
-
-        attributes = content[pos:].strip()
-
-        self_closing = False
-
-        if not closing and attributes.endswith('/'):
-            self_closing = True
-            attributes = attributes[:-1].rstrip()
-
-        if closing and attributes:
-            return None
-
-        return name.lower(), attributes, closing, self_closing
-
-    def has_attribute(attributes, target):
-        """Check an actual HTML attribute name."""
-        pos = 0
-        n = len(attributes)
-
-        while pos < n:
-            while pos < n and attributes[pos] in ' \t\r\n/':
-                pos += 1
-
-            start = pos
-
-            while pos < n and attributes[pos] not in ' \t\r\n=/>':
-                pos += 1
-
-            if start == pos:
-                pos += 1
-                continue
-
-            name = attributes[start:pos].lower()
-
-            if name == target:
-                return True
-
-            while pos < n and attributes[pos] in ' \t\r\n':
-                pos += 1
-
-            if pos < n and attributes[pos] == '=':
-                pos += 1
-
-                while pos < n and attributes[pos] in ' \t\r\n':
-                    pos += 1
-
-                if pos < n and attributes[pos] in ("'", '"'):
-                    quote = attributes[pos]
-                    pos += 1
-
-                    while pos < n and attributes[pos] != quote:
-                        pos += 1
-
-                    if pos < n:
-                        pos += 1
-                else:
-                    while pos < n and attributes[pos] not in ' \t\r\n>':
-                        pos += 1
-
-        return False
-
-    def find_raw_close(tag, pos):
-        needle = '</' + tag
-        lower_html = html.lower()
-
-        while True:
-            close = lower_html.find(needle, pos)
-
-            if close == -1:
-                return -1
-
-            boundary = close + len(needle)
-
-            if (
-                boundary < length
-                and html[boundary] not in ' \t\r\n/>'
-            ):
-                pos = boundary
-                continue
-
-            end = find_tag_end(boundary)
-
-            if end == -1:
-                return -1
-
-            parsed = parse_tag(close, end)
-
-            if parsed and parsed[0] == tag and parsed[2]:
-                return end
-
-            pos = boundary
-
-    while i < length:
-
-        # Text.
-        if html[i] != '<':
-            if template_depth == 0:
-                result.append(html[i])
-
+        i = 0
+        while i < len(raw) and not raw[i].isspace() and raw[i] != '/':
             i += 1
-            continue
 
-        # Comments.
-        if html.startswith('<!--', i):
-            end = html.find('-->', i + 4)
+        tag = raw[:i].lower()
+        attributes = raw[i:]
 
-            if end == -1:
-                if template_depth == 0 and preserve_comments:
-                    result.append(html[i:])
+        # Parse attributes without regular expressions.
+        has_lang = False
+        i = 0
+
+        while i < len(attributes):
+            while i < len(attributes) and attributes[i].isspace():
+                i += 1
+
+            if i >= len(attributes):
                 break
 
-            if template_depth == 0 and preserve_comments:
-                result.append(html[i:end + 3])
+            start = i
 
-            i = end + 3
-            continue
+            while (
+                i < len(attributes)
+                and not attributes[i].isspace()
+                and attributes[i] not in '=/'
+            ):
+                i += 1
 
-        # CDATA.
-        if html.startswith('<![CDATA[', i):
-            end = html.find(']]>', i + 9)
+            attr_name = attributes[start:i].lower()
 
-            if end == -1:
-                if template_depth == 0 and preserve_cdata:
-                    result.append(html[i:])
-                break
+            if not attr_name:
+                i += 1
+                continue
 
-            if template_depth == 0 and preserve_cdata:
-                result.append(html[i:end + 3])
+            while i < len(attributes) and attributes[i].isspace():
+                i += 1
 
-            i = end + 3
-            continue
+            if i < len(attributes) and attributes[i] == '=':
+                i += 1
 
-        # DOCTYPE and declarations.
-        if html.startswith('<!', i) or html.startswith('<?', i):
-            end = find_tag_end(i + 2)
+                while i < len(attributes) and attributes[i].isspace():
+                    i += 1
 
-            if end == -1:
-                if template_depth == 0:
-                    result.append(html[i:])
-                break
+                if i < len(attributes) and attributes[i] in ('"', "'"):
+                    quote = attributes[i]
+                    i += 1
 
-            if template_depth == 0:
-                result.append(html[i:end + 1])
+                    while i < len(attributes) and attributes[i] != quote:
+                        i += 1
 
-            i = end + 1
-            continue
+                    if i < len(attributes):
+                        i += 1
+                else:
+                    while (
+                        i < len(attributes)
+                        and not attributes[i].isspace()
+                    ):
+                        i += 1
 
-        # Parse tag.
-        end = find_tag_end(i + 1)
+            if attr_name == 'lang':
+                has_lang = True
 
-        if end == -1:
-            if template_depth == 0:
-                result.append(html[i:])
+        return tag, closing, self_closing, has_lang
+
+    while True:
+        next_pos = html.find('<', pos)
+
+        if next_pos > -1:
+            # Append text before the next tag only when not suppressed.
+            if not suppressed:
+                result += html[pos:next_pos]
+
+            if html[next_pos:next_pos+9].upper() == '<![CDATA[':
+                # Process: <![CDATA[cdata contnet]]>
+                end_pos = html.find(']]>', next_pos)
+
+                if end_pos < 0:
+                    # end of document, tag was not closed
+                    pos = length
+                    break
+                else:
+                    cdata_fragment = html[next_pos:end_pos+3]
+
+                    if debug:
+                        print(f"CDATA [{cdata_fragment}] {preserve_cdata}")
+
+                    if preserve_cdata and not suppressed:
+                        result += cdata_fragment
+
+                    pos = end_pos + 3
+
+            elif html[next_pos:next_pos+4] == '<!--':
+                # Porcess: <!-- -->
+                end_pos = html.find('-->', next_pos)
+
+                if end_pos < 0:
+                    # end of document, tag was not closed
+                    pos = length
+                    break
+                else:
+                    comment_fragment = html[next_pos:end_pos+3]
+
+                    if debug:
+                        print(f"Comment [{comment_fragment}]")
+
+                    if preserve_comments and not suppressed:
+                        result += comment_fragment
+
+                    pos = end_pos + 3
+
+            elif (
+                next_pos + 2 < length
+                and html[next_pos+1] in '/_-qwertyuiopasdfghjklzxcvbnm'
+                and html[next_pos+2] in '_-0123456789qwertyuiopasdfghjklzxcvbnm'
+            ):
+                # validate the tag by the 2 leading characters
+
+                end_pos = find_tag_end(next_pos)
+
+                if end_pos < 0:
+                    # end of document, tag was not closed
+                    pos = length
+                    break
+
+                else:
+                    raw_tag = html[next_pos+1:end_pos]
+                    raw_tag_l = raw_tag.lower()
+
+                    if debug:
+                        print(f"[{raw_tag}]")
+
+                    tag, closing, self_closing, has_lang = parse_tag(raw_tag)
+
+                    if debug:
+                        print(
+                            f"{tag=} {closing=} "
+                            f"{self_closing=} {has_lang=}"
+                        )
+
+                    if suppressed:
+                        # Inside script/style/template:
+                        # only recognize nested occurrences of the
+                        # currently suppressed tag.
+
+                        current = suppressed[-1]
+
+                        if tag == current:
+                            if closing:
+                                suppressed.pop()
+                            elif not self_closing:
+                                suppressed.append(tag)
+
+                    else:
+                        # TODO process tag filtration
+                        # TODO ignore nesting template/script/style
+                        # TODO preserve tags with `lang=`
+
+                        if tag in raw_tags:
+                            if not closing and not self_closing:
+                                suppressed.append(tag)
+
+                        elif tag in strip_tags:
+                            if not closing:
+                                keep_tag = has_lang
+
+                                if not self_closing:
+                                    strip_stack.append((tag, keep_tag))
+
+                                if keep_tag:
+                                    result += html[next_pos:end_pos+1]
+
+                            else:
+                                keep_tag = False
+
+                                # Find the matching opening div/span.
+                                for i in range(len(strip_stack) - 1, -1, -1):
+                                    if strip_stack[i][0] == tag:
+                                        _, keep_tag = strip_stack[i]
+                                        del strip_stack[i:]
+                                        break
+
+                                if keep_tag:
+                                    result += html[next_pos:end_pos+1]
+
+                        else:
+                            # Preserve all other HTML tags.
+                            result += html[next_pos:end_pos+1]
+
+                    pos = end_pos + 1
+
+            else:
+                if not suppressed:
+                    result += html[next_pos]
+
+                pos = next_pos + 1
+
+        else:
             break
 
-        parsed = parse_tag(i, end)
+    if not suppressed:
+        result += html[pos:length]
 
-        if parsed is None:
-            if template_depth == 0:
-                result.append('<')
-
-            i += 1
-            continue
-
-        tag, attributes, closing, self_closing = parsed
-        original = html[i:end + 1]
-
-        # TEMPLATE handling.
-        if tag == 'template' and not self_closing:
-            if closing:
-                if template_depth > 0:
-                    template_depth -= 1
-            else:
-                template_depth += 1
-
-            i = end + 1
-            continue
-
-        # Ignore everything inside templates.
-        if template_depth > 0:
-            i = end + 1
-            continue
-
-        # Closing tags.
-        if closing:
-            if preserve_stack:
-                result.append(original)
-
-                if tag == preserve_stack[-1]:
-                    preserve_stack.pop()
-
-            elif tag not in strip_tags:
-                result.append(original)
-
-            i = end + 1
-            continue
-
-        # Void/self-closing tags.
-        if self_closing or tag in void_tags:
-            result.append(original)
-            i = end + 1
-            continue
-
-        # Inside contenteditable: preserve the entire subtree.
-        if preserve_stack:
-            result.append(original)
-            preserve_stack.append(tag)
-
-            i = end + 1
-            continue
-
-        # Preserve contenteditable and all descendants.
-        if (
-            has_attribute(attributes, 'contenteditable')
-            and tag != 'html'
-        ):
-            result.append(original)
-            preserve_stack.append(tag)
-
-            i = end + 1
-            continue
-
-        # Preserve lang attribute, but continue filtering children.
-        if (
-            has_attribute(attributes, 'lang')
-            and tag != 'html'
-        ):
-            result.append(original)
-            i = end + 1
-            continue
-
-        # Remove script/style including their contents.
-        if tag in raw_tags:
-            raw_end = find_raw_close(tag, end + 1)
-
-            if raw_end == -1:
-                break
-
-            i = raw_end + 1
-            continue
-
-        # Strip div/span wrappers.
-        if tag in strip_tags:
-            i = end + 1
-            continue
-
-        # Keep remaining tags.
-        result.append(original)
-        i = end + 1
-
-    return ''.join(result)
+    return result
