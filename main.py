@@ -11,7 +11,7 @@ if __name__ == '__main__':
             processed_html = filter_html(content, False, False)
             input_len = math.floor(len(content))
             output_len = math.floor(len(processed_html))
-            profit = 100 * (len(content) - len(processed_html)) / len(content)
+            profit = (100 * (len(content) - len(processed_html)) / len(content)) if len(content) > 0 else 0
             print(f"input {input_len}k; output {output_len}k; improvement: {profit}%")
             with open(file_path + '_result.html', "w", encoding="utf-8") as file:
                 file.write(processed_html)

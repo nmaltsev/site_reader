@@ -9,11 +9,11 @@ def filter_html(
     result = []
     i = 0
 
-    skip_stack = []
+    template_depth = 0
     preserve_stack = []
 
-    skip_tags = {"template", "script", "style"}
     strip_tags = {"div", "span"}
+    raw_tags = {"script", "style"}
 
     void_tags = {
         "area", "base", "br", "col", "embed", "hr",
@@ -55,7 +55,6 @@ def filter_html(
 
     def parse_tag(start, end):
         content = html[start + 1:end]
-
         pos = 0
         n = len(content)
 
@@ -87,7 +86,6 @@ def filter_html(
         if not valid_name(name):
             return None
 
-        # Tag name must be followed by whitespace, '/', or end.
         if pos < n and content[pos] not in ' \t\r\n/':
             return None
 
@@ -99,21 +97,12 @@ def filter_html(
             self_closing = True
             attributes = attributes[:-1].rstrip()
 
-        if closing:
-            # Closing tags cannot contain attributes.
-            if attributes:
-                return None
+        if closing and attributes:
+            return None
 
-        return (
-            name.lower(),
-            attributes,
-            closing,
-            self_closing
-        )
+        return name.lower(), attributes, closing, self_closing
 
     def find_raw_close(tag, pos):
-        """Find the matching closing script/style tag."""
-
         needle = '</' + tag
         lower_html = html.lower()
 
@@ -121,40 +110,46 @@ def filter_html(
             close = lower_html.find(needle, pos)
 
             if close == -1:
-                return -1, -1
+                return -1
 
-            end = find_tag_end(close + len(needle))
+            boundary = close + len(needle)
+
+            if boundary < length and html[boundary] not in ' \t\r\n/>':
+                pos = boundary
+                continue
+
+            end = find_tag_end(boundary)
 
             if end == -1:
-                return -1, -1
+                return -1
 
             parsed = parse_tag(close, end)
 
             if parsed and parsed[0] == tag and parsed[2]:
-                return close, end
+                return end
 
-            pos = close + len(needle)
+            pos = boundary
 
     while i < length:
 
         # Text.
         if html[i] != '<':
-            if not skip_stack:
+            if template_depth == 0:
                 result.append(html[i])
 
             i += 1
             continue
 
-        # HTML comments.
+        # Comments.
         if html.startswith('<!--', i):
             end = html.find('-->', i + 4)
 
             if end == -1:
-                if not skip_stack and preserve_comments:
+                if template_depth == 0 and preserve_comments:
                     result.append(html[i:])
                 break
 
-            if not skip_stack and preserve_comments:
+            if template_depth == 0 and preserve_comments:
                 result.append(html[i:end + 3])
 
             i = end + 3
@@ -165,44 +160,43 @@ def filter_html(
             end = html.find(']]>', i + 9)
 
             if end == -1:
-                if not skip_stack and preserve_cdata:
+                if template_depth == 0 and preserve_cdata:
                     result.append(html[i:])
                 break
 
-            if not skip_stack and preserve_cdata:
+            if template_depth == 0 and preserve_cdata:
                 result.append(html[i:end + 3])
 
             i = end + 3
             continue
 
-        # DOCTYPE and other declarations.
+        # DOCTYPE and declarations.
         if html.startswith('<!', i) or html.startswith('<?', i):
             end = find_tag_end(i + 2)
 
             if end == -1:
-                if not skip_stack:
+                if template_depth == 0:
                     result.append(html[i:])
                 break
 
-            if not skip_stack:
+            if template_depth == 0:
                 result.append(html[i:end + 1])
 
             i = end + 1
             continue
 
-        # Find tag boundary, respecting quoted attributes.
+        # Parse tag.
         end = find_tag_end(i + 1)
 
         if end == -1:
-            if not skip_stack:
+            if template_depth == 0:
                 result.append(html[i:])
             break
 
         parsed = parse_tag(i, end)
 
-        # Invalid tag-like content is ordinary text.
         if parsed is None:
-            if not skip_stack:
+            if template_depth == 0:
                 result.append('<')
 
             i += 1
@@ -211,14 +205,26 @@ def filter_html(
         tag, attributes, closing, self_closing = parsed
         original = html[i:end + 1]
 
+        # TEMPLATE handling: dedicated nesting depth.
+        if tag == 'template' and not self_closing:
+            if closing:
+                if template_depth > 0:
+                    template_depth -= 1
+            else:
+                template_depth += 1
+
+            i = end + 1
+            continue
+
+        # Ignore everything inside templates.
+        if template_depth > 0:
+            i = end + 1
+            continue
+
         # Closing tags.
         if closing:
 
-            if skip_stack:
-                if tag == skip_stack[-1]:
-                    skip_stack.pop()
-
-            elif preserve_stack:
+            if preserve_stack:
                 result.append(original)
 
                 if tag == preserve_stack[-1]:
@@ -230,15 +236,17 @@ def filter_html(
             i = end + 1
             continue
 
-        # Void and self-closing elements.
+        # Void/self-closing tags.
         if self_closing or tag in void_tags:
-            if not skip_stack:
+            if not preserve_stack:
+                result.append(original)
+            else:
                 result.append(original)
 
             i = end + 1
             continue
 
-        # Inside a preserved contenteditable element.
+        # Preserve contenteditable and all its descendants.
         if preserve_stack:
             result.append(original)
             preserve_stack.append(tag)
@@ -246,7 +254,6 @@ def filter_html(
             i = end + 1
             continue
 
-        # Preserve contenteditable elements.
         if 'contenteditable' in attributes.lower():
             result.append(original)
             preserve_stack.append(tag)
@@ -254,28 +261,22 @@ def filter_html(
             i = end + 1
             continue
 
-        # Remove nested templates.
-        if tag == 'template':
-            skip_stack.append(tag)
-            i = end + 1
-            continue
+        # Remove script/style including their contents.
+        if tag in raw_tags:
+            raw_end = find_raw_close(tag, end + 1)
 
-        # Remove script/style including their raw contents.
-        if tag in ('script', 'style'):
-            _, close_end = find_raw_close(tag, end + 1)
-
-            if close_end == -1:
+            if raw_end == -1:
                 break
 
-            i = close_end + 1
+            i = raw_end + 1
             continue
 
-        # Remove div/span opening tags.
+        # Strip div/span wrappers.
         if tag in strip_tags:
             i = end + 1
             continue
 
-        # Keep all other tags.
+        # Keep remaining tags.
         result.append(original)
         i = end + 1
 
