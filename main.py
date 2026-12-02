@@ -1,6 +1,7 @@
 import sys
 import math
-from src.filter import filter_html
+# from src.filter import filter_html
+from src.filter3 import filter_html
 
 if __name__ == '__main__':
     file_path = sys.argv[1]
@@ -8,7 +9,8 @@ if __name__ == '__main__':
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             content = file.read()
-            processed_html = filter_html(content, False, False)
+            # processed_html = filter_html(content, False, False)
+            processed_html = filter_html(content)
             input_len = math.floor(len(content))
             output_len = math.floor(len(processed_html))
             profit = (100 * (len(content) - len(processed_html)) / len(content)) if len(content) > 0 else 0

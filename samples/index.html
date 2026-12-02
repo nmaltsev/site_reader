@@ -1,4 +1,5 @@
-    <template id="snippet-clipboard-copy-button">
+_<html>
+<template id="snippet-clipboard-copy-button">
   <div class="zeroclipboard-container position-absolute right-0 top-0">
     <clipboard-copy aria-label="Copy code to clipboard" class="ClipboardButton btn js-clipboard-copy m-2 p-0" data-copy-feedback="Copied!" data-tooltip-direction="w">
       <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-copy js-clipboard-copy-icon m-2 tmp-m-2">
@@ -22,8 +23,37 @@
     </clipboard-copy>
   </div>
 </template>
+<style>
+  @media(dim <= 345px) {
+    .class {
+      color: red;
+    }
+    /* <script></script>*/
+  }
+</style>
+<imput type="text"/>
+<!-- comments -->after comment
+<div><![CDATA[cdata contnet]]>after cdata</div>
+abc
 <div contenteditable="">OK</div>
 <div>Not Ok</div>
+<br><br/>
 <div lang="">
   <div>Not Ok</div>
   <h3>Title</h3><p>abc</p></div>
+  <div>xyz</div>
+<!-- Case: -->
+<div lang="en"><!-- 0: here is looking for the ending , jump to 1 // div, pos-->
+  <div>
+    <h3>Title</h3>
+    <div lang="fr">
+      <h5>Title 5</h5>
+    </div>
+    <template>
+      <template>
+        Test
+      </template>
+    </template>
+  </div>
+</div> <!-- 1: process 0-1 -->
+</html>__

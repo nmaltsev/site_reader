@@ -96,12 +96,10 @@ def filter_html(
         if pos < n and content[pos] not in ' \t\r\n/':
             return None
 
-        # Extract the remaining content.
         attributes = content[pos:].strip()
 
         self_closing = False
 
-        # Detect and remove the trailing slash BEFORE returning attributes.
         if not closing and attributes.endswith('/'):
             self_closing = True
             attributes = attributes[:-1].rstrip()
@@ -110,6 +108,53 @@ def filter_html(
             return None
 
         return name.lower(), attributes, closing, self_closing
+
+    def has_attribute(attributes, target):
+        """Check an actual HTML attribute name."""
+        pos = 0
+        n = len(attributes)
+
+        while pos < n:
+            while pos < n and attributes[pos] in ' \t\r\n/':
+                pos += 1
+
+            start = pos
+
+            while pos < n and attributes[pos] not in ' \t\r\n=/>':
+                pos += 1
+
+            if start == pos:
+                pos += 1
+                continue
+
+            name = attributes[start:pos].lower()
+
+            if name == target:
+                return True
+
+            while pos < n and attributes[pos] in ' \t\r\n':
+                pos += 1
+
+            if pos < n and attributes[pos] == '=':
+                pos += 1
+
+                while pos < n and attributes[pos] in ' \t\r\n':
+                    pos += 1
+
+                if pos < n and attributes[pos] in ("'", '"'):
+                    quote = attributes[pos]
+                    pos += 1
+
+                    while pos < n and attributes[pos] != quote:
+                        pos += 1
+
+                    if pos < n:
+                        pos += 1
+                else:
+                    while pos < n and attributes[pos] not in ' \t\r\n>':
+                        pos += 1
+
+        return False
 
     def find_raw_close(tag, pos):
         needle = '</' + tag
@@ -123,7 +168,10 @@ def filter_html(
 
             boundary = close + len(needle)
 
-            if boundary < length and html[boundary] not in ' \t\r\n/>':
+            if (
+                boundary < length
+                and html[boundary] not in ' \t\r\n/>'
+            ):
                 pos = boundary
                 continue
 
@@ -140,6 +188,7 @@ def filter_html(
             pos = boundary
 
     while i < length:
+
         # Text.
         if html[i] != '<':
             if template_depth == 0:
@@ -213,7 +262,7 @@ def filter_html(
         tag, attributes, closing, self_closing = parsed
         original = html[i:end + 1]
 
-        # TEMPLATE handling: dedicated nesting depth.
+        # TEMPLATE handling.
         if tag == 'template' and not self_closing:
             if closing:
                 if template_depth > 0:
@@ -245,15 +294,11 @@ def filter_html(
 
         # Void/self-closing tags.
         if self_closing or tag in void_tags:
-            if not preserve_stack:
-                result.append(original)
-            else:
-                result.append(original)
-
+            result.append(original)
             i = end + 1
             continue
 
-        # Preserve contenteditable and all its descendants.
+        # Inside contenteditable: preserve the entire subtree.
         if preserve_stack:
             result.append(original)
             preserve_stack.append(tag)
@@ -261,11 +306,23 @@ def filter_html(
             i = end + 1
             continue
 
-        if has_preserved_attribute(attributes) and tag != 'html':
+        # Preserve contenteditable and all descendants.
+        if (
+            has_attribute(attributes, 'contenteditable')
+            and tag != 'html'
+        ):
             result.append(original)
-            if not self_closing and tag not in void_tags:
-                preserve_stack.append(tag)
+            preserve_stack.append(tag)
 
+            i = end + 1
+            continue
+
+        # Preserve lang attribute, but continue filtering children.
+        if (
+            has_attribute(attributes, 'lang')
+            and tag != 'html'
+        ):
+            result.append(original)
             i = end + 1
             continue
 
