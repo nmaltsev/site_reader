@@ -20,7 +20,10 @@ def filter_html(
     pos = 0
     next_pos = pos
     level = 0
-    preserve = True
+    
+    preserve_tag_stack = [] # lang=
+    skip_tag_stack = [] # script/style/template
+
     while True:
         next_pos = html.find('<', pos)
 
@@ -54,8 +57,8 @@ def filter_html(
                     if preserve_comments:
                         result += comment_fragment
                     pos = end_pos + 3
-            elif (html[next_pos+1] in '/' + TAG_LETTERS and html[next_pos+2] in '0123456789' + TAG_LETTERS):
-                # validate the tag by the 2 leading characters
+            elif (html[next_pos+1] in '/' + TAG_LETTERS and html[next_pos+2] in '0123456789/>' + TAG_LETTERS):
+                # validate the tag by the 2 leading characters: a/ or /a or aa or a0
                 
                 end_pos = html.find('>', next_pos)
 

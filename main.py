@@ -1,7 +1,7 @@
 import sys
 import math
-from src.filter import filter_html
-# from src.filter3 import filter_html
+# from src.filter import filter_html
+from src.filter3 import filter_html
 
 if __name__ == '__main__':
     file_path = sys.argv[1]
