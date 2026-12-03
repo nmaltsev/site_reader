@@ -1,6 +1,6 @@
 strip_tags = {"div", "span"}
 preseve_attributes = ('lang=')
-raw_tags = {"script", "style"}
+raw_tags = {"script", "style", "template"}
 
 void_tags = {
     "area", "base", "br", "col", "embed", "hr",
@@ -64,6 +64,7 @@ def filter_html(
 
                 if end_pos < 0:
                     # end of document, tag was not closed
+                    result += '<' + html[next_pos+1:]
                     pos = length
                     break
                 else:
@@ -80,11 +81,35 @@ def filter_html(
                             raw_tag_l = raw_tag_l[0:-1]
                         tag, attributes = raw_tag_l.split(' ', 1) if ' ' in raw_tag_l else (raw_tag_l, None)
                         print(f"{tag=} {attributes=}")
-                        pass
+                        if (tag in raw_tags):
+                            if (len(skip_tag_stack) > 0):
+                                last = skip_tag_stack[-1]
+                                if last[0] == tag:
+                                    last[1] += 1
+                            else:
+                                skip_tag_stack.add([tag, 1])
+                        elif (tag in strip_tags):
+                            pass 
+                        else:
+                            pass
+                            result += '<' + raw_tag + '>'
+                        # result += '<' + raw_tag + '>'
                     else:
                         # a closing tag
-                        tag = raw_tag_l
-                        pass
+                        tag = raw_tag_l[1:]
+                        
+                        if (tag in raw_tags):
+                            if (len(skip_tag_stack) > 0):
+                                last = skip_tag_stack[-1]
+                                if last[0] == tag:
+                                    last[1] -= 1
+                            else:
+                                skip_tag_stack.add([tag, 1])
+                        elif (tag in strip_tags):
+                            pass 
+                        else:
+                            result += '<' + raw_tag + '>'
+                        result += '<' + raw_tag + '>'                        
                     pos = end_pos + 1
             else:
                 result += html[next_pos]
@@ -94,22 +119,3 @@ def filter_html(
 
     result += html[pos:length]
     return result
-
-"""
-[lang=]/template/style/script
-
-preserve_tag_stack = [
-    ['div', 1], # 0;
-    ['div', 2], #1:
-]
-
-<div lang> <!-- 0: preserve_tag_stack.push(['div', 1]) -->
-    <div> preserve_tag_stack[-1][1]+=1
-    </div> preserve_tag_stack[-1][1]-=1
-
-    <div lang> <!-- 1: preserve_tag_stack.push(['div', 1]) -->
-        <div> preserve_tag_stack[-1][1]+=1
-        </div> preserve_tag_stack[-1][1]-=1
-    </div> <is closing div>! -> preserve_tag_stack[-1] exists && preserve_tag_stack[-1][0]=='div' && preserve_tag_stack[-1][1] == 1 -> save in document
-</div>
-"""
