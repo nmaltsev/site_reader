@@ -11,6 +11,7 @@ void_tags = {
 
 def filter_html(
     html: str,
+    page_url:Optional[tuple[str, str, str, str]] = None, 
     preserve_comments: bool = True,
     preserve_cdata: bool = True,
     debug=True

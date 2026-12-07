@@ -9,7 +9,7 @@ if __name__ == '__main__':
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             content = file.read()
-            processed_html = filter_html(content, False, False)
+            processed_html = filter_html(content, None, False, False)
             # processed_html = filter_html(content)
             input_len = math.floor(len(content))
             output_len = math.floor(len(processed_html))
