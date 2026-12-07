@@ -15,7 +15,7 @@ TAG_LETTERS = '_-qwertyuiopasdfghjklzxcvbnm'
 # scheme: str = "https",
 def filter_html(
     html: str,
-    page_url:Optional[tuple[str, str, str, str]] = None, 
+    handler = None, 
     preserve_comments: bool = True,
     preserve_cdata: bool = True,
     debug=False
@@ -58,8 +58,8 @@ def filter_html(
                     if preserve_comments and not skip_tag_stack:
                         result += comment_fragment
                     pos = end_pos + 3
-            elif (html[next_pos+1] in '/' + TAG_LETTERS and html[next_pos+2] in '0123456789/>' + TAG_LETTERS):
-                # validate the tag by the 2 leading characters: a/ or /a or aa or a0
+            elif (html[next_pos+1] in '/' + TAG_LETTERS and html[next_pos+2] in '0123456789/> \t' + TAG_LETTERS):
+                # validate the tag by the 2 leading characters: a/ or /a or aa or a0; the second condition permits a_,a/,a>
                 end_pos = html.find('>', next_pos)
                 if end_pos < 0:
                     # end of document, tag was not closed
@@ -76,18 +76,13 @@ def filter_html(
                     self_closing = raw_tag_l.endswith('/')
                     if closing:
                         tag = raw_tag_l[1:].strip()
-                        tag = tag.split(' ', 1)[0].split('\t', 1)[0]
                     else:
-                        tag = raw_tag_l.split(' ', 1)[0].split('\t', 1)[0]
-                        if self_closing:
-                            tag = tag[:-1]
+                        tag = raw_tag_l[:-1] if self_closing else raw_tag_l
+                    tag = tag.split(' ', 1)[0].split('\t', 1)[0]
+                            
                     if not closing:
                         # opening tag
                         attributes = raw_tag_l[len(tag):]
-                        if tag.upper() == 'A' or tag.upper() == 'FORM':
-                            print(f"{tag=} {attributes=}")
-                        else:
-                            print(f"{tag=} {attributes=}")
                         # ignore nesting template/script/style
                         if tag in RAW_TAGS:
                             if not self_closing:
@@ -100,11 +95,11 @@ def filter_html(
                                 # preserve tags with lang=
                                 if any(attr in attributes for attr in PRESERVE_ATTRIBUTES):
                                     preserve_tag_stack.append([tag, 1])
-                                    result += '<' + raw_tag + '>'
+                                    result += '<' + (raw_tag if handler is None else handler(tag, attributes, raw_tag)) + '>'
                                 elif preserve_tag_stack and preserve_tag_stack[-1][0] == tag:
                                     preserve_tag_stack[-1][1] += 1
                             else:
-                                result += '<' + raw_tag + '>'
+                                result += '<' + (raw_tag if handler is None else handler(tag, attributes, raw_tag)) + '>'
                     else:
                         # a closing tag
                         if skip_tag_stack:
