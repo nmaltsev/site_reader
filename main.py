@@ -13,6 +13,9 @@ if __name__ == '__main__':
         if tag == 'a' or tag == 'form':
             print(f'{tag=} {attributes=} {raw_tag=}')
             # return raw_tag
+            fixed_attributes = extract_absolute_url(attributes, base, True)
+            return tag + fixed_attributes
+        elif tag == 'img':
             fixed_attributes = extract_absolute_url(attributes, base)
             return tag + fixed_attributes
         else:

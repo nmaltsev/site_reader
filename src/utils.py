@@ -1,8 +1,16 @@
 import re
-import base64
 from html import unescape
-from typing import Optional
-from urllib.parse import urljoin, urlunsplit
+from typing import Optional, Tuple
+from urllib.parse import urljoin, urlunsplit, quote, unquote
+
+def encode_uri_component(s: str) -> str:
+    """Python equivalent of JavaScript encodeURIComponent."""
+    return quote(s, safe="!~*'()")
+
+
+def decode_uri_component(s: str) -> str:
+    """Python equivalent of JavaScript decodeURIComponent."""
+    return unquote(s)
 
 
 def extract_absolute_url(
@@ -11,7 +19,7 @@ def extract_absolute_url(
     proxy_pass: bool = False,
 ) -> str:
     match = re.search(
-        r'\b(href|action)\s*=\s*(["\'])(.*?)\2',
+        r'\b(href|action|src)\s*=\s*(["\'])(.*?)\2',
         attributes,
         re.IGNORECASE,
     )
@@ -26,22 +34,12 @@ def extract_absolute_url(
         return attributes
 
     scheme, host, path, query = url
-
-    base_url = urlunsplit((
-        scheme,
-        host,
-        path or "/",
-        query or "",
-        "",
-    ))
+    base_url = urlunsplit((scheme, host, path or "/", query or "", ""))
 
     absolute_url = urljoin(base_url, value)
 
     if proxy_pass:
-        encoded_url = base64.urlsafe_b64encode(
-            absolute_url.encode("utf-8")
-        ).decode("ascii")
-
+        encoded_url = encode_uri_component(absolute_url.encode("utf-8"))
         absolute_url = f"/view?link={encoded_url}"
 
     return (

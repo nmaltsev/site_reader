@@ -1,3 +1,7 @@
+Design a web application that will proxying uses requests:
+
+Use this function for html code processing:
+```
 from typing import Optional
 
 STRIP_TAGS = {"div", "span"}
@@ -129,3 +133,133 @@ def filter_html(
     if not skip_tag_stack:
         result += html[pos:length]
     return result
+
+```
+
+Use this code for processing html pages.
+```
+import re
+import base64
+from html import unescape
+from typing import Optional
+from urllib.parse import urljoin, urlunsplit, quote, unquote
+
+def encode_uri_component(s: str) -> str:
+    """Python equivalent of JavaScript encodeURIComponent."""
+    return quote(s, safe="!~*'()")
+
+
+def decode_uri_component(s: str) -> str:
+    """Python equivalent of JavaScript decodeURIComponent."""
+    return unquote(s)
+
+
+def extract_absolute_url(
+    attributes: str,
+    url: Optional[tuple[str, str, str, str]] = None,
+    proxy_pass: bool = False,
+) -> str:
+    match = re.search(
+        r'\b(href|action|src)\s*=\s*(["\'])(.*?)\2',
+        attributes,
+        re.IGNORECASE,
+    )
+
+    if not match or not match.group(3) or url is None:
+        return attributes
+
+    value = unescape(match.group(3))
+
+    # Preserve non-HTTP schemes
+    if re.match(r'^[a-z][a-z0-9+.-]*:', value, re.IGNORECASE):
+        return attributes
+
+    scheme, host, path, query = url
+    base_url = urlunsplit((scheme, host, path or "/", query or "", ""))
+
+    absolute_url = urljoin(base_url, value)
+
+    if proxy_pass:
+        encoded_url = encode_uri_component(absolute_url.encode("utf-8"))
+        absolute_url = f"/view?link={encoded_url}"
+
+    return (
+        attributes[:match.start(3)]
+        + absolute_url
+        + attributes[match.end(3):]
+    )
+```
+
+Example:
+```
+import sys
+import math
+# from src.filter import filter_html
+from src.filter3 import filter_html
+from src.utils import extract_absolute_url
+
+if __name__ == '__main__':
+    file_path = sys.argv[1]
+    print('process: ', file_path)
+    base = ("https", "example.com", "/", "")
+
+    def handler(tag:str, attributes: str, raw_tag: str):
+        if tag == 'a' or tag == 'form':
+            print(f'{tag=} {attributes=} {raw_tag=}')
+            # return raw_tag
+            fixed_attributes = extract_absolute_url(attributes, base, True)
+            return tag + fixed_attributes
+        elif tag == 'img':
+            fixed_attributes = extract_absolute_url(attributes, base)
+            return tag + fixed_attributes
+        else:
+            return raw_tag
+    try:
+        with open(file_path, "r", encoding="utf-8") as file:
+            content = file.read()
+            processed_html = filter_html(content, handler, False, False)
+            # processed_html = filter_html(content)
+            input_len = math.floor(len(content))
+            output_len = math.floor(len(processed_html))
+            profit = (100 * (len(content) - len(processed_html)) / len(content)) if len(content) > 0 else 0
+            print(f"input {input_len}k; output {output_len}k; improvement: {profit}%")
+            with open(file_path + '_result.html', "w", encoding="utf-8") as file:
+                file.write(processed_html)
+                
+    except FileNotFoundError:
+        print("File not found!")
+    except Exception as e:
+        print(f"Error: {e}")
+
+```
+
+
+Pages:
+1. `get /` opens a page with a form containg controls:
+- input for Link
+- submit button
+- on submit navigate user to /view?link=<encodeURIComponent(url)>; send the form without js code
+
+2. `get /view?link=<encodeURIComponent(url)>`
+	- This handle requests the provided url.
+	- process it on the fly using the function; 
+	- convert <a ... href=""> , <form action=""> to the proxy links: restore the link to the absolute and transfrom to /view?link=)
+	- convert <img ...src="">: restore the link to the absolute
+   - check the page content type; process text/html pages only; others content type documents process as usual.
+
+On proxying forms the /view handler (`<form action="/view?link=<encodeURIComponent(url)>">`) the app must forwarding all form fields to the originalserver and return to user the processed document cappable for normal usage.
+
+- use Flask, the port number is 5000
+- provide a makefile that will create  venv, install dependencies and start the application	
+- the /view handler must save the processing document and the filtered result in debug/<ts>_<encodeURIComponent(url)>_request.html , debug/<ts>_<encodeURIComponent(url)>_response.html
+- encodeURIComponent is a python equivalent of the js encodeURIComponent function
+- properly detect the page encoding (the document might be in french)
+
+- HTTP and HTTPS upstream pages.
+- On-the-fly HTML filtering using your filter_html() implementation.
+- Absolute URL restoration for links, forms, and images.
+- GET and POST form submission, including forwarding submitted fields to the original server.
+- Correct handling of HTML encodings, including French pages using UTF-8, ISO-8859-1, and Windows-1252.
+- Unmodified forwarding of non-HTML documents.
+- Request and processed-response debugging files.
+- A form on / that works without JavaScript.

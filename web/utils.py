@@ -1,8 +1,16 @@
-
 import re
 from html import unescape
-from typing import Optional
-from urllib.parse import urljoin, urlunsplit, quote
+from typing import Optional, Tuple
+from urllib.parse import urljoin, urlunsplit, quote, unquote
+
+def encode_uri_component(s: str) -> str:
+    """Python equivalent of JavaScript encodeURIComponent."""
+    return quote(s, safe="!~*'()")
+
+
+def decode_uri_component(s: str) -> str:
+    """Python equivalent of JavaScript decodeURIComponent."""
+    return unquote(s)
 
 
 def extract_absolute_url(
@@ -10,71 +18,32 @@ def extract_absolute_url(
     url: Optional[tuple[str, str, str, str]] = None,
     proxy_pass: bool = False,
 ) -> str:
-
-    if url is None:
-        return attributes
-
-    pattern = re.compile(
+    match = re.search(
         r'\b(href|action|src)\s*=\s*(["\'])(.*?)\2',
-        re.IGNORECASE | re.DOTALL,
+        attributes,
+        re.IGNORECASE,
     )
 
+    if not match or not match.group(3) or url is None:
+        return attributes
+
+    value = unescape(match.group(3))
+
+    # Preserve non-HTTP schemes
+    if re.match(r'^[a-z][a-z0-9+.-]*:', value, re.IGNORECASE):
+        return attributes
+
     scheme, host, path, query = url
+    base_url = urlunsplit((scheme, host, path or "/", query or "", ""))
 
-    base_url = urlunsplit((
-        scheme,
-        host,
-        path or "/",
-        query or "",
-        "",
-    ))
+    absolute_url = urljoin(base_url, value)
 
-    def replace(match):
+    if proxy_pass:
+        encoded_url = encode_uri_component(absolute_url.encode("utf-8"))
+        absolute_url = f"/view?link={encoded_url}"
 
-        attribute = match.group(1).lower()
-        original_value = match.group(3)
-
-        value = unescape(original_value).strip()
-
-        if not value:
-            return match.group(0)
-
-        # Preserve non-HTTP schemes.
-        if re.match(
-            r'^[a-z][a-z0-9+.-]*:',
-            value,
-            re.IGNORECASE,
-        ):
-            return match.group(0)
-
-        if value.startswith("#"):
-            return match.group(0)
-
-        absolute_url = urljoin(base_url, value)
-
-        if not absolute_url.startswith(("http://", "https://")):
-            return match.group(0)
-
-        if attribute in ("href", "action") and proxy_pass:
-
-            # JavaScript encodeURIComponent equivalent.
-            encoded_url = quote(
-                absolute_url,
-                safe="-_.!~*'()",
-            )
-
-            absolute_url = "/view?link=" + encoded_url
-
-        absolute_url = (
-            absolute_url
-            .replace("&", "&amp;")
-            .replace('"', "&quot;")
-        )
-
-        return (
-            match.group(0)[:match.start(3) - match.start()]
-            + absolute_url
-            + match.group(0)[match.end(3) - match.start():]
-        )
-
-    return pattern.sub(replace, attributes)
+    return (
+        attributes[:match.start(3)]
+        + absolute_url
+        + attributes[match.end(3):]
+    )
