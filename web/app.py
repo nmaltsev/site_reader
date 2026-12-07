@@ -1,11 +1,12 @@
+
 #!/usr/bin/env python3
 
 import os
 import re
 import time
 import requests
-from urllib.parse import urlparse, urlunparse, parse_qs, urlencode
-from flask import Flask, request, Response, render_template_string, redirect, url_for, render_template
+from urllib.parse import urlparse, urlunparse
+from flask import Flask, request, Response, render_template
 from requests.structures import CaseInsensitiveDict
 from filter_html import filter_html
 from utils import (
@@ -61,6 +62,7 @@ def detect_encoding(content_type: str, raw_bytes: bytes) -> str:
     if m:
         print(f'\t[etect_encoding] meta {m.group(1).strip().lower()}')
         return m.group(1).strip().lower()
+
     m = META_HTTP_EQUIV_RE.search(head)
     if m:
         print(f'\t[etect_encoding] META_HTTP_EQUIV {m.group(1).strip().lower()}')
@@ -78,6 +80,7 @@ def decode_content(raw_bytes: bytes, content_type: str) -> tuple[str, str]:
     encoding = detect_encoding(content_type, raw_bytes)
     print(f"\t[decode_content] {encoding=}")
     candidates = [encoding, "utf-8", "iso-8859-1", "windows-1252", "latin-1"]
+
     # deduplicate while preserving order
     seen = set()
     ordered = []
@@ -114,8 +117,10 @@ def make_handler(base_parts: tuple[str, str, str, str]):
         if tag_l == "img":
             fixed = extract_absolute_url(attributes, base_parts)
             return tag + fixed
+
         # leave everything else untouched
         return raw_tag
+
     return handler
 
 
@@ -127,65 +132,109 @@ def index():
     return render_template("index.html")
 
 
-@app.route("/view", methods=["GET", "POST"])
-def view():
+@app.route("/view", defaults={"target_path": ""}, methods=["GET", "POST"])
+@app.route("/view/<path:target_path>", methods=["GET", "POST"])
+def view(target_path):
     referer = request.headers.get("Referer", "")
-    # 'Referer', 'http://localhost:5000/view?link=https%3A%2F%2Fduckduckgo.com%2F')
-    print(f"[/VIEW] {request=} {request.method=} {request.args=} {request.form=} {request.headers=} {referer=}")
-    raw_link = request.args.get("link") or request.form.get("link")
-    if not raw_link:
-        return "Missing link parameter", 400
 
-    # link is always encodeURIComponent'd
-    target_url = decode_uri_component(raw_link)
-    print(f'{target_url=}')
+    print(
+        f"[/VIEW] {request.method=} "
+        f"{target_path=} {request.args=} "
+        f"{request.form=} {referer=}"
+    )
+
+    # ------------------------------------------------------------------
+    # 1. Extract target URL
+    # ------------------------------------------------------------------
+
+    if not target_path:
+        # Backward compatibility with the old /view?link=... format
+        raw_link = request.args.get("link") or request.form.get("link")
+
+        if not raw_link:
+            return "Missing target URL", 400
+
+        target_url = decode_uri_component(raw_link)
+
+    else:
+        # New format:
+        # /view/<scheme>/<host>/<path>?<query>
+        #
+        # Example:
+        # /view/https/duckduckgo.com/test/abc?query/ss
+
+        parts = target_path.split("/", 2)
+
+        if len(parts) < 2:
+            return "Invalid URL path", 400
+
+        scheme = parts[0]
+        host = parts[1]
+        path = "/" + parts[2] if len(parts) > 2 else "/"
+
+        if scheme not in ("http", "https") or not host:
+            return "Invalid URL", 400
+
+        # Preserve the original query string exactly.
+        # Do not parse/rebuild it with parse_qs or urlencode.
+        upstream_query = request.query_string.decode("latin-1")
+
+        target_url = urlunparse((
+            scheme,
+            host,
+            path,
+            "",
+            upstream_query,
+            "",
+        ))
+
+    print(f"{target_url=}")
 
     # Basic sanity
     parsed = urlparse(target_url)
+
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
         return f"Invalid URL: {target_url!r}", 400
+
+    if parsed.username or parsed.password:
+        return "Invalid URL credentials", 400
 
     # ------------------------------------------------------------------
     # 2. Forward the request (GET or POST) to the upstream server
     # ------------------------------------------------------------------
-    # Collect parameters that must be forwarded (everything except our
-    # own "link" control).  For GET forms the browser puts the fields
-    # into the query string of the rewritten /view?link=… URL; for POST
-    # they arrive in the request body.
-    extra_params = {}
-    for k, v in request.args.items():
-        if k != "link":
-            extra_params[k] = v
-    if request.method == "POST":
-        for k, v in request.form.items():
-            if k != "link":
-                extra_params[k] = v
 
-    # Merge extra parameters into the target URL for GET, or send as
-    # body for POST.  Preserve any query that already existed on the
-    # original target.
-    final_url = target_url
+    # GET parameters are already included in target_url.
+    # POST parameters arrive in the request body.
+
     data = None
-    if request.method == "GET" and extra_params:
-        # append / override query parameters
-        p = urlparse(target_url)
-        q = parse_qs(p.query, keep_blank_values=True)
-        for k, v in extra_params.items():
-            q[k] = [v]
-        new_query = urlencode(q, doseq=True)
-        final_url = urlunparse(p._replace(query=new_query))
-    elif request.method == "POST":
-        data = extra_params
+
+    if request.method == "POST":
+        data = request.form.to_dict(flat=False)
+
+    final_url = target_url
 
     # Prepare headers – forward a minimal set, drop hop-by-hop
     headers = CaseInsensitiveDict()
+
     for name, value in request.headers:
         lname = name.lower()
-        if lname in ("host", "content-length", "transfer-encoding",
-                     "connection", "keep-alive", "proxy-authenticate",
-                     "proxy-authorization", "te", "trailers", "upgrade"):
+
+        if lname in (
+            "host",
+            "content-length",
+            "transfer-encoding",
+            "connection",
+            "keep-alive",
+            "proxy-authenticate",
+            "proxy-authorization",
+            "te",
+            "trailers",
+            "upgrade",
+        ):
             continue
+
         headers[name] = value
+
     # Force a reasonable User-Agent if none present
     if "user-agent" not in headers:
         headers["User-Agent"] = (
@@ -194,6 +243,7 @@ def view():
 
     try:
         print(f"{request.method=} {final_url=} {data=} {headers=}")
+
         upstream = requests.request(
             method=request.method,
             url=final_url,
@@ -203,13 +253,18 @@ def view():
             timeout=30,
             stream=False,
         )
+
     except requests.RequestException as exc:
         return f"Upstream error: {exc}", 502
 
     content_type = upstream.headers.get("Content-Type", "")
     raw_body = upstream.content
     content_encoding = upstream.headers.get("Content-Encoding", "")
-    print(f"\nUpstream {upstream.status_code} {content_type=} {content_encoding=}\n")
+
+    print(
+        f"\nUpstream {upstream.status_code} "
+        f"{content_type=} {content_encoding=}\n"
+    )
     print(upstream.headers.items())
     print(f"\nraw_body={raw_body[0:100]}\n")
 
@@ -217,29 +272,37 @@ def view():
     # 3. Non-HTML → just forward unchanged
     # ------------------------------------------------------------------
     if "text/html" not in content_type.lower():
+
         # preserve original status and most headers
         resp = Response(raw_body, status=upstream.status_code)
+
         for k, v in upstream.headers.items():
             if k.lower() not in (
-                "content-encoding", "transfer-encoding",
-                "content-length", "connection",
+                "content-encoding",
+                "transfer-encoding",
+                "content-length",
+                "connection",
             ):
                 resp.headers[k] = v
+
         return resp
 
     # ------------------------------------------------------------------
     # 4. HTML → decode, filter, rewrite, save debug files
     # ------------------------------------------------------------------
     text, used_encoding = decode_content(raw_body, content_type)
+
     print(f"\ntext={text[0:10]} {used_encoding=}\n")
 
     # Build base parts for URL resolution
     # path should include the directory of the current page so relative
     # links resolve correctly
     path = parsed.path or "/"
+
     if not path.endswith("/"):
         # strip filename
         path = path.rsplit("/", 1)[0] + "/"
+
     base_parts = (
         parsed.scheme,
         parsed.netloc,
@@ -248,26 +311,41 @@ def view():
     )
 
     handler = make_handler(base_parts)
+
     processed = filter_html(
         text,
         handler=handler,
         preserve_comments=False,
         preserve_cdata=False,
     )
+    # input_len = math.floor(len(text))
+    # output_len = math.floor(len(processed))
+    profit = (100 * (len(text) - len(processed)) / len(text)) if len(text) > 0 else 0
+    print(f"{final_url} {profit=}")
 
     # ------------------------------------------------------------------
     # 5. Debug dumps
     # ------------------------------------------------------------------
     ts = time.strftime("%Y%m%d_%H%M%S")
     safe_name = encode_uri_component(target_url)[:120]  # keep filename sane
-    req_path = os.path.join(DEBUG_DIR, f"{ts}_{safe_name}_request.html")
-    resp_path = os.path.join(DEBUG_DIR, f"{ts}_{safe_name}_response.html")
+
+    req_path = os.path.join(
+        DEBUG_DIR,
+        f"{ts}_{safe_name}_request.html",
+    )
+
+    resp_path = os.path.join(
+        DEBUG_DIR,
+        f"{ts}_{safe_name}_response.html",
+    )
 
     try:
         with open(req_path, "w", encoding="utf-8") as f:
             f.write(text)
+
         with open(resp_path, "w", encoding="utf-8") as f:
             f.write(processed)
+
     except OSError:
         pass  # non-fatal
 
@@ -275,11 +353,16 @@ def view():
     # 6. Return the processed document
     # ------------------------------------------------------------------
     resp = Response(processed, status=upstream.status_code)
-    resp.headers["Content-Type"] = f"text/html; charset={used_encoding}"
+
+    resp.headers["Content-Type"] = (
+        f"text/html; charset={used_encoding}"
+    )
+
     # copy a few useful headers
     for k in ("Cache-Control", "Expires", "Last-Modified"):
         if k in upstream.headers:
             resp.headers[k] = upstream.headers[k]
+
     return resp
 
 

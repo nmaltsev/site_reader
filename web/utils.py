@@ -1,7 +1,9 @@
+
 import re
 from html import unescape
-from typing import Optional, Tuple
-from urllib.parse import urljoin, urlunsplit, quote, unquote
+from typing import Optional
+from urllib.parse import urljoin, urlunsplit, urlsplit, quote, unquote
+
 
 def encode_uri_component(s: str) -> str:
     """Python equivalent of JavaScript encodeURIComponent."""
@@ -39,8 +41,16 @@ def extract_absolute_url(
     absolute_url = urljoin(base_url, value)
 
     if proxy_pass:
-        encoded_url = encode_uri_component(absolute_url.encode("utf-8"))
-        absolute_url = f"/view?link={encoded_url}"
+        # Encode the target URL into the proxy path.
+        # Keep the upstream query string as the proxy query string.
+        parts = urlsplit(absolute_url)
+
+        absolute_url = (
+            f"/view/{parts.scheme}/{parts.netloc}{parts.path}"
+        )
+
+        if parts.query:
+            absolute_url += f"?{parts.query}"
 
     return (
         attributes[:match.start(3)]
