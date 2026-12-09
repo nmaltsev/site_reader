@@ -45,3 +45,9 @@ Implement a proxy server, convert:
 ## Syntax higligter
 
 for `<code data-lang="rust`
+
+## processing <Link> tags
+
+preserve:  `<link rel="icon" href="y18.svg">`
+disable: `<link rel="stylesheet" type="text/css" href="news.css?nWNYcQ7X3845HJabfmRR">`
+preserve: `<link rel="alternate" type="application/rss+xml" title="RSS" href="rss">`

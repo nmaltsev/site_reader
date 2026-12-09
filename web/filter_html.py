@@ -1,8 +1,8 @@
 from typing import Optional
 
-STRIP_TAGS = {"div", "span"}
-PRESERVE_ATTRIBUTES = ('lang=',)
-RAW_TAGS = {"script", "style", "template"}
+STRIP_TAGS = {"div", "span", "link"}
+PRESERVE_ATTRIBUTES = ('lang=','rel="icon"', 'rel="alternate"')
+RAW_TAGS = {"script", "style", "template", "svg"}
 VOID_TAGS = {
     "area", "base", "br", "col", "embed", "hr",
     "img", "input", "link", "meta", "param",
@@ -94,7 +94,9 @@ def filter_html(
                             if tag in STRIP_TAGS:
                                 # preserve tags with lang=
                                 if any(attr in attributes for attr in PRESERVE_ATTRIBUTES):
-                                    preserve_tag_stack.append([tag, 1])
+                                    if tag not in VOID_TAGS: 
+                                        preserve_tag_stack.append([tag, 1])
+                                    # preserve_tag_stack.append([tag, 1])
                                     result += '<' + (raw_tag if handler is None else handler(tag, attributes, raw_tag)) + '>'
                                 elif preserve_tag_stack and preserve_tag_stack[-1][0] == tag:
                                     preserve_tag_stack[-1][1] += 1

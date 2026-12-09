@@ -113,6 +113,7 @@ def make_handler(base_parts: tuple[str, str, str, str]):
         tag_l = tag.lower()
         if tag_l in ("a", "form"):
             fixed = extract_absolute_url(attributes, base_parts, True)
+            # print(f"Rewrite href {tag_l=} {attributes=} -> {fixed=}")
             return tag + fixed
         if tag_l == "img":
             fixed = extract_absolute_url(attributes, base_parts)
@@ -341,10 +342,10 @@ def view(target_path):
 
     try:
         with open(req_path, "w", encoding="utf-8") as f:
-            f.write(text)
+            f.write(text.replace('><', '>\n<'))
 
         with open(resp_path, "w", encoding="utf-8") as f:
-            f.write(processed)
+            f.write(processed.replace('><', '>\n<'))
 
     except OSError:
         pass  # non-fatal
