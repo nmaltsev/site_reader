@@ -20,6 +20,7 @@ def extract_absolute_url(
     url: Optional[tuple[str, str, str, str]] = None,
     proxy_pass: bool = False,
 ) -> str:
+        
     match = re.search(
         r'\b(href|action|src)\s*=\s*(["\'])(.*?)\2',
         attributes,
@@ -32,8 +33,8 @@ def extract_absolute_url(
     value = unescape(match.group(3))
 
     # Preserve non-HTTP schemes
-    if re.match(r'^[a-z][a-z0-9+.-]*:', value, re.IGNORECASE):
-        return attributes
+    # if re.match(r'^[a-z][a-z0-9+.-]*:', value, re.IGNORECASE):
+    #     return attributes
 
     scheme, host, path, query = url
     base_url = urlunsplit((scheme, host, path or "/", query or "", ""))

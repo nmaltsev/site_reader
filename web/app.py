@@ -53,19 +53,19 @@ def detect_encoding(content_type: str, raw_bytes: bytes) -> str:
     if content_type:
         m = CHARSET_RE.search(content_type)
         if m:
-            print(f'\t[etect_encoding] content_type {m.group(1).strip().lower()}')
+            # print(f'\t[etect_encoding] content_type {m.group(1).strip().lower()}')
             return m.group(1).strip().lower()
 
     # 2 & 3. Look inside the first 4 KB (enough for meta tags)
     head = raw_bytes[:4096].decode("ascii", errors="ignore")
     m = META_CHARSET_RE.search(head)
     if m:
-        print(f'\t[etect_encoding] meta {m.group(1).strip().lower()}')
+        # print(f'\t[etect_encoding] meta {m.group(1).strip().lower()}')
         return m.group(1).strip().lower()
 
     m = META_HTTP_EQUIV_RE.search(head)
     if m:
-        print(f'\t[etect_encoding] META_HTTP_EQUIV {m.group(1).strip().lower()}')
+        # print(f'\t[etect_encoding] META_HTTP_EQUIV {m.group(1).strip().lower()}')
         return m.group(1).strip().lower()
 
     return "utf-8"
@@ -78,7 +78,7 @@ def decode_content(raw_bytes: bytes, content_type: str) -> tuple[str, str]:
     Returns (text, used_encoding).
     """
     encoding = detect_encoding(content_type, raw_bytes)
-    print(f"\t[decode_content] {encoding=}")
+    # print(f"\t[decode_content] {encoding=}")
     candidates = [encoding, "utf-8", "iso-8859-1", "windows-1252", "latin-1"]
 
     # deduplicate while preserving order
@@ -113,10 +113,14 @@ def make_handler(base_parts: tuple[str, str, str, str]):
         tag_l = tag.lower()
         if tag_l in ("a", "form"):
             fixed = extract_absolute_url(attributes, base_parts, True)
-            # print(f"Rewrite href {tag_l=} {attributes=} -> {fixed=}")
+            # print(f"\tRewrite href {tag_l=} {attributes=} -> {fixed=}")
             return tag + fixed
         if tag_l == "img":
             fixed = extract_absolute_url(attributes, base_parts)
+            # fixed = fixed.replace('data-src', 'src')
+            if 'data-src' in fixed:
+                fixed = fixed.replace(' src=', ' original-src=').replace(' data-src', ' src')
+                print(f"\tRewrite href {tag_l=} {attributes=} -> {fixed=}")
             return tag + fixed
 
         # leave everything else untouched
@@ -243,7 +247,7 @@ def view(target_path):
         )
 
     try:
-        print(f"{request.method=} {final_url=} {data=} {headers=}")
+        # print(f"{request.method=} {final_url=} {data=} {headers=}")
 
         upstream = requests.request(
             method=request.method,
@@ -262,12 +266,12 @@ def view(target_path):
     raw_body = upstream.content
     content_encoding = upstream.headers.get("Content-Encoding", "")
 
-    print(
-        f"\nUpstream {upstream.status_code} "
-        f"{content_type=} {content_encoding=}\n"
-    )
-    print(upstream.headers.items())
-    print(f"\nraw_body={raw_body[0:100]}\n")
+    # print(
+    #     f"\nUpstream {upstream.status_code} "
+    #     f"{content_type=} {content_encoding=}\n"
+    # )
+    # print(upstream.headers.items())
+    # print(f"\nraw_body={raw_body[0:100]}\n")
 
     # ------------------------------------------------------------------
     # 3. Non-HTML → just forward unchanged
@@ -293,7 +297,6 @@ def view(target_path):
     # ------------------------------------------------------------------
     text, used_encoding = decode_content(raw_body, content_type)
 
-    print(f"\ntext={text[0:10]} {used_encoding=}\n")
 
     # Build base parts for URL resolution
     # path should include the directory of the current page so relative
